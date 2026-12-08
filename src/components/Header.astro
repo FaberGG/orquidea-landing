@@ -1,0 +1,87 @@
+---
+import { app } from '../data/app';
+
+const enlaces = [
+	{ href: '/', texto: 'Inicio' },
+	{ href: '/descargar', texto: 'Descargar' },
+	{ href: '/soporte', texto: 'Soporte' },
+];
+
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="header">
+	<div class="container header-inner">
+		<!-- Pendiente: reemplazar la marca de texto por el logo SVG cuando esté disponible. -->
+		<a href="/" class="marca">
+			<span class="marca-punto" aria-hidden="true"></span>
+			{app.nombre}
+		</a>
+		<nav aria-label="Principal">
+			<ul>
+				{enlaces.map(({ href, texto }) => (
+					<li>
+						<a href={href} aria-current={ruta === href ? 'page' : undefined}>
+							{texto}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.header {
+		background: var(--color-surface);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.header-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		padding-block: 1rem;
+	}
+
+	.marca {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 800;
+		font-size: 1.15rem;
+		color: var(--color-ink-brand);
+		text-decoration: none;
+	}
+
+	.marca-punto {
+		width: 1.25rem;
+		height: 1.25rem;
+		border-radius: 50%;
+		background: var(--color-primary);
+		box-shadow: inset 0 0 0 4px var(--color-accent);
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	nav a {
+		color: var(--color-ink);
+		text-decoration: none;
+		font-weight: 600;
+		padding-block: 0.25rem;
+	}
+
+	nav a[aria-current='page'] {
+		color: var(--color-primary);
+		border-bottom: 2px solid currentColor;
+	}
+</style>

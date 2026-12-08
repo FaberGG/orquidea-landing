@@ -1,0 +1,54 @@
+---
+/**
+ * Botón de descarga del APK y avisos de las tiendas.
+ * Hasta que la app esté publicada en las tiendas no se usan las insignias oficiales:
+ * sus guías piden que la insignia enlace a la ficha publicada.
+ */
+import { app } from '../data/app';
+
+interface Props {
+	/** true: el botón principal lleva a /descargar. false: descarga el APK directamente. */
+	irAPaginaDescarga?: boolean;
+}
+
+const { irAPaginaDescarga = true } = Astro.props;
+const { url } = app.apk;
+---
+
+<div class="botones">
+	{irAPaginaDescarga ? (
+		<a class="btn btn-primary" href="/descargar">Descargar para Android</a>
+	) : url ? (
+		<a class="btn btn-primary" href={url} download>
+			Descargar APK v{app.version}
+		</a>
+	) : (
+		<span class="btn" aria-disabled="true">APK disponible pronto</span>
+	)}
+
+	{app.tiendas.googlePlay ? (
+		<a class="btn btn-secondary" href={app.tiendas.googlePlay}>Google Play</a>
+	) : (
+		<span class="btn btn-secondary proximamente">Próximamente en Google Play</span>
+	)}
+
+	{app.tiendas.appStore ? (
+		<a class="btn btn-secondary" href={app.tiendas.appStore}>App Store</a>
+	) : (
+		<span class="btn btn-secondary proximamente">Próximamente en App Store</span>
+	)}
+</div>
+
+<style>
+	.botones {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.proximamente {
+		color: var(--color-muted);
+		cursor: default;
+		font-weight: 600;
+	}
+</style>

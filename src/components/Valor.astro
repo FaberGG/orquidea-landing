@@ -1,0 +1,10 @@
+---
+/** Muestra un dato o, si es null, la etiqueta "Pendiente". */
+interface Props {
+	v: string | number | null | undefined;
+}
+
+const { v } = Astro.props;
+---
+
+{v === null || v === undefined || v === '' ? <span class="pendiente-inline">Pendiente</span> : v}

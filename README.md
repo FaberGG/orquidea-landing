@@ -1,46 +1,131 @@
-# Astro Starter Kit: Basics
+# Landing — App Humedal La Orquídea
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio web para presentar y distribuir la app móvil del **Humedal La Orquídea** (Popayán, Cauca). La app es del **Comité Ambiental La Orquídea** y la desarrolló el **equipo Bachué** (Ingeniería de Sistemas, Universidad del Cauca) en el curso Proyecto I.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+La app reúne fichas taxonómicas de las especies del humedal, el mapa georreferenciado del sendero, códigos QR en las estaciones, reportes ciudadanos de avistamientos y un modo sin conexión.
 
-## 🚀 Project Structure
+Por ahora se distribuye como **APK para Android**. La publicación en **Google Play** y **App Store** está prevista para más adelante.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Estado
+
+- Esqueleto del sitio listo: todas las rutas existen y el sitio compila.
+- La página `/` es básica. Faltan las animaciones (cards 3D de fichas y teléfono con la app en uso).
+- `/privacidad`, `/terminos`, `/soporte` y `/eliminar-cuenta` son **plantillas** que debe completar la persona responsable.
+- Faltan los assets: logo SVG, capturas limpias, videos, fotos con licencia y el APK de release.
+
+La lista completa de pendientes y el análisis de viabilidad están en `docs/checklist-landing.md`. Ese documento es local y no se versiona: pídeselo al equipo.
+
+## Tecnologías
+
+- [Astro](https://docs.astro.build) 7: sitio estático.
+- [GSAP](https://gsap.com) y [Lenis](https://lenis.darkroom.engineering): instalados para las animaciones y el scroll fluido. Aún no se usan.
+
+## Requisitos
+
+- **Node.js 22.23.4 o superior.** Astro 7.4 no arranca con versiones anteriores.
+- El repositorio incluye un archivo `.nvmrc`. Con [fnm](https://github.com/Schniz/fnm) basta con ejecutar `fnm use`; con nvm, `nvm use`.
+
+## Comandos
+
+Ejecutar desde la raíz del proyecto:
+
+| Comando | Acción |
+|---|---|
+| `npm install` | Instala las dependencias |
+| `npx astro dev --background` | Inicia el servidor de desarrollo en segundo plano (`http://localhost:4321`) |
+| `npx astro dev status` / `logs` / `stop` | Consulta, muestra los registros o detiene el servidor en segundo plano |
+| `npm run dev` | Inicia el servidor de desarrollo en primer plano |
+| `npm run build` | Genera el sitio estático en `dist/` |
+| `npm run preview` | Sirve `dist/` localmente para revisarlo antes de publicar |
+
+## Rutas y dónde se edita cada una
+
+Astro crea cada ruta a partir del nombre del archivo en `src/pages/`.
+
+| Ruta | Archivo | Tipo | Qué contiene |
+|---|---|---|---|
+| `/` | `src/pages/index.astro` | Página Astro | Presentación de la app, funciones, sobre el humedal y botones de descarga |
+| `/descargar` | `src/pages/descargar.astro` | Página Astro | Enlace al APK, versión, fecha, SHA-256, requisitos, permisos y cómo instalar desde fuentes desconocidas |
+| `/privacidad` | `src/pages/privacidad.md` | **Plantilla en Markdown** | Política de tratamiento de datos (Ley 1581 de 2012) |
+| `/terminos` | `src/pages/terminos.md` | **Plantilla en Markdown** | Términos de uso |
+| `/soporte` | `src/pages/soporte.astro` | **Plantilla Astro** | Contacto, horario, tiempos de respuesta, período de soporte y preguntas frecuentes |
+| `/eliminar-cuenta` | `src/pages/eliminar-cuenta.astro` | **Plantilla Astro** | Cómo borrar la cuenta desde la app o sin ella, qué datos se borran y en qué plazo |
+| Cualquier ruta inexistente | `src/pages/404.astro` | Página Astro | Página de error |
+
+### Cómo completar las plantillas
+
+Todo lo que falta está marcado como **"Pendiente"**. Para encontrarlo, busca `Pendiente` en `src/`. En el sitio aparece como un recuadro o una etiqueta amarilla.
+
+**`privacidad.md` y `terminos.md`**
+
+- Son Markdown normal y usan el layout `src/layouts/LegalLayout.astro`, indicado en el frontmatter.
+- Reemplaza cada bloque `> Pendiente: ...` por el texto definitivo. Los `>` (citas) se ven como recuadros amarillos.
+- Cuando el texto esté aprobado, completa en el frontmatter:
+  - `version`, por ejemplo `"1.0"`
+  - `vigencia`, con formato `AAAA-MM-DD`
+  - `borrador: false`, que quita el aviso de borrador
+
+**`soporte.astro` y `eliminar-cuenta.astro`**
+
+- Son HTML dentro de un archivo Astro.
+- Reemplaza cada `<Pendiente>...</Pendiente>` por el contenido definitivo.
+- En `soporte.astro`, las preguntas frecuentes están en el arreglo `preguntas`, al inicio del archivo. Escribe la `respuesta` de cada una y agrega o quita entradas según haga falta.
+- El correo de soporte no se escribe en la página: se configura en `src/data/app.ts`.
+
+## Datos de la app y del APK
+
+Los datos que cambian con cada versión están en **un solo archivo**: [`src/data/app.ts`](src/data/app.ts).
+
+- Nombre, eslogan y descripción
+- Versión, fecha de publicación y Android mínimo
+- URL, SHA-256 y tamaño del APK
+- Enlaces a Google Play y App Store
+- Permisos que pide la app
+- Correo de soporte
+
+Un valor `null` se muestra en el sitio como "Pendiente". Mientras `apk.url` sea `null`, el botón de descarga aparece deshabilitado. Cuando `tiendas.googlePlay` o `tiendas.appStore` tengan una URL, el botón "Próximamente" se convierte en un enlace.
+
+Para publicar una versión nueva del APK:
+
+1. Sube el APK firmado a **GitHub Releases**. No lo agregues al repositorio ni a `public/`.
+2. Calcula el SHA-256 del archivo:
+   - Windows: `certutil -hashfile app.apk SHA256`
+   - Linux o macOS: `sha256sum app.apk`
+3. Actualiza `version`, `fechaPublicacion`, `apk.url`, `apk.sha256` y `apk.tamanoMB` en `src/data/app.ts`.
+4. Compila y despliega el sitio.
+
+## Estructura
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+├── docs/                          Solo local, ignorado por git (.gitignore)
+│   ├── checklist-landing.md       Pendientes, assets por pedir y análisis de viabilidad
+│   ├── cliente/                   Historias de usuario y propuesta de desarrollo
+│   └── capturas-aplicacion-mobil/ Capturas de referencia (no son las finales)
+├── public/                        Archivos que se sirven tal cual (favicon)
+└── src/
+    ├── components/
+    │   ├── Header.astro           Encabezado y navegación
+    │   ├── Footer.astro           Pie con enlaces legales y créditos
+    │   ├── BotonesDescarga.astro  Botón del APK y avisos de las tiendas
+    │   ├── Pendiente.astro        Recuadro de contenido pendiente
+    │   └── Valor.astro            Muestra un dato o "Pendiente" si es null
+    ├── data/
+    │   └── app.ts                 Datos de la app y del APK
+    ├── layouts/
+    │   ├── Layout.astro           Layout base: head, encabezado y pie
+    │   └── LegalLayout.astro      Layout de las páginas en Markdown
+    ├── pages/                     Una página por ruta (ver tabla de arriba)
+    └── styles/
+        └── global.css             Colores, tipografía y estilos base
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Despliegue
 
-## 🧞 Commands
+`npm run build` genera HTML estático en `dist/`, que se puede publicar en cualquier hosting estático: Cloudflare Pages, Netlify, Vercel o GitHub Pages.
 
-All commands are run from the root of the project, from a terminal:
+Todavía falta decidir:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- el dominio;
+- quién administra el hosting cuando termine el curso.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Cuando haya dominio, configúralo como `site` en `astro.config.mjs`.

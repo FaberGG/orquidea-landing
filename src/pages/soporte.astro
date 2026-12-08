@@ -1,0 +1,140 @@
+---
+/**
+ * PLANTILLA de soporte. Instrucciones para quien la complete:
+ * - Reemplaza cada <Pendiente> por el contenido definitivo.
+ * - El correo de soporte se configura en src/data/app.ts (contacto.correoSoporte).
+ * - Las preguntas frecuentes están en el arreglo `preguntas` de abajo: edita, agrega o quita entradas.
+ * - Lista de lo que debe cubrir: docs/checklist-landing.md, sección 8.
+ */
+import Layout from '../layouts/Layout.astro';
+import Pendiente from '../components/Pendiente.astro';
+import Valor from '../components/Valor.astro';
+import { app } from '../data/app';
+
+/** Preguntas frecuentes. `respuesta: null` muestra "Pendiente". */
+const preguntas: { pregunta: string; respuesta: string | null }[] = [
+	{ pregunta: '¿Por qué la app no está todavía en Google Play?', respuesta: null },
+	{ pregunta: '¿Es seguro instalar el archivo APK?', respuesta: null },
+	{ pregunta: '¿Necesito una cuenta para usar la app?', respuesta: null },
+	{ pregunta: '¿Cómo uso la app sin señal en el sendero?', respuesta: null },
+	{ pregunta: '¿Por qué no aparece mi reporte de avistamiento?', respuesta: null },
+	{ pregunta: 'Escaneé un código QR y no abrió la ficha. ¿Qué hago?', respuesta: null },
+	{ pregunta: '¿Cómo recupero mi contraseña?', respuesta: null },
+	{ pregunta: '¿Funciona en iPhone?', respuesta: null },
+];
+---
+
+<Layout title="Soporte" description={`Ayuda, contacto y preguntas frecuentes de ${app.nombre}.`}>
+	<div class="container-text pagina">
+		<Pendiente>Esta página es una plantilla. Su contenido aún no es definitivo.</Pendiente>
+
+		<h1>Soporte</h1>
+
+		<section aria-labelledby="titulo-contacto">
+			<h2 id="titulo-contacto">Contacto</h2>
+			<dl class="datos">
+				<dt>Correo</dt>
+				<dd>
+					{app.contacto.correoSoporte ? (
+						<a href={`mailto:${app.contacto.correoSoporte}`}>{app.contacto.correoSoporte}</a>
+					) : (
+						<Valor v={null} />
+					)}
+				</dd>
+				<dt>Otros canales</dt>
+				<dd><Valor v={null} /></dd>
+				<dt>Horario de atención</dt>
+				<dd><Valor v={null} /></dd>
+			</dl>
+		</section>
+
+		<section aria-labelledby="titulo-tiempos">
+			<h2 id="titulo-tiempos">Tiempos de respuesta</h2>
+			<Pendiente>
+				Definir si se usan los mismos tiempos de la propuesta (crítica: 2, alta: 3, media: 5 y baja:
+				7 días hábiles) también para los usuarios finales.
+			</Pendiente>
+		</section>
+
+		<section aria-labelledby="titulo-periodo">
+			<h2 id="titulo-periodo">Período de soporte</h2>
+			<Pendiente>
+				Fechas de inicio y fin del período de garantía (30 días calendario desde la firma del acta
+				de entrega) y quién atiende cuando termine.
+			</Pendiente>
+		</section>
+
+		<section aria-labelledby="titulo-reportar">
+			<h2 id="titulo-reportar">Cómo reportar un problema</h2>
+			<p>Para ayudarte más rápido, incluye en tu mensaje:</p>
+			<ul>
+				<li>Qué estabas haciendo y qué pasó.</li>
+				<li>Los pasos para que el problema se repita.</li>
+				<li>Marca y modelo del teléfono, y versión de Android.</li>
+				<li>Versión de la app (la actual es la {app.version}).</li>
+				<li>Una captura de pantalla, si puedes.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="titulo-faq">
+			<h2 id="titulo-faq">Preguntas frecuentes</h2>
+			{preguntas.map(({ pregunta, respuesta }) => (
+				<details>
+					<summary>{pregunta}</summary>
+					<p><Valor v={respuesta} /></p>
+				</details>
+			))}
+		</section>
+
+		<section aria-labelledby="titulo-mas">
+			<h2 id="titulo-mas">Más información</h2>
+			<ul>
+				<li><a href="/descargar">Descargar e instalar la app</a></li>
+				<li><a href="/eliminar-cuenta">Eliminar mi cuenta</a></li>
+				<li><a href="/privacidad">Política de privacidad</a></li>
+				<li><a href="/terminos">Términos de uso</a></li>
+			</ul>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.pagina {
+		padding-block: 3rem 2rem;
+	}
+
+	section {
+		margin-top: 2.5rem;
+	}
+
+	.datos {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.datos dt {
+		font-weight: 700;
+	}
+
+	.datos dd {
+		margin: 0;
+	}
+
+	details {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		padding: 0.75rem 1rem;
+		margin-bottom: 0.75rem;
+	}
+
+	summary {
+		cursor: pointer;
+		font-weight: 700;
+	}
+
+	details p {
+		margin-bottom: 0;
+	}
+</style>

@@ -1,0 +1,89 @@
+---
+/**
+ * PLANTILLA de eliminación de cuenta. Instrucciones para quien la complete:
+ * - Reemplaza cada <Pendiente> por el contenido definitivo.
+ * - Google Play exige que esta página muestre el nombre de la app o del desarrollador
+ *   (ya está en el título) y los pasos para pedir la eliminación. Las capturas son opcionales.
+ * - Lista de lo que debe cubrir: docs/checklist-landing.md, sección 9.
+ */
+import Layout from '../layouts/Layout.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { app } from '../data/app';
+---
+
+<Layout title="Eliminar mi cuenta" description={`Cómo eliminar tu cuenta de ${app.nombre} y qué datos se borran.`}>
+	<div class="container-text pagina">
+		<Pendiente>Esta página es una plantilla. Su contenido aún no es definitivo.</Pendiente>
+
+		<h1>Eliminar tu cuenta de {app.nombre}</h1>
+		<p class="lead">
+			Puedes eliminar tu cuenta cuando quieras, desde la app o enviándonos una solicitud.
+		</p>
+
+		<section aria-labelledby="titulo-app">
+			<h2 id="titulo-app">Desde la app</h2>
+			<Pendiente>
+				Pasos exactos dentro de la app (por ejemplo: Usuario → … → Eliminar cuenta). Se pueden
+				agregar capturas de cada paso, aunque no son obligatorias.
+			</Pendiente>
+			<ol>
+				<li>Abre la app e inicia sesión.</li>
+				<li>Pendiente</li>
+				<li>Pendiente</li>
+			</ol>
+		</section>
+
+		<section aria-labelledby="titulo-sin-app">
+			<h2 id="titulo-sin-app">Sin la app</h2>
+			<p>Si ya no tienes la app instalada o no puedes iniciar sesión:</p>
+			<Pendiente>
+				Canal para pedir la eliminación (correo o formulario), qué datos debe enviar la persona
+				(por ejemplo, el correo con el que se registró) y cómo se verifica que es el titular.
+			</Pendiente>
+		</section>
+
+		<section aria-labelledby="titulo-borra">
+			<h2 id="titulo-borra">Qué datos se borran</h2>
+			<Pendiente>Por ejemplo: nombre, apellido, correo y credenciales de acceso.</Pendiente>
+		</section>
+
+		<section aria-labelledby="titulo-conserva">
+			<h2 id="titulo-conserva">Qué datos se conservan</h2>
+			<Pendiente>
+				¿Qué pasa con los reportes de avistamientos y fotos ya publicados en la comunidad? ¿Se
+				borran o se anonimizan? ¿Se conserva algún dato por obligación legal, y por cuánto tiempo?
+			</Pendiente>
+		</section>
+
+		<section aria-labelledby="titulo-plazo">
+			<h2 id="titulo-plazo">Plazo</h2>
+			<Pendiente>
+				En cuánto tiempo se completa la eliminación, incluidas las copias de respaldo.
+			</Pendiente>
+		</section>
+
+		<p class="mas">
+			Más información en la <a href="/privacidad">política de privacidad</a> o en
+			<a href="/soporte">soporte</a>.
+		</p>
+	</div>
+</Layout>
+
+<style>
+	.pagina {
+		padding-block: 3rem 2rem;
+	}
+
+	.lead {
+		font-size: 1.15rem;
+		color: var(--color-muted);
+	}
+
+	section {
+		margin-top: 2.5rem;
+	}
+
+	.mas {
+		margin-top: 3rem;
+	}
+</style>

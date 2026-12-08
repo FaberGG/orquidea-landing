@@ -1,0 +1,76 @@
+---
+/**
+ * Layout para las páginas de texto en Markdown (privacidad, términos).
+ * Se usa desde el frontmatter con `layout: ../layouts/LegalLayout.astro`.
+ *
+ * Campos del frontmatter:
+ *   title        (obligatorio) Título de la página.
+ *   description  Resumen para buscadores.
+ *   vigencia     Fecha de entrada en vigencia, AAAA-MM-DD.
+ *   version      Versión del documento, p. ej. "1.0".
+ *   borrador     true mientras el contenido no esté aprobado: muestra un aviso arriba.
+ */
+import Layout from './Layout.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { formatearFecha } from '../data/app';
+
+const { frontmatter } = Astro.props;
+const vigencia = formatearFecha(frontmatter.vigencia ?? null);
+---
+
+<Layout title={frontmatter.title} description={frontmatter.description}>
+	<article class="container-text legal">
+		{frontmatter.borrador && (
+			<Pendiente>
+				Este documento es una plantilla en borrador. Su contenido aún no es válido.
+			</Pendiente>
+		)}
+		<h1>{frontmatter.title}</h1>
+		<p class="meta">
+			Versión {frontmatter.version ?? <span class="pendiente-inline">Pendiente</span>}
+			· Vigente desde {vigencia ?? <span class="pendiente-inline">Pendiente</span>}
+		</p>
+		<slot />
+	</article>
+</Layout>
+
+<style>
+	.legal {
+		padding-block: 3rem 4rem;
+	}
+
+	.meta {
+		color: var(--color-muted);
+		margin-top: -0.5rem;
+	}
+
+	.legal :global(h2) {
+		margin-top: 2.5rem;
+	}
+
+	.legal :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		margin-block: 1rem;
+	}
+
+	.legal :global(th),
+	.legal :global(td) {
+		border: 1px solid var(--color-border);
+		padding: 0.5rem 0.75rem;
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.legal :global(blockquote) {
+		margin: 1rem 0;
+		padding: 0.75rem 1rem;
+		background: var(--color-pending-bg);
+		color: var(--color-pending-ink);
+		border-radius: 0.5rem;
+	}
+
+	.legal :global(blockquote p) {
+		margin: 0;
+	}
+</style>

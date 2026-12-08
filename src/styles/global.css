@@ -1,0 +1,168 @@
+/*
+ * Tokens provisionales, tomados de las capturas de la app.
+ * Hay que confirmarlos con el tema del código de la app (docs/checklist-landing.md, sección 2).
+ */
+:root {
+	--color-primary: #0c6f50;
+	--color-primary-dark: #0a5a41;
+	--color-primary-soft: #e3f0ea;
+	--color-ink: #1f2a22;
+	--color-ink-brand: #28341c;
+	--color-muted: #56655c;
+	--color-accent: #f0b7c6;
+	--color-bg: #f7f9f8;
+	--color-surface: #ffffff;
+	--color-border: #dde5e1;
+	--color-pending-bg: #fff1c9;
+	--color-pending-ink: #6b4100;
+
+	/* La app parece usar Nunito. Hasta tener los archivos de la fuente se usa la del sistema. */
+	--font-sans: 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	--radius: 1rem;
+	--radius-pill: 999px;
+	--container: 72rem;
+	--container-text: 46rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-sans);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--color-ink);
+	background: var(--color-bg);
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+main {
+	flex: 1;
+}
+
+img,
+video,
+svg {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--color-primary);
+	text-underline-offset: 0.15em;
+}
+
+a:hover {
+	color: var(--color-primary-dark);
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-primary);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+	color: var(--color-ink);
+	text-wrap: balance;
+}
+
+code {
+	font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	font-size: 0.9em;
+	background: var(--color-primary-soft);
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	word-break: break-all;
+}
+
+.container {
+	width: min(100% - 2.5rem, var(--container));
+	margin-inline: auto;
+}
+
+.container-text {
+	width: min(100% - 2.5rem, var(--container-text));
+	margin-inline: auto;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 3rem;
+	padding: 0.75rem 1.5rem;
+	border-radius: var(--radius-pill);
+	font-weight: 700;
+	text-decoration: none;
+	border: 2px solid transparent;
+	cursor: pointer;
+}
+
+.btn-primary {
+	background: var(--color-primary);
+	color: #fff;
+}
+
+.btn-primary:hover {
+	background: var(--color-primary-dark);
+	color: #fff;
+}
+
+.btn-secondary {
+	background: transparent;
+	color: var(--color-ink);
+	border-color: var(--color-border);
+}
+
+.btn[aria-disabled='true'] {
+	background: var(--color-border);
+	color: var(--color-muted);
+	cursor: not-allowed;
+}
+
+/* Marca de contenido pendiente. Ver src/components/Pendiente.astro */
+.pendiente-inline {
+	display: inline-block;
+	background: var(--color-pending-bg);
+	color: var(--color-pending-ink);
+	font-weight: 700;
+	font-size: 0.85em;
+	padding: 0 0.5em;
+	border-radius: 4px;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

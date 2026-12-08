@@ -1,11 +1,207 @@
 ---
-import Welcome from '../components/Welcome.astro';
+/**
+ * Landing principal. Esqueleto básico: estructura y textos base, sin animaciones.
+ * Después se agregan las cards 3D de fichas, el mockup del teléfono con video y Lenis + GSAP
+ * (ver docs/checklist-landing.md, sección 11).
+ */
 import Layout from '../layouts/Layout.astro';
+import BotonesDescarga from '../components/BotonesDescarga.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { app } from '../data/app';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const funciones = [
+	{
+		id: 'fichas',
+		titulo: 'Fichas de especies',
+		texto: 'Aves, plantas, insectos, mamíferos, reptiles, anfibios y hongos del humedal, con fotos, clasificación taxonómica y estado de conservación.',
+	},
+	{
+		id: 'qr',
+		titulo: 'Códigos QR en el sendero',
+		texto: 'Escanea el código de una estación y abre la ficha de la especie al instante, sin buscarla.',
+	},
+	{
+		id: 'mapa',
+		titulo: 'Mapa del sendero',
+		texto: 'Recorre las estaciones del humedal con el trazado completo, vista satelital y la estación más cercana a ti.',
+	},
+	{
+		id: 'humedal',
+		titulo: 'Conoce el humedal',
+		texto: 'Componentes del ecosistema (agua, aves, flora y más) y anuncios educativos del comité.',
+	},
+	{
+		id: 'comunidad',
+		titulo: 'Reporta avistamientos',
+		texto: 'Comparte lo que viste con foto y ubicación. El comité revisa cada reporte antes de publicarlo en la comunidad.',
+	},
+	{
+		id: 'offline',
+		titulo: 'Funciona sin señal',
+		texto: 'Descarga las fichas y el mapa antes de tu visita y consúltalos en el sendero, aunque no haya internet.',
+	},
+];
 ---
 
 <Layout>
-	<Welcome />
+	<!-- HERO -->
+	<section class="hero">
+		<div class="container hero-grid">
+			<div>
+				<p class="kicker">App de educación ambiental · Popayán</p>
+				<h1>{app.nombre}</h1>
+				<p class="lead">{app.eslogan ?? app.descripcionCorta}</p>
+				<BotonesDescarga />
+			</div>
+			<!-- Pendiente: mockup del teléfono con la grabación de la app y cards 3D flotando. -->
+			<div class="mockup-placeholder" aria-hidden="true">
+				<div class="telefono">
+					<span>Captura o video<br />de la app</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- FUNCIONES -->
+	<section class="seccion" aria-labelledby="titulo-funciones">
+		<div class="container">
+			<h2 id="titulo-funciones">Todo el humedal en tu bolsillo</h2>
+			<ul class="funciones">
+				{funciones.map((f) => (
+					<li id={f.id} class="funcion">
+						<h3>{f.titulo}</h3>
+						<p>{f.texto}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<!-- SOBRE EL HUMEDAL -->
+	<section class="seccion seccion-alt" aria-labelledby="titulo-humedal">
+		<div class="container-text">
+			<h2 id="titulo-humedal">Sobre el Humedal La Orquídea</h2>
+			<p>
+				El Humedal La Orquídea, en el barrio La María Occidente de Popayán, es un ecosistema en
+				recuperación que el {app.organizacion} protege desde hace años, con el apoyo de
+				voluntarios de la Universidad del Cauca.
+			</p>
+			<Pendiente>
+				Texto aprobado por el comité, fotos del humedal con autor y permiso, y datos para la
+				visita (dirección, horarios, contacto), si se quieren publicar.
+			</Pendiente>
+		</div>
+	</section>
+
+	<!-- LLAMADO FINAL -->
+	<section class="seccion cta" aria-labelledby="titulo-cta">
+		<div class="container-text">
+			<h2 id="titulo-cta">Descárgala antes de tu visita</h2>
+			<p>Por ahora la app está disponible para Android como archivo APK.</p>
+			<BotonesDescarga />
+		</div>
+	</section>
 </Layout>
+
+<style>
+	.hero {
+		padding-block: 4rem;
+		background: linear-gradient(180deg, var(--color-primary-soft), var(--color-bg));
+	}
+
+	.hero-grid {
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	@media (min-width: 52rem) {
+		.hero-grid {
+			grid-template-columns: 1.2fr 1fr;
+		}
+	}
+
+	.kicker {
+		color: var(--color-primary);
+		font-weight: 700;
+		margin: 0;
+	}
+
+	h1 {
+		font-size: clamp(2.25rem, 6vw, 3.75rem);
+		margin: 0.25rem 0 1rem;
+		color: var(--color-ink-brand);
+	}
+
+	.lead {
+		font-size: 1.2rem;
+		color: var(--color-muted);
+		max-width: 34rem;
+		margin-bottom: 2rem;
+	}
+
+	.mockup-placeholder {
+		display: flex;
+		justify-content: center;
+	}
+
+	.telefono {
+		width: min(16rem, 70vw);
+		aspect-ratio: 9 / 20;
+		border-radius: 2.5rem;
+		border: 10px solid var(--color-ink-brand);
+		background: var(--color-surface);
+		display: grid;
+		place-items: center;
+		text-align: center;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+	}
+
+	.seccion {
+		padding-block: 4rem;
+	}
+
+	.seccion-alt {
+		background: var(--color-surface);
+	}
+
+	h2 {
+		font-size: clamp(1.75rem, 4vw, 2.5rem);
+		margin-top: 0;
+	}
+
+	.funciones {
+		list-style: none;
+		padding: 0;
+		margin: 2rem 0 0;
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	}
+
+	.funcion {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		padding: 1.5rem;
+	}
+
+	.funcion h3 {
+		margin: 0 0 0.5rem;
+		color: var(--color-primary);
+	}
+
+	.funcion p {
+		margin: 0;
+		color: var(--color-muted);
+	}
+
+	.cta {
+		text-align: center;
+	}
+
+	.cta :global(.botones) {
+		justify-content: center;
+	}
+</style>

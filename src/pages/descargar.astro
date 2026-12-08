@@ -1,0 +1,178 @@
+---
+/**
+ * Descarga del APK. Los datos salen de src/data/app.ts: no edites los valores aquí.
+ */
+import Layout from '../layouts/Layout.astro';
+import BotonesDescarga from '../components/BotonesDescarga.astro';
+import Pendiente from '../components/Pendiente.astro';
+import Valor from '../components/Valor.astro';
+import { app, formatearFecha } from '../data/app';
+
+const fecha = formatearFecha(app.fechaPublicacion);
+const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB} MB` : null;
+---
+
+<Layout title="Descargar" description={`Descarga ${app.nombre} para Android: versión, requisitos e instrucciones de instalación.`}>
+	<div class="container-text pagina">
+		<h1>Descargar {app.nombre}</h1>
+		<p class="lead">
+			Por ahora la app se distribuye como archivo APK para Android. Pronto estará en Google Play y
+			App Store.
+		</p>
+
+		<BotonesDescarga irAPaginaDescarga={false} />
+
+		<p class="ios" id="aviso-ios" hidden>
+			Parece que estás en un iPhone o iPad. La versión para iOS estará disponible próximamente en
+			App Store.
+		</p>
+
+		<section aria-labelledby="titulo-version">
+			<h2 id="titulo-version">Versión actual</h2>
+			<dl class="datos">
+				<dt>Versión</dt>
+				<dd>{app.version}{app.versionCode && ` (código ${app.versionCode})`}</dd>
+				<dt>Fecha de publicación</dt>
+				<dd><Valor v={fecha} /></dd>
+				<dt>Tamaño</dt>
+				<dd><Valor v={tamano} /></dd>
+				<dt>Paquete</dt>
+				<dd><code>{app.packageId}</code></dd>
+				<dt>SHA-256</dt>
+				<dd>{app.apk.sha256 ? <code>{app.apk.sha256}</code> : <Valor v={null} />}</dd>
+			</dl>
+
+			<details>
+				<summary>¿Para qué sirve el código SHA-256?</summary>
+				<p>
+					Sirve para comprobar que el archivo que descargaste es el original y no fue modificado.
+					Desde un computador, calcula el código del archivo y compáralo con el de arriba: deben
+					ser idénticos.
+				</p>
+				<ul>
+					<li>Windows (PowerShell o CMD): <code>certutil -hashfile nombre-del-archivo.apk SHA256</code></li>
+					<li>macOS: <code>shasum -a 256 nombre-del-archivo.apk</code></li>
+					<li>Linux: <code>sha256sum nombre-del-archivo.apk</code></li>
+				</ul>
+			</details>
+		</section>
+
+		<section aria-labelledby="titulo-requisitos">
+			<h2 id="titulo-requisitos">Requisitos</h2>
+			<ul>
+				<li>Sistema operativo: <Valor v={app.androidMinimo} /></li>
+				<li>Espacio libre: el APK más el contenido que descargues para usar sin conexión.</li>
+				<li>Internet para la primera descarga de contenido. Después las fichas y el mapa funcionan sin señal.</li>
+			</ul>
+
+			<h3>Permisos que pide la app</h3>
+			{!app.permisosConfirmados && (
+				<Pendiente>Confirmar esta lista con el AndroidManifest del APK de release.</Pendiente>
+			)}
+			<ul>
+				{app.permisos.map((p) => (
+					<li><strong>{p.nombre}:</strong> {p.motivo}</li>
+				))}
+			</ul>
+		</section>
+
+		<section aria-labelledby="titulo-instalar">
+			<h2 id="titulo-instalar">Cómo instalarla</h2>
+			<p>
+				Como la app todavía no está en Google Play, Android te pedirá permiso para instalar un
+				archivo descargado. Los nombres exactos de las opciones cambian según la marca del teléfono.
+			</p>
+			<ol class="pasos">
+				<li>Toca <strong>Descargar APK</strong> en esta página desde tu teléfono Android.</li>
+				<li>Cuando termine, abre el archivo desde la notificación o desde la app <strong>Archivos → Descargas</strong>.</li>
+				<li>
+					Si aparece el mensaje <em>"Por tu seguridad, el teléfono no puede instalar apps
+					desconocidas de esta fuente"</em>, toca <strong>Configuración</strong> y activa
+					<strong>Permitir de esta fuente</strong>.
+				</li>
+				<li>Vuelve atrás y toca <strong>Instalar</strong>.</li>
+				<li>
+					Si Google Play Protect muestra una advertencia, es porque la app aún no está en la tienda.
+					Si descargaste el archivo desde esta página, toca <strong>Más detalles → Instalar de todas formas</strong>.
+				</li>
+				<li>Cuando termine, puedes volver a desactivar el permiso del paso 3.</li>
+			</ol>
+			<Pendiente>Capturas de cada paso en un teléfono real (opcional, pero ayuda mucho).</Pendiente>
+
+			<h3>Actualizar a una versión nueva</h3>
+			<p>
+				Descarga el APK nuevo desde esta página e instálalo encima del anterior. Tu cuenta y el
+				contenido descargado se conservan.
+			</p>
+		</section>
+
+		<p class="ayuda">
+			¿Tienes problemas para instalarla? Visita la página de <a href="/soporte">soporte</a>.
+		</p>
+	</div>
+</Layout>
+
+<script>
+	const esIOS =
+		/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+		(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+	if (esIOS) document.getElementById('aviso-ios')?.removeAttribute('hidden');
+</script>
+
+<style>
+	.pagina {
+		padding-block: 3rem 2rem;
+	}
+
+	.lead {
+		font-size: 1.15rem;
+		color: var(--color-muted);
+	}
+
+	.ios {
+		margin-top: 1rem;
+		padding: 0.75rem 1rem;
+		background: var(--color-primary-soft);
+		border-radius: 0.75rem;
+	}
+
+	section {
+		margin-top: 3rem;
+	}
+
+	.datos {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.5rem 1.5rem;
+		margin: 0 0 1rem;
+	}
+
+	.datos dt {
+		font-weight: 700;
+	}
+
+	.datos dd {
+		margin: 0;
+		min-width: 0;
+	}
+
+	details {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 0.75rem;
+		padding: 0.75rem 1rem;
+	}
+
+	summary {
+		cursor: pointer;
+		font-weight: 700;
+	}
+
+	.pasos li {
+		margin-bottom: 0.5rem;
+	}
+
+	.ayuda {
+		margin-top: 3rem;
+	}
+</style>
