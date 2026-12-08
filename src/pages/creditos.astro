@@ -1,0 +1,171 @@
+---
+/**
+ * Créditos de las fotos y fuentes de los datos de las fichas.
+ * - Las fotos salen de src/data/creditos-fotos.json (autor, licencia y observación de iNaturalist).
+ * - Si una ficha no tiene créditos registrados, aparece como "Pendiente".
+ */
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Pendiente from '../components/Pendiente.astro';
+import { app } from '../data/app';
+import { fichas, conteoPorCategoria, LICENCIAS } from '../data/fichas';
+
+const grupos = conteoPorCategoria.map((c) => ({
+	...c,
+	fichas: fichas.filter((f) => f.categoria === c.categoria),
+}));
+const sinCreditos = fichas.filter((f) => !f.creditos.length);
+const autores = new Set(fichas.flatMap((f) => f.creditos.map((c) => c.autor))).size;
+---
+
+<Layout title="Créditos" description={`Autores y licencias de las fotos y fuentes de los datos de las fichas de ${app.nombre}.`}>
+	<div class="container-text pagina">
+		<h1>Créditos</h1>
+		<p>
+			Las fotos de las fichas son observaciones de{' '}<a href="https://www.inaturalist.org">iNaturalist</a> que sus
+			autores publicaron con licencias libres. Cada ficha de la app tiene tres fotos de {autores} personas en total;
+			la primera de cada especie es la que aparece en las cartas de esta página web. En las cartas las fotos están
+			recortadas y reducidas.
+		</p>
+
+		{sinCreditos.length > 0 && (
+			<Pendiente>Faltan los créditos de: {sinCreditos.map((f) => f.nombre).join(', ')}. Agrégalos en src/data/creditos-fotos.json.</Pendiente>
+		)}
+
+		<section aria-labelledby="titulo-fotos">
+			<h2 id="titulo-fotos">Fotos de las fichas</h2>
+			{grupos.map((g) => (
+				<section class="grupo" aria-label={g.plural}>
+					<h3 style={`--cat: ${g.color}`}>{g.plural}</h3>
+					<ul class="especies">
+						{g.fichas.map((f) => (
+							<li class="especie">
+								{f.foto ? (
+									<Image src={f.foto} alt="" width={96} height={144} class="miniatura" />
+								) : (
+									<span class="miniatura" />
+								)}
+								<div>
+									<p class="nombre">
+										{f.nombre} <i>{f.cientifico}</i>
+									</p>
+									<ol class="fotos">
+										{f.creditos.map((c, i) => (
+											<li>
+												<span class="cual">{i === 0 ? 'Carta' : `Foto ${i + 1}`}</span>
+												{c.licencia === 'CC0' ? `${c.autor}, dominio público` : `© ${c.autor}`} ·{' '}
+												<a href={LICENCIAS[c.licencia]} rel="license">{c.licencia}</a> ·{' '}
+												<a href={c.observacion}>observación</a>
+											</li>
+										))}
+									</ol>
+								</div>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+		</section>
+
+		<section aria-labelledby="titulo-datos">
+			<h2 id="titulo-datos">Datos de las fichas</h2>
+			<ul>
+				<li>
+					<strong>Taxonomía</strong> (reino, clase, orden, familia y nombre científico):{' '}
+					<a href="https://www.inaturalist.org/taxa">taxonomía de iNaturalist</a>, contrastada con el{' '}
+					<a href="https://doi.org/10.15468/39omei">GBIF Backbone Taxonomy</a> (GBIF Secretariat, CC BY 4.0).
+				</li>
+				<li>
+					<strong>Estado de conservación</strong>: categoría de la{' '}
+					<a href="https://www.iucnredlist.org">Lista Roja de la UICN</a> consultada a través de GBIF. Si la
+					especie no tiene evaluación, la ficha dice "No evaluada".
+				</li>
+				<li>
+					<strong>Alimentación y papel en el humedal</strong>: textos redactados para las fichas.
+				</li>
+			</ul>
+			<Pendiente>
+				Los textos de alimentación y papel en el humedal son un borrador: falta que el Comité Ambiental La Orquídea
+				los revise y confirme.
+			</Pendiente>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.pagina {
+		padding-block: 3rem 2rem;
+	}
+
+	section {
+		margin-top: 2.5rem;
+	}
+
+	.grupo {
+		margin-top: 2rem;
+	}
+
+	h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+	}
+
+	h3::before {
+		content: '';
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 50%;
+		background: var(--cat);
+	}
+
+	.especies {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.especie {
+		display: grid;
+		grid-template-columns: 48px 1fr;
+		gap: 1rem;
+		align-items: start;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.miniatura {
+		width: 48px;
+		height: 72px;
+		object-fit: cover;
+		border-radius: 0.4rem;
+		background: var(--color-surface);
+	}
+
+	.nombre {
+		margin: 0 0 0.35rem;
+		font-weight: 700;
+	}
+
+	.nombre i {
+		font-weight: 400;
+		color: var(--color-muted);
+	}
+
+	.fotos {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--color-muted);
+	}
+
+	.cual {
+		display: inline-block;
+		min-width: 3.6rem;
+		font-weight: 700;
+		color: var(--neutro-700);
+	}
+</style>

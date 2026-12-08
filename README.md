@@ -20,7 +20,7 @@ La lista completa de pendientes y el análisis de viabilidad están en `docs/che
 ## Tecnologías
 
 - [Astro](https://docs.astro.build) 7: sitio estático.
-- [Lenis](https://lenis.darkroom.engineering) para el scroll suave y [GSAP](https://gsap.com) (solo su reloj de animación). Las cartas 3D son CSS 3D, sin WebGL.
+- [Lenis](https://lenis.darkroom.engineering) para el scroll suave y [GSAP](https://gsap.com) (solo su reloj de animación). La espiral de cartas es CSS 3D; el doblez de la carta y la mancha de tinta del capítulo 02 usan WebGL directo (`src/scripts/pliegue.ts`, sin librerías), con respaldo en CSS si el navegador no tiene WebGL.
 - Fuentes autoalojadas con Fontsource: Fraunces (titulares) y Nunito (texto).
 
 ## Requisitos
@@ -54,6 +54,7 @@ Astro crea cada ruta a partir del nombre del archivo en `src/pages/`.
 | `/terminos` | `src/pages/terminos.md` | **Plantilla en Markdown** | Términos de uso |
 | `/soporte` | `src/pages/soporte.astro` | **Plantilla Astro** | Contacto, horario, tiempos de respuesta, período de soporte y preguntas frecuentes |
 | `/eliminar-cuenta` | `src/pages/eliminar-cuenta.astro` | **Plantilla Astro** | Cómo borrar la cuenta desde la app o sin ella, qué datos se borran y en qué plazo |
+| `/creditos` | `src/pages/creditos.astro` | Página Astro | Autor y licencia de cada foto de las fichas y fuentes de los datos. Se genera desde `src/data/creditos-fotos.json` |
 | Cualquier ruta inexistente | `src/pages/404.astro` | Página Astro | Página de error |
 
 ### Cómo completar las plantillas
@@ -100,7 +101,7 @@ Para publicar una versión nueva del APK:
 
 ## Fichas, mapa y cifras
 
-La landing no escribe a mano ninguna cifra ni especie: todo sale de `src/data/fichas.json` y `src/data/mapa.json`, que genera `npm run exportar` (script `scripts/exportar-contenido.mjs`). Ese comando también descarga la miniatura de cada ficha a `src/assets/cartas/`. Vuelve a ejecutarlo cuando el comité agregue fichas y, antes de publicar, contra la API de producción. Las fichas de prueba se excluyen con la lista `EXCLUIR` del script.
+La landing no escribe a mano ninguna cifra ni especie: todo sale de `src/data/fichas.json` y `src/data/mapa.json`, que genera `npm run exportar` (script `scripts/exportar-contenido.mjs`). Ese comando también descarga la miniatura de cada ficha a `src/assets/cartas/`. Vuelve a ejecutarlo cuando el comité agregue fichas y, antes de publicar, contra la API de producción. Las fichas de prueba se excluyen con la lista `EXCLUIR` del script. Los créditos de las fotos no vienen de la API: si se agrega una ficha, agrega el autor, la licencia y el enlace de sus fotos en `src/data/creditos-fotos.json` (la página `/creditos` marca como pendientes las que falten).
 
 ## Capturas de la app
 

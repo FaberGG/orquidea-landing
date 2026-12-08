@@ -2,20 +2,25 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import BotonesDescarga from '../components/BotonesDescarga.astro';
-import Pendiente from '../components/Pendiente.astro';
 import Carta from '../components/landing/Carta.astro';
 import Telefono from '../components/landing/Telefono.astro';
 import AppScreen from '../components/landing/AppScreen.astro';
+import Palabras from '../components/landing/Palabras.astro';
 import LogoBlanco from '../assets/marca/orquidea-blanco.svg';
 import Icono from '../assets/marca/orquidea-icono.svg';
+import logoComite from '../assets/marca/comite-la-orquidea.png';
 import { textos as t } from '../data/landing';
+import { app } from '../data/app';
+import { enlacesLegales } from '../data/enlaces';
 import { CATEGORIAS, conteoPorCategoria, fichaDestacada, fichas, seleccionarCartas, totalFichas } from '../data/fichas';
 import { proyectar } from '../data/mapa';
 
 const cartas = seleccionarCartas(20);
 const maxCategoria = conteoPorCategoria[0]?.n ?? 1;
 const mapa = proyectar(1000, 0.08);
-const enLinea = fichas.find((f) => f.nombre === 'Azulejo' && f.foto) ?? fichaDestacada;
+// Aves que se turnan en el titular del capítulo 03.
+const AVES = ['Azulejo', 'Reinita dorada', 'Titiribí pechirrojo'];
+const avesTitular = AVES.map((n) => fichas.find((f) => f.nombre === n && f.foto)).filter((f) => f !== undefined);
 
 // Rueda de la comunidad: fotos de especies alternadas con sellos de categoría.
 const fotosRueda = fichas.filter((f) => f.foto && f !== fichaDestacada).slice(0, 6);
@@ -28,58 +33,69 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 
 <Layout variante="landing">
 	<div class="landing">
-		<!-- Escena 3D fija: espiral → abanico → una carta → teléfono (ver animation-style.md §5) -->
+		<!-- Escena 3D fija: espiral → abanico → una carta → doblez (WebGL) → teléfono (animation-style.md §5) -->
 		<div class="escena" aria-hidden="true">
 			<div class="espiral">
 				{cartas.map((f, i) => <Carta ficha={f} class="carta-escena" carga={i < 10 ? 'eager' : 'lazy'} />)}
 			</div>
+			<canvas class="lienzo-carta"></canvas>
 		</div>
 
 		<!-- 00 · Hero -->
 		<section id="inicio" class="cap hero" data-tema="oscuro">
-			<p class="colon"><span>App del Humedal La Orquídea</span><span>Capítulo 00</span></p>
-			<p class="hero-nota">{t.hero.nota}</p>
-			<h1 class="hero-titulo">{t.hero.titulo[0]} <em>{t.hero.titulo[1]}</em></h1>
+			<!-- Nota y titular sobre una franja que se funde con la escena; se van con el header al primer scroll. -->
+			<div class="hero-cabeza">
+				<p class="hero-nota">{t.hero.nota}</p>
+				<h1 class="hero-titulo" data-entra="aparece">
+					<Palabras texto={t.hero.titulo[0]} />
+					<em><Palabras texto={t.hero.titulo[1]} desde={2} /></em>
+				</h1>
+			</div>
 			<ul class="abanico" aria-label="Algunas especies del humedal">
 				{cartas.slice(0, 5).map((f) => <li><Carta ficha={f} /></li>)}
 			</ul>
-			<div class="hero-pie">
-				<a class="btn-flor" href="/descargar">{t.hero.boton}</a>
-				<span>{t.hero.secundario}</span>
-			</div>
 		</section>
 
-		<!-- 01 · Problema -->
+		<!-- 01 · Problema: el texto tapa las cartas mientras se recogen -->
 		<section id="por-que" class="cap problema" data-tema="oscuro">
-			<p class="colon"><span>{t.problema.colontitulo}</span><span>Capítulo 01</span></p>
-			<h2 class="escalonado">{t.problema.titulo.map((l) => <span>{l}</span>)}</h2>
-			<p class="texto">{t.problema.cuerpo}</p>
+			<p class="colon" data-entra="sube"><span>{t.problema.colontitulo}</span><span>Capítulo 01</span></p>
+			<h2 class="escalonado" data-entra="lineas">
+				{t.problema.titulo.map((l, i) => <span style={`--l:${i}`}>{l}</span>)}
+			</h2>
+			<p class="texto" data-entra="sube" style="--d: 0.3s">{t.problema.cuerpo}</p>
 		</section>
 
-		<!-- 02 · Fichas: el teléfono aparece alrededor de la carta -->
+		<!-- 02 · Fichas: entra la tinta y el teléfono aparece alrededor de la carta -->
 		<section id="fichas" class="cap fichas" data-tema="claro">
 			<div class="fijo">
-				<p class="colon"><span>{t.fichas.colontitulo}</span><span>Capítulo 02</span></p>
-				<p class="cifra" aria-hidden="true">{totalFichas}</p>
-				<h2 class="titulo-fichas">{t.fichas.titulo[0]}<br />{t.fichas.titulo[1]}</h2>
-				<p class="lado izq"><strong>{totalFichas} {t.fichas.cifra}.</strong> {t.fichas.izquierda}</p>
-				<p class="lado der">{t.fichas.derecha}</p>
-				<Telefono class="entra tel-fichas">
-					<AppScreen pantalla="ficha" />
-				</Telefono>
+				<canvas class="tinta" aria-hidden="true"></canvas>
+				<div class="contenido-fichas">
+					<p class="colon" data-entra="sube" data-grupo="fichas"><span>{t.fichas.colontitulo}</span><span>Capítulo 02</span></p>
+					<p class="cifra" aria-hidden="true">{totalFichas}</p>
+					<h2 class="titulo-fichas" data-entra="palabras" data-grupo="fichas">
+						<Palabras texto={t.fichas.titulo[0]} /><br /><Palabras texto={t.fichas.titulo[1]} desde={2} />
+					</h2>
+					<p class="lado izq" data-entra="sube" data-grupo="fichas" style="--d: 0.25s"><strong>{totalFichas} {t.fichas.cifra}.</strong> {t.fichas.izquierda}</p>
+					<p class="lado der" data-entra="sube" data-grupo="fichas" style="--d: 0.35s">{t.fichas.derecha}</p>
+					<Telefono class="entra tel-fichas">
+						<AppScreen pantalla="ficha" />
+					</Telefono>
+				</div>
 			</div>
 		</section>
 
-		<!-- 03 · En el sendero: hoja que entra girada -->
+		<!-- 03 · En el sendero: la hoja sube girada sobre el capítulo 02 -->
 		<section id="en-el-sendero" class="cap sendero" data-tema="claro">
 			<article class="hoja">
-				<p class="colon"><span>{t.sendero.colontitulo}</span><span>Capítulo 03</span></p>
-				<h2 class="titulo-hoja">
-					{t.sendero.titulo[0]}
-					{enLinea.foto && <Image src={enLinea.foto} alt="" width={160} class="en-linea" />}
-					<br />{t.sendero.titulo[1]}
+				<p class="colon" data-entra="sube"><span>{t.sendero.colontitulo}</span><span>Capítulo 03</span></p>
+				<h2 class="titulo-hoja" data-entra="palabras">
+					<Palabras texto={t.sendero.titulo[0]} />
+					<span class="en-linea" data-i="0">
+						{avesTitular.map((f) => <Image src={f.foto!} alt="" width={240} />)}
+					</span>
+					<br /><Palabras texto={t.sendero.titulo[1]} desde={3} />
 				</h2>
-				<p class="sub">{t.sendero.subtitulo}</p>
+				<p class="sub" data-entra="sube" style="--d: 0.35s">{t.sendero.subtitulo}</p>
 				<ol class="filas">
 					{t.sendero.filas.map((f, i) => (
 						<li class="fila">
@@ -99,27 +115,39 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		<!-- 04 · QR: tipografía partida con el teléfono -->
 		<section id="escanea" class="cap cap-qr" data-tema="claro">
 			<div class="fijo">
-				<p class="colon"><span>{t.qr.colontitulo}</span><span>Capítulo 04</span></p>
-				<h2 class="partido">
-					<span class="col izq">{t.qr.izquierda.map((p, i) => <span class:list={{ tenue: i === 2 }}>{p}</span>)}</span>
-					<span class="col der">{t.qr.derecha.map((p, i) => <span class:list={{ tenue: i === 2 }}>{p}</span>)}</span>
-				</h2>
-				<Telefono class="entra tel-qr">
-					<div class="capa capa-qr"><AppScreen pantalla="qr" conVideo /></div>
-					<div class="capa capa-estacion"><AppScreen pantalla="estacion" /></div>
-				</Telefono>
-				<p class="lado izq">{t.qr.textoIzquierda}</p>
-				<p class="lado der">{t.qr.textoDerecha}</p>
+				<!-- Queda fijo bajo la hoja del capítulo 03; sus textos entran al descubrirse (data-grupo). -->
+				<div class="qr-textos">
+					<p class="colon" data-entra="sube" data-grupo="qr"><span>{t.qr.colontitulo}</span><span>Capítulo 04</span></p>
+					<h2 class="partido" data-entra="palabras" data-grupo="qr">
+						<span class="col izq">{t.qr.izquierda.map((p, i) => <span class:list={{ tenue: i === 2 }}><Palabras texto={p} desde={i} /></span>)}</span>
+						<span class="col der">{t.qr.derecha.map((p, i) => <span class:list={{ tenue: i === 2 }}><Palabras texto={p} desde={i + 2} /></span>)}</span>
+					</h2>
+					<p class="lado izq" data-entra="sube" data-grupo="qr" style="--d: 0.3s">{t.qr.textoIzquierda}</p>
+					<p class="lado der" data-entra="sube" data-grupo="qr" style="--d: 0.4s">{t.qr.textoDerecha}</p>
+				</div>
+				<div class="qr-tel">
+					<Telefono class="tel-qr">
+						<div class="capa capa-qr"><AppScreen pantalla="qr" conVideo /></div>
+						<div class="capa capa-estacion"><AppScreen pantalla="estacion" /></div>
+					</Telefono>
+				</div>
+				<!-- Al salir, el verde del capítulo 05 entra desde los bordes. -->
+				<canvas class="tinta-qr" aria-hidden="true"></canvas>
 			</div>
 		</section>
 
+		<!-- 05 a 08: cada capítulo queda fijo mientras el siguiente sube por encima -->
+		<div class="pila">
 		<!-- 05 · Mapa: el sendero real se dibuja con el scroll -->
 		<section id="mapa" class="cap cap-mapa" data-tema="oscuro">
-			<p class="colon"><span>{t.mapa.colontitulo}</span><span>Capítulo 05</span></p>
+			<div class="mapa-cont">
+			<p class="colon" data-entra="sube" data-grupo="mapa"><span>{t.mapa.colontitulo}</span><span>Capítulo 05</span></p>
 			<div class="mapa-grid">
 				<div class="mapa-texto">
-					<h2 class="titulo-sec">{t.mapa.titulo[0]}<br />{t.mapa.titulo[1]}</h2>
-					<p class="texto">{t.mapa.cuerpo}</p>
+					<h2 class="titulo-sec" data-entra="palabras" data-grupo="mapa">
+						<Palabras texto={t.mapa.titulo[0]} /><br /><Palabras texto={t.mapa.titulo[1]} desde={2} />
+					</h2>
+					<p class="texto" data-entra="sube" data-grupo="mapa" style="--d: 0.3s">{t.mapa.cuerpo}</p>
 					<ol class="estaciones">
 						{mapa.marcas.map((m, i) => (
 							<li data-t={m.t.toFixed(3)}>
@@ -139,15 +167,20 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 						</g>
 					))}
 				</svg>
-				<Telefono class="tel-mapa"><AppScreen pantalla="mapa" conVideo /></Telefono>
+				<div class="tel-mapa-caja" data-entra="sube" data-grupo="mapa" style="--d: 0.2s">
+					<Telefono class="tel-mapa"><AppScreen pantalla="mapa" conVideo /></Telefono>
+				</div>
+			</div>
 			</div>
 		</section>
 
 		<!-- 06 · Biodiversidad: cifras calculadas -->
 		<section id="biodiversidad" class="cap bio" data-tema="oscuro">
-			<p class="colon"><span>{t.biodiversidad.colontitulo}</span><span>Capítulo 06</span></p>
-			<h2 class="titulo-sec">{t.biodiversidad.titulo[0]}<br />{t.biodiversidad.titulo[1]}</h2>
-			<p class="texto">{t.biodiversidad.cuerpo}</p>
+			<p class="colon" data-entra="sube"><span>{t.biodiversidad.colontitulo}</span><span>Capítulo 06</span></p>
+			<h2 class="titulo-sec" data-entra="palabras">
+				<Palabras texto={t.biodiversidad.titulo[0]} /><br /><Palabras texto={t.biodiversidad.titulo[1]} desde={3} />
+			</h2>
+			<p class="texto" data-entra="sube" style="--d: 0.3s">{t.biodiversidad.cuerpo}</p>
 			<ul class="columnas">
 				{conteoPorCategoria.map((c, i) => {
 					const ejemplo = fichas.find((f) => f.categoria === c.categoria && f.foto);
@@ -162,42 +195,65 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 					);
 				})}
 			</ul>
-			<p class="nota">{totalFichas} fichas en {conteoPorCategoria.length} categorías.</p>
+			<p class="nota" data-entra="sube">{totalFichas} fichas en {conteoPorCategoria.length} categorías.</p>
 		</section>
 
-		<!-- 07 · Comunidad: rueda que gira con el scroll -->
-		<section id="comunidad" class="cap comunidad" data-tema="claro">
-			<p class="colon"><span>{t.comunidad.colontitulo}</span><span>Capítulo 07</span></p>
-			<div class="rueda" aria-hidden="true">
-				{rueda.map((r, i) => (
-					<div class="rayo" style={`--a:${i * 36}deg;--d:${i % 3}`}>
-						{r.tipo === 'foto' ? (
-							<span class="emblema foto">{r.ficha.foto && <Image src={r.ficha.foto} alt="" width={200} />}</span>
-						) : (
-							<span class="emblema sello" style={`--cat:${r.cat.color}`}><b>{r.cat.n}</b>{r.cat.plural}</span>
-						)}
+		<!-- 07 y 08: el panel de la comunidad sube y deja ver la pantalla final, fija debajo -->
+		<div class="final">
+			<section id="comunidad" class="cap comunidad" data-tema="claro">
+				<p class="colon" data-entra="sube"><span>{t.comunidad.colontitulo}</span><span>Capítulo 07</span></p>
+				<div class="rueda" data-entra="rueda" aria-hidden="true">
+					{rueda.map((r, i) => (
+						<div class="rayo" style={`--a:${i * 36}deg;--d:${i % 3};--j:${i}`}>
+							{r.tipo === 'foto' ? (
+								<span class="emblema foto">{r.ficha.foto && <Image src={r.ficha.foto} alt="" width={200} />}</span>
+							) : (
+								<span class="emblema sello" style={`--cat:${r.cat.color}`}><b>{r.cat.n}</b>{r.cat.plural}</span>
+							)}
+						</div>
+					))}
+				</div>
+				<div class="comunidad-centro">
+					<p class="frase" data-entra="sube">{t.comunidad.frase}</p>
+					<h2 class="titulo-sec" data-entra="palabras">{t.comunidad.titulo.map((l, i) => <span><Palabras texto={l} desde={i} /></span>)}</h2>
+					<p class="texto" data-entra="sube" style="--d: 0.3s">{t.comunidad.cuerpo}</p>
+					<div data-entra="sube" style="--d: 0.4s">
+						<Telefono class="tel-comunidad"><AppScreen pantalla="comunidad" /></Telefono>
 					</div>
-				))}
-			</div>
-			<div class="comunidad-centro">
-				<p class="frase">{t.comunidad.frase}</p>
-				<h2 class="titulo-sec">{t.comunidad.titulo.map((l) => <span>{l}</span>)}</h2>
-				<p class="texto">{t.comunidad.cuerpo}</p>
-				<Telefono class="tel-comunidad"><AppScreen pantalla="comunidad" /></Telefono>
-			</div>
-		</section>
+				</div>
+			</section>
 
-		<!-- 08 · Cierre -->
-		<section id="descargar" class="cap cierre" data-tema="oscuro">
-			<p class="colon"><span>{t.cierre.colontitulo}</span><span>Capítulo 08</span></p>
-			<div class="icono-halo"><Icono class="icono" aria-hidden="true" /></div>
-			<h2 class="titulo-sec">{t.cierre.titulo[0]}<br />{t.cierre.titulo[1]}</h2>
-			<p class="texto">{t.cierre.cuerpo}</p>
-			<BotonesDescarga />
-			<div class="creditos">
-				<Pendiente>Créditos de las fotos de las fichas: falta registrar autor y licencia de cada foto.</Pendiente>
-			</div>
-		</section>
+			<!-- 08 · Pantalla final: descarga y pie -->
+			<section id="descargar" class="cap cierre" data-tema="oscuro">
+				<p class="colon"><span>{t.cierre.colontitulo}</span><span>Capítulo 08</span></p>
+				<div class="cierre-centro">
+					<div class="icono-halo"><Icono class="icono" aria-hidden="true" /></div>
+					<h2 class="titulo-sec">{t.cierre.titulo[0]}<br />{t.cierre.titulo[1]}</h2>
+					<p class="texto">{t.cierre.cuerpo}</p>
+					<BotonesDescarga tiendasCompactas />
+					<p class="creditos">
+						Fotos de las fichas: observaciones de iNaturalist con licencias CC BY, CC BY-SA y CC0.{' '}
+						<a href="/creditos">Ver autores y licencias</a>
+					</p>
+				</div>
+				<footer class="pie">
+					<div class="pie-quien">
+						<span class="comite"><Image src={logoComite} alt={app.organizacion} width={150} /></span>
+						<p>Desarrollada por {app.desarrollador}.<br />© {new Date().getFullYear()} {app.organizacion}</p>
+					</div>
+					<a class="pie-marca" href="/" aria-label={`${app.nombre}, inicio`}>
+						<LogoBlanco class="pie-logo" aria-hidden="true" />
+						<span>{app.nombre}</span>
+					</a>
+					<nav aria-label="Información legal y ayuda">
+						<ul>
+							{enlacesLegales.map(({ href, texto }) => <li><a href={href}>{texto}</a></li>)}
+						</ul>
+					</nav>
+				</footer>
+			</section>
+		</div>
+		</div>
 
 		<!-- Píldora flotante de descarga -->
 		<a class="pildora" href="/descargar" data-tema="oscuro">
@@ -279,6 +335,58 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		color: var(--logo-oscuro);
 	}
 
+	/* ---------- Entradas (animation-style.md §3) ----------
+	   palabras: cada palabra sube dentro de su máscara (wordRise, stagger 60 ms).
+	   aparece: palabras que llegan con fundido y blur (titular del hero, que tiene sombra).
+	   sube: bloque que sube 24 px con fundido. --d agrega un retardo. */
+	.landing .pal {
+		display: inline-block;
+		vertical-align: top;
+	}
+
+	.landing .pal > span {
+		display: inline-block;
+	}
+
+	.landing [data-entra='palabras'] .pal {
+		overflow: hidden;
+		padding: 0 0.06em 0.12em;
+		margin: 0 -0.06em -0.12em;
+	}
+
+	.anima [data-entra='palabras'] .pal > span {
+		transition: transform 0.78s var(--ease-out) calc(var(--k, 0) * 60ms + var(--d, 0s));
+	}
+
+	.anima [data-entra='palabras']:not(.visto) .pal > span {
+		transform: translateY(118%);
+	}
+
+	.anima [data-entra='aparece'] .pal > span {
+		transition:
+			opacity 0.9s var(--ease-out),
+			transform 1s var(--ease-out),
+			filter 0.9s var(--ease-out);
+		transition-delay: calc(var(--k, 0) * 90ms + 0.15s);
+	}
+
+	.anima [data-entra='aparece']:not(.visto) .pal > span {
+		opacity: 0;
+		transform: translateY(0.3em);
+		filter: blur(10px);
+	}
+
+	.anima [data-entra='sube'] {
+		transition:
+			opacity 0.7s var(--ease-out) var(--d, 0s),
+			translate 0.8s var(--ease-out) var(--d, 0s);
+	}
+
+	.anima [data-entra='sube']:not(.visto) {
+		opacity: 0;
+		translate: 0 24px;
+	}
+
 	/* ---------- Escena 3D ---------- */
 	.escena {
 		display: none;
@@ -322,27 +430,80 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		display: none;
 	}
 
+	.lienzo-carta {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		visibility: hidden;
+	}
+
 	/* ---------- 00 Hero ---------- */
+	/* Con animación, el hero es más alto que la pantalla: al irse el titular,
+	   la espiral sigue sola un tramo antes de empezar a recogerse. */
 	.hero {
 		min-height: 100vh;
 		min-height: 100svh;
 		display: flex;
 		flex-direction: column;
-		padding-top: 88px !important;
+		padding-top: 0 !important;
 	}
 
-	.hero-nota {
+	.anima .hero {
+		height: 150vh;
+	}
+
+	.hero-cabeza {
 		position: relative;
 		z-index: 2;
-		max-width: 44ch;
-		margin: 0 auto;
+		padding-top: 76px;
+	}
+
+	/* Franja del color de fondo desde el header hasta el titular, que se funde con la escena.
+	   Se va con el scroll junto con el header (--salida, 0–1): sube y se desvanece,
+	   y el titular además se encoge. */
+	.anima .hero-cabeza {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 45;
+		padding: 76px var(--pad) 14vh;
+		pointer-events: none;
+		background: linear-gradient(
+			180deg,
+			var(--l-noche) 0%,
+			rgb(4 20 14 / 0.94) 30%,
+			rgb(4 20 14 / 0.75) 52%,
+			rgb(4 20 14 / 0.42) 72%,
+			rgb(4 20 14 / 0.14) 88%,
+			rgb(4 20 14 / 0) 100%
+		);
+		transform: translateY(calc(var(--salida, 0) * -24vh));
+		opacity: calc(1 - var(--salida, 0) * var(--salida, 0));
+		will-change: transform, opacity;
+	}
+
+	.anima .hero-titulo {
+		transform-origin: 50% 0;
+		scale: calc(1 - 0.45 * var(--salida, 0));
+		will-change: scale;
+	}
+
+	/* La nota va a la altura del header. */
+	.hero-nota {
+		position: absolute;
+		top: 13px;
+		left: 50%;
+		width: min(46ch, 36vw);
+		margin: 0;
+		translate: -50% 0;
 		text-align: center;
+		font-size: 14px;
+		line-height: 1.35;
 		color: var(--neutro-200);
 	}
 
 	.hero-titulo {
 		position: relative;
-		z-index: 2;
 		margin: 2vh 0 0;
 		text-align: center;
 		font-family: var(--font-display);
@@ -384,28 +545,43 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		display: none;
 	}
 
-	.hero-pie {
-		position: relative;
+	/* ---------- 01 Problema ---------- */
+	/* El texto tapa la escena con un fondo noche de degradado largo: bajo la primera línea
+	   las cartas se siguen viendo y se apagan poco a poco; abajo, la carta reaparece igual de suave. */
+	.problema {
 		z-index: 2;
-		margin-top: auto;
-		padding-top: 32px;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px 20px;
-		align-items: center;
-		justify-content: center;
-		color: var(--l-musgo);
-		font-weight: 600;
+		padding: 22vh var(--pad) 75vh !important;
 	}
 
-	/* ---------- 01 Problema ---------- */
-	.problema {
-		min-height: 130vh;
-		z-index: 2;
+	.problema::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--l-noche);
+		--degradado: linear-gradient(
+			180deg,
+			rgb(0 0 0 / 0) 18vh,
+			rgb(0 0 0 / 0.08) 28vh,
+			rgb(0 0 0 / 0.25) 38vh,
+			rgb(0 0 0 / 0.5) 48vh,
+			rgb(0 0 0 / 0.75) 58vh,
+			rgb(0 0 0 / 0.92) 68vh,
+			#000 76vh,
+			#000 calc(100% - 62vh),
+			rgb(0 0 0 / 0.92) calc(100% - 54vh),
+			rgb(0 0 0 / 0.75) calc(100% - 45vh),
+			rgb(0 0 0 / 0.5) calc(100% - 35vh),
+			rgb(0 0 0 / 0.25) calc(100% - 24vh),
+			rgb(0 0 0 / 0.08) calc(100% - 12vh),
+			rgb(0 0 0 / 0) 100%
+		);
+		-webkit-mask: var(--degradado);
+		mask: var(--degradado);
 	}
 
 	.escalonado {
-		margin: 6vh 0 0;
+		margin: 4vh 0 0;
 		font-family: var(--font-display);
 		font-weight: 400;
 		font-size: clamp(40px, 7vw, 116px);
@@ -414,14 +590,14 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		letter-spacing: -0.01em;
 	}
 
-	.escalonado span {
+	.escalonado > span {
 		display: block;
 	}
 
-	.escalonado span:nth-child(1) { padding-left: 28%; }
-	.escalonado span:nth-child(2) { padding-left: 10%; }
-	.escalonado span:nth-child(3) { padding-left: 2%; }
-	.escalonado span:nth-child(4) { padding-left: 30%; color: var(--logo-flor); font-style: italic; }
+	.escalonado > span:nth-child(1) { padding-left: 28%; }
+	.escalonado > span:nth-child(2) { padding-left: 10%; }
+	.escalonado > span:nth-child(3) { padding-left: 2%; }
+	.escalonado > span:nth-child(4) { padding-left: 30%; color: var(--logo-flor); font-style: italic; }
 
 	.problema .texto {
 		margin: 6vh 0 0 30%;
@@ -431,7 +607,7 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 	/* ---------- 02 Fichas ---------- */
 	.fichas {
 		padding: 0 !important;
-		height: 320vh;
+		height: 475vh;
 		color: var(--neutro-900);
 	}
 
@@ -449,17 +625,48 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		padding: 88px var(--pad) 40px;
 	}
 
+	.fichas .fijo {
+		padding: 0;
+	}
+
+	/* Fondo del capítulo: lo pinta la tinta (WebGL) y al llenarse queda este color. */
 	.fichas .fijo::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		background: var(--l-niebla);
-		opacity: var(--phone, 1);
+		opacity: var(--lleno, 1);
 	}
 
-	.fichas .fijo > * {
+	/* Sin WebGL, la tinta es un círculo que crece desde la carta. */
+	.sin-gl .fichas .fijo::before {
+		opacity: 1;
+		clip-path: circle(calc(var(--lleno, 1) * 130vmax) at 50% calc(50% + var(--ycarta, 0px)));
+	}
+
+	.fichas .tinta {
+		display: none;
+	}
+
+	.anima:not(.sin-gl) .fichas .tinta {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		visibility: hidden;
+	}
+
+	/* Cuando la hoja del capítulo 03 sube, el capítulo 02 se atenúa (--tapa). */
+	.contenido-fichas {
+		position: absolute;
+		inset: 0;
+		padding: 56px var(--pad) 40px;
+		opacity: calc(1 - var(--tapa, 0) * 0.55);
+	}
+
+	.contenido-fichas > * {
 		position: relative;
-		opacity: var(--phone, 1);
 	}
 
 	.fichas .cifra {
@@ -473,8 +680,8 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		font-size: min(62vh, 44vw);
 		line-height: 1;
 		color: var(--green-500);
-		opacity: calc(var(--phone, 1) * 0.12) !important;
-		scale: calc(0.9 + 0.1 * var(--phone, 1));
+		opacity: calc(var(--tintap, 1) * var(--tintap, 1) * 0.12);
+		scale: calc(0.88 + 0.12 * var(--tintap, 1));
 	}
 
 	.titulo-fichas {
@@ -523,20 +730,52 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 	}
 
 	/* ---------- 03 Sendero ---------- */
+	/* La sección se monta 100vh sobre el capítulo 02 (que sigue fijo) y su fondo empieza
+	   donde termina el de las fichas: la hoja sube sola sobre el capítulo anterior. */
 	.sendero {
-		background: var(--l-niebla);
+		z-index: 3;
 		color: var(--neutro-900);
-		padding-block: 10vh !important;
+		padding: 7vh 1.2vw 14vh !important;
+	}
+
+	.sendero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--l-niebla);
+	}
+
+	.anima .sendero {
+		margin-top: -100vh;
+	}
+
+	/* La hoja termina al ras de la sección: debajo queda el capítulo 04, fijo. */
+	.anima .sendero {
+		padding-bottom: 0 !important;
+	}
+
+	.anima .sendero::before {
+		top: 100vh;
+		bottom: 100vh;
+	}
+
+	/* Al salir gira desde abajo, como al entrar gira desde arriba. */
+	.hoja.saliendo {
+		transform-origin: 50% calc(100% - 40vh);
 	}
 
 	.hoja {
-		max-width: 1400px;
+		position: relative;
 		margin: 0 auto;
 		background: var(--l-hoja);
-		border-radius: 24px;
-		padding: clamp(24px, 4vw, 56px);
-		box-shadow: var(--sombra-suave);
-		transform: rotate(calc((1 - var(--hin, 1)) * 7deg - var(--hout, 0) * 7deg))
+		border-radius: 22px;
+		padding: clamp(22px, 3vw, 44px) clamp(22px, 3.4vw, 56px);
+		box-shadow:
+			0 -24px 60px -30px rgb(5 47 34 / 0.35),
+			var(--sombra-suave);
+		transform-origin: 50% 40vh;
+		transform: translateY(calc(var(--hout, 0) * -18vh)) rotate(calc((1 - var(--hin, 1)) * 7deg - var(--hout, 0) * 7deg))
 			scale(calc(0.84 + 0.16 * var(--hin, 1) - 0.16 * var(--hout, 0)));
 		will-change: transform;
 	}
@@ -545,20 +784,40 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		margin: 0;
 		font-family: var(--font-display);
 		font-weight: 400;
-		font-size: clamp(38px, 6.4vw, 104px);
+		font-size: clamp(36px, 5.2vw, 92px);
 		line-height: 0.92;
 		text-transform: uppercase;
 		color: var(--neutro-900) !important;
 	}
 
+	/* Mini foto en el titular: tres aves que se turnan con el scroll (data-i). */
 	.titulo-hoja .en-linea {
-		display: inline-block;
+		display: inline-grid;
 		width: 1.25em;
 		height: 0.82em;
-		object-fit: cover;
 		border-radius: 0.12em;
+		overflow: hidden;
 		vertical-align: -0.04em;
 		box-shadow: var(--sombra-suave);
+		transition: scale 0.7s var(--ease-out) 0.25s;
+	}
+
+	.en-linea img {
+		grid-area: 1 / 1;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+	}
+
+	.en-linea[data-i='0'] img:nth-child(1),
+	.en-linea[data-i='1'] img:nth-child(2),
+	.en-linea[data-i='2'] img:nth-child(3) {
+		opacity: 1;
+	}
+
+	.anima .titulo-hoja:not(.visto) .en-linea {
+		scale: 0;
 	}
 
 	.hoja .sub {
@@ -572,13 +831,26 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		padding: 0;
 	}
 
+	/* Cada fila llega desde la derecha y tenue (--r, escrito con el scroll). */
 	.fila {
+		position: relative;
 		display: grid;
 		grid-template-columns: 1.1fr auto 1fr;
 		gap: 24px 5vw;
 		align-items: center;
 		padding: 28px 0;
-		border-top: 1px solid rgb(7 34 25 / 0.12);
+		translate: calc((1 - var(--r, 1)) * 9vw) 0;
+		opacity: calc(0.15 + 0.85 * var(--r, 1));
+	}
+
+	.fila::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto;
+		height: 1px;
+		background: rgb(7 34 25 / 0.14);
+		transform-origin: 0 50%;
+		scale: var(--r, 1) 1;
 	}
 
 	.fila-tit {
@@ -612,11 +884,12 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 
 	.landing .tel-mini {
 		--tel-h: 220px;
+		scale: calc(0.7 + 0.3 * var(--r, 1));
 	}
 
 	/* ---------- 04 QR ---------- */
 	.cap-qr {
-		height: 240vh;
+		height: 360vh;
 		padding: 0 !important;
 		background: var(--l-niebla);
 		color: var(--neutro-900);
@@ -649,10 +922,6 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 	.partido .tenue {
 		color: var(--green-500);
 		font-style: italic;
-	}
-
-	.tel-qr {
-		--p: var(--pq, 1);
 	}
 
 	.tel-qr .capa {
@@ -853,8 +1122,16 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 	}
 
 	/* ---------- 07 Comunidad ---------- */
+	.final {
+		position: relative;
+	}
+
+	/* Panel que sube y deja ver la pantalla final, fija debajo. */
 	.comunidad {
+		z-index: 2;
 		min-height: 130vh;
+		border-radius: 0 0 28px 28px;
+		box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.55);
 		background: var(--l-hoja);
 		color: var(--neutro-900);
 		overflow: hidden;
@@ -882,6 +1159,14 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		position: absolute;
 		inset: 0;
 		rotate: var(--a);
+		transition:
+			opacity 0.7s var(--ease-out) calc(var(--j, 0) * 70ms),
+			scale 1s var(--ease-out) calc(var(--j, 0) * 70ms);
+	}
+
+	.anima .rueda:not(.visto) .rayo {
+		opacity: 0;
+		scale: 0.8;
 	}
 
 	.emblema {
@@ -894,12 +1179,32 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		border-radius: 50%;
 		overflow: hidden;
 		box-shadow: var(--sombra-carta);
+		pointer-events: auto;
+		transition:
+			scale 0.5s var(--ease-out),
+			rotate 0.5s var(--ease-out),
+			box-shadow 0.5s var(--ease-out);
+	}
+
+	/* Hover sutil: el círculo crece un poco y se eleva. */
+	.emblema:hover {
+		scale: 1.07;
+		box-shadow: 0 40px 70px -24px rgb(5 47 34 / 0.6);
 	}
 
 	.emblema.foto img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		transition: scale 0.8s var(--ease-out);
+	}
+
+	.emblema.foto:hover img {
+		scale: 1.1;
+	}
+
+	.emblema.sello:hover {
+		rotate: 0deg;
 	}
 
 	.emblema.sello {
@@ -939,7 +1244,7 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		font-weight: 700;
 	}
 
-	.comunidad .titulo-sec span {
+	.comunidad .titulo-sec > span {
 		display: block;
 	}
 
@@ -953,26 +1258,44 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		margin-top: 12px;
 	}
 
-	/* ---------- 08 Cierre ---------- */
+	/* ---------- 08 Pantalla final ---------- */
+	/* Fija al fondo de .final: aparece cuando el panel de la comunidad sube, y ahí termina la página. */
 	.cierre {
-		min-height: 100vh;
+		position: sticky;
+		bottom: 0;
+		z-index: 1;
+		height: 100vh;
+		height: 100svh;
+		min-height: 600px;
 		display: grid;
-		justify-items: center;
-		align-content: center;
-		gap: 22px;
+		grid-template-rows: auto 1fr auto;
+		padding: 22px var(--pad) 18px !important;
 		text-align: center;
-		background: radial-gradient(60% 50% at 50% 30%, rgb(240 167 195 / 0.16), rgb(11 111 80 / 0.14) 45%, transparent 75%), var(--l-noche);
+		overflow: hidden;
+		background:
+			radial-gradient(60% 50% at 50% 30%, rgb(240 167 195 / 0.14), rgb(11 111 80 / 0.12) 45%, transparent 75%),
+			var(--l-noche);
 	}
 
 	.cierre .colon {
-		position: absolute;
-		inset: 96px var(--pad) auto;
+		margin: 0;
+	}
+
+	.cierre-centro {
+		align-self: center;
+		display: grid;
+		justify-items: center;
+		gap: clamp(10px, 2.2vh, 20px);
+		translate: 0 calc((1 - var(--fin, 1)) * 10vh);
+		opacity: calc(0.25 + 0.75 * var(--fin, 1));
 	}
 
 	.icono-halo {
 		position: relative;
-		width: 128px;
-		height: 128px;
+		width: clamp(76px, 12vh, 120px);
+		aspect-ratio: 1;
+		margin-bottom: 1vh;
+		scale: calc(0.8 + 0.2 * var(--fin, 1));
 	}
 
 	.icono-halo::before {
@@ -984,8 +1307,25 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		animation: halo 3.4s ease-in-out infinite;
 	}
 
+	/* Rayos de luz detrás del ícono, girando muy despacio. */
+	.icono-halo::after {
+		content: '';
+		position: absolute;
+		inset: -260%;
+		z-index: -1;
+		background: repeating-conic-gradient(rgb(240 167 195 / 0.07) 0 3deg, transparent 3deg 11deg);
+		-webkit-mask: radial-gradient(closest-side, #000 15%, transparent);
+		mask: radial-gradient(closest-side, #000 15%, transparent);
+		animation: rayos 90s linear infinite;
+		pointer-events: none;
+	}
+
 	@keyframes halo {
 		50% { transform: scale(1.12); opacity: 0.7; }
+	}
+
+	@keyframes rayos {
+		to { rotate: 360deg; }
 	}
 
 	.icono-halo .icono {
@@ -994,6 +1334,10 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		height: 100%;
 		border-radius: 28%;
 		box-shadow: var(--sombra-carta);
+	}
+
+	.cierre .titulo-sec {
+		font-size: clamp(34px, min(6vw, 8.5vh), 88px);
 	}
 
 	.cierre .texto {
@@ -1010,15 +1354,91 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		color: var(--logo-oscuro);
 	}
 
-	.cierre .btn-secondary {
-		color: var(--neutro-200);
-		border-color: rgb(255 255 255 / 0.2);
-	}
-
 	.creditos {
 		max-width: 560px;
-		color: var(--neutro-900);
+		margin: 0 auto;
+		font-size: 13px;
+		color: var(--l-musgo);
+	}
+
+	.creditos a {
+		color: var(--l-niebla);
+		text-underline-offset: 3px;
+	}
+
+	.pie {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: end;
+		gap: 16px 24px;
+		padding-top: 16px;
+		border-top: 1px solid rgb(255 255 255 / 0.12);
+		font-size: 13px;
+		color: var(--l-musgo);
 		text-align: left;
+	}
+
+	.pie p {
+		margin: 0;
+		line-height: 1.45;
+	}
+
+	.pie-quien {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.pie .comite {
+		flex: none;
+		background: #fff;
+		border-radius: 10px;
+		padding: 4px 8px;
+		line-height: 0;
+	}
+
+	.pie .comite img {
+		width: 96px;
+		height: auto;
+	}
+
+	.pie-marca {
+		justify-self: center;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: #fff;
+		font-family: var(--font-display);
+		font-size: 22px;
+		text-decoration: none;
+	}
+
+	.pie-marca:hover {
+		color: var(--logo-flor);
+	}
+
+	.pie-logo {
+		width: 26px;
+		height: 26px;
+	}
+
+	.pie ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 6px 16px;
+	}
+
+	.pie nav a {
+		color: var(--l-niebla);
+		text-decoration: none;
+	}
+
+	.pie nav a:hover {
+		color: var(--logo-flor);
 	}
 
 	/* ---------- Píldora flotante ---------- */
@@ -1038,7 +1458,13 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		text-decoration: none;
 		font-weight: 700;
 		font-size: 15px;
-		transition: background 0.35s, color 0.35s, scale 0.2s;
+		transition: background 0.35s, color 0.35s, scale 0.2s, opacity 0.35s;
+	}
+
+	/* En la pantalla final ya están los botones de descarga. */
+	.pildora.oculta {
+		opacity: 0;
+		pointer-events: none;
 	}
 
 	.pildora:active {
@@ -1077,14 +1503,195 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		color: inherit;
 	}
 
+	/* ---------- Transiciones entre capítulos ---------- */
+
+	/* 01: las líneas del titular suben una tras otra y se solapan (medido en Grail: 0,72 s, 180 ms entre líneas). */
+	.anima [data-entra='lineas'] > span {
+		opacity: 0;
+		transform: translateY(0.5em);
+	}
+
+	.anima [data-entra='lineas'].visto > span {
+		animation: sube-linea 0.72s cubic-bezier(0.22, 1, 0.36, 1) calc(80ms + var(--l, 0) * 180ms) forwards;
+	}
+
+	@keyframes sube-linea {
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	/* 03 → 04: el capítulo 04 empieza 100vh antes, debajo de la hoja, y queda fijo mientras ella sale. */
+	.anima .cap-qr {
+		margin-top: -100vh;
+		z-index: 0;
+	}
+
+	.cap-qr .fijo {
+		padding: 0;
+	}
+
+	/* 04 → 05: los textos suben, el teléfono se encoge y desenfoca, y el verde entra desde los bordes (--sal). */
+	.qr-textos {
+		position: absolute;
+		inset: 0;
+		padding: 88px var(--pad) 40px;
+		transform: translateY(calc(var(--sal, 0) * -18vh));
+		opacity: calc(1 - var(--sal, 0) * 1.4);
+	}
+
+	.qr-tel {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		transform-origin: 50% 58%;
+		scale: calc(1 - var(--sal, 0) * 0.45);
+		opacity: calc(1 - var(--sal, 0) * 1.25);
+	}
+
+	.qr-tel .telefono {
+		pointer-events: auto;
+	}
+
+	.cap-qr.saliendo .qr-tel {
+		filter: blur(calc(var(--sal, 0) * 18px));
+	}
+
+	.tinta-qr {
+		display: none;
+	}
+
+	.anima:not(.sin-gl) .tinta-qr {
+		display: block;
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+		width: 100%;
+		height: 100%;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	/* Cuando la tinta llena la pantalla (o sin WebGL, como fundido) queda este color. */
+	.cap-qr .fijo::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 6;
+		background: var(--l-bosque);
+		opacity: var(--lleno45, 0);
+		pointer-events: none;
+	}
+
+	/* 04 → 05: el mapa empieza 100vh antes, transparente, sobre el final del 04: su contenido aparece
+	   en su sitio cuando el verde termina de cubrir (--llega). El verde de fondo lo pone la pila.
+	   05 → 06 → 07: el mapa y la biodiversidad quedan fijos (cuando su borde inferior llega
+	   abajo, --tope) mientras el siguiente capítulo sube por encima. */
+	.anima .pila {
+		/* Bajo la parte transparente del 06 el verde pasa a noche sin corte. */
+		background: linear-gradient(180deg, var(--l-bosque) var(--fin-mapa, 100%), var(--l-noche) calc(var(--fin-mapa, 100%) + 42vh));
+	}
+
+	.anima .cap-mapa {
+		position: sticky;
+		top: var(--tope, 0px);
+		z-index: 1;
+		margin-top: -100vh;
+		background: none;
+	}
+
+	/* El contenido del mapa se hace pequeño y se apaga mientras entra el capítulo 06 (--sale). */
+	.anima .mapa-cont {
+		transform-origin: 50% 45%;
+		scale: calc(1 - var(--sale, 0) * 0.14);
+		translate: 0 calc(var(--sale, 0) * -5vh);
+		opacity: calc((1 - var(--sale, 0) * 1.15) * var(--llega, 1));
+	}
+
+	.anima .cap-mapa::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--l-noche);
+		opacity: var(--sale, 0);
+		pointer-events: none;
+	}
+
+	/* El capítulo 06 sube con la parte de arriba transparente: su titular aparece sobre el mapa que se apaga. */
+	/* margin-top: el mapa queda fijo un tramo (mientras se dibuja el sendero) antes de que suba el 06. */
+	.anima .bio {
+		position: sticky;
+		top: var(--tope, 0px);
+		z-index: 2;
+		margin-top: 90vh;
+		background: linear-gradient(180deg, rgb(4 20 14 / 0) 0, rgb(4 20 14 / 0.85) 22vh, var(--l-noche) 42vh);
+	}
+
+	/* Tapados del todo: no se pintan. */
+	.anima .tapado {
+		visibility: hidden;
+	}
+
+	/* 06 → 07 → 08: el panel de la comunidad entra girado y sale girado, como la hoja del capítulo 03. */
+	.anima .cierre {
+		z-index: 3;
+	}
+
+	.anima .comunidad {
+		z-index: 4;
+		border-radius: 28px;
+		transform-origin: 50% 40vh;
+		/* Al girar, una esquina baja: el desplazamiento extra la saca de la pantalla final. */
+		transform: translateY(calc(var(--fin, 0) * -18vh)) rotate(calc((1 - var(--cin, 1)) * 7deg - var(--fin, 0) * 7deg))
+			scale(calc(0.84 + 0.16 * var(--cin, 1) - 0.16 * var(--fin, 0)));
+		will-change: transform;
+	}
+
+	.anima .comunidad.saliendo {
+		transform-origin: 50% calc(100% - 40vh);
+	}
+
 	/* ---------- Responsive ---------- */
+	@media (max-width: 1100px) {
+		.hero-nota {
+			position: relative;
+			top: auto;
+			left: auto;
+			translate: none;
+			width: auto;
+			max-width: 40ch;
+			margin: 0 auto;
+		}
+
+		.hero-cabeza,
+		.anima .hero-cabeza {
+			padding-top: 72px;
+		}
+	}
+
 	@media (max-width: 900px) {
 		.mapa-grid {
 			grid-template-columns: 1fr;
 		}
 
-		.landing .tel-mapa {
+		.tel-mapa-caja {
 			justify-self: center;
+		}
+
+		.pie {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			text-align: center;
+		}
+
+		.pie-quien {
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.pie ul {
+			justify-content: center;
 		}
 
 		.fila {
@@ -1109,7 +1716,7 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 			margin-left: 0;
 		}
 
-		.escalonado span {
+		.escalonado > span {
 			padding-left: 0 !important;
 		}
 
@@ -1137,6 +1744,12 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 
 		.landing .tel-mini {
 			--tel-h: 180px;
+		}
+
+		.cierre {
+			height: auto;
+			min-height: 100svh;
+			gap: 20px;
 		}
 	}
 </style>

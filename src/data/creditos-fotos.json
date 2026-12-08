@@ -1,0 +1,617 @@
+{
+	"_nota": "Autor y licencia de las fotos de cada ficha (las tres que muestra la app; la primera es la de la carta de la landing). Fuente: observaciones de iNaturalist con licencia CC0, CC BY o CC BY-SA, elegidas al cargar las fichas en staging. Si se agrega una ficha, agrega aquí sus fotos.",
+	"fotos": {
+		"3aa703af-594d-4157-b0d3-eff1e59984ef": [
+			{
+				"autor": "Ismael EPM",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/199962080"
+			},
+			{
+				"autor": "Adam Jackson",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/327466997"
+			},
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/242732588"
+			}
+		],
+		"2748eb9a-08dc-4e14-9806-225ed7d403d7": [
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/66049570"
+			},
+			{
+				"autor": "Guy Babineau",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/148351066"
+			},
+			{
+				"autor": "desertnaturalist",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/151735758"
+			}
+		],
+		"c3ba235d-9283-4afc-abec-d02570f6fd6f": [
+			{
+				"autor": "Daniel Hincapie",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/84138785"
+			},
+			{
+				"autor": "ESTEBAN AGUDELO RODRIGUEZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/118990841"
+			},
+			{
+				"autor": "Oscar Marín",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/19473033"
+			}
+		],
+		"ae866130-3970-41a6-8e53-af3f676f8cca": [
+			{
+				"autor": "Miguel",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/256876071"
+			},
+			{
+				"autor": "Daniel van der Post",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/21778780"
+			},
+			{
+				"autor": "Robert Blackmore",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/346410372"
+			}
+		],
+		"addadeea-165d-4e73-868b-1a74ac67616d": [
+			{
+				"autor": "Catalina Ayala",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/253282259"
+			},
+			{
+				"autor": "Angela María",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/66717007"
+			},
+			{
+				"autor": "Cristian Antonio Calderón López",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/107384399"
+			}
+		],
+		"cb058972-efe2-49e1-8a17-5330312ea42e": [
+			{
+				"autor": "Derek Spencer",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/260827450"
+			},
+			{
+				"autor": "Ryan F. Mandelbaum",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/294500758"
+			},
+			{
+				"autor": "Nicolás Baresch Uribe",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/224458233"
+			}
+		],
+		"6e152d94-efba-411c-b34b-ceb3250b7416": [
+			{
+				"autor": "Paul Hoekman",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/315945974"
+			},
+			{
+				"autor": "desertnaturalist",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/107907233"
+			},
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/255453557"
+			}
+		],
+		"28b2b8e2-64d8-4fd0-901d-df405758f2b1": [
+			{
+				"autor": "Manuel Ortiz",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/393219480"
+			},
+			{
+				"autor": "Catalina Ayala",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/336276217"
+			},
+			{
+				"autor": "Nicolás Baresch Uribe",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/105121874"
+			}
+		],
+		"d34596a9-6343-44eb-b0ab-1a313af9b905": [
+			{
+				"autor": "Ryan F. Mandelbaum",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/349425787"
+			},
+			{
+				"autor": "Andrew Simon",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/101413403"
+			},
+			{
+				"autor": "Donald Hobern",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/268687492"
+			}
+		],
+		"90dcf35b-3a00-496e-8b60-a7fe99c25d65": [
+			{
+				"autor": "margaritarestrepou",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/40894801"
+			},
+			{
+				"autor": "buriedanimal",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/226608534"
+			},
+			{
+				"autor": "liam1294",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/180674056"
+			}
+		],
+		"c827bb42-adab-4b0f-859c-330f672547cc": [
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/319437103"
+			},
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/280631784"
+			},
+			{
+				"autor": "Daniel van der Post",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/9867621"
+			}
+		],
+		"3095c04c-ed0d-4067-b687-3d7b1e60956e": [
+			{
+				"autor": "desertnaturalist",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/346381456"
+			},
+			{
+				"autor": "Martha Lucia Ortiz-Moreno",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/246853685"
+			},
+			{
+				"autor": "Nicolás Baresch Uribe",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/145597639"
+			}
+		],
+		"245aac2d-8cd0-4e08-8923-9e5565e3ad95": [
+			{
+				"autor": "Steven Bodzin",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/29648905"
+			},
+			{
+				"autor": "Russ Namitz",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/133529202"
+			},
+			{
+				"autor": "Sofía García",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/250735469"
+			}
+		],
+		"a667bca7-5050-4a78-ae74-19078e89030b": [
+			{
+				"autor": "David Estevez",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/198178425"
+			},
+			{
+				"autor": "Claudia Delia Rozo Torres",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/329760208"
+			},
+			{
+				"autor": "scaup",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/336429735"
+			}
+		],
+		"e20f4a75-ca8a-4396-a5d5-827f8615c9ee": [
+			{
+				"autor": "Sindy Martinez",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/10621354"
+			},
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/409449994"
+			},
+			{
+				"autor": "Daniel Hincapie",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/86118022"
+			}
+		],
+		"9e9d7239-ecbf-40b5-b249-4e73dcec307b": [
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/234948274"
+			},
+			{
+				"autor": "Dan Riley",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/66471514"
+			},
+			{
+				"autor": "arya natarajan",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/323936924"
+			}
+		],
+		"020fbc8a-097c-451a-8475-ca0112ad41e6": [
+			{
+				"autor": "Grete Pasch",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/111036653"
+			},
+			{
+				"autor": "Paul Hoekman",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/151341588"
+			},
+			{
+				"autor": "Sebastian Serna Muñoz",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/198428478"
+			}
+		],
+		"39817e8d-fba0-4c6e-b7de-0c6c35e6b46a": [
+			{
+				"autor": "portioid",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/258434664"
+			},
+			{
+				"autor": "Magucination Guzmán",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/11187508"
+			},
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/9632568"
+			}
+		],
+		"8c680608-46b5-42bb-9c6c-6ccb5d34d02f": [
+			{
+				"autor": "Robert Blackmore",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/339935358"
+			},
+			{
+				"autor": "Nicolás Baresch Uribe",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/295074413"
+			},
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/260147493"
+			}
+		],
+		"aa40b926-edd4-4d6a-9ba0-82883be8cc91": [
+			{
+				"autor": "Oscar Marín",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/19129958"
+			},
+			{
+				"autor": "Zac Peterson",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/132883650"
+			},
+			{
+				"autor": "desertnaturalist",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/38010581"
+			}
+		],
+		"2250f30d-a6a5-4572-bcff-61425fa219eb": [
+			{
+				"autor": "Oscar Alejandro Morales Juárez",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/187387427"
+			},
+			{
+				"autor": "Malena Lorente",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/261847818"
+			},
+			{
+				"autor": "Lucas Mantelo Cruz",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/157189597"
+			}
+		],
+		"81a2b158-943d-4d1e-bce9-b56fcf34f2fd": [
+			{
+				"autor": "Camilo Segura",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/314352480"
+			},
+			{
+				"autor": "Nicolás Baresch Uribe",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/111262879"
+			},
+			{
+				"autor": "Jorge Enrique Mogollón",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/18380893"
+			}
+		],
+		"fea99fe8-fc38-4cb8-b3dd-ef51571d58cb": [
+			{
+				"autor": "Carlos Torrente",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/8880755"
+			},
+			{
+				"autor": "José Gabriel Julio Guzmán",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/32984274"
+			},
+			{
+				"autor": "Daniel Hincapie",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/92425110"
+			}
+		],
+		"4fbc58ad-c64d-4b6b-8447-df36b451a6e1": [
+			{
+				"autor": "serni bams",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/194696312"
+			},
+			{
+				"autor": "Esteban Villa Restrepo",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/127567835"
+			},
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/252102142"
+			}
+		],
+		"bc4bdf9c-0154-40c4-bd37-18b467e284fa": [
+			{
+				"autor": "Shaan Aroeste",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/190622262"
+			},
+			{
+				"autor": "julianazuluaga-carrero",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/67859145"
+			},
+			{
+				"autor": "Ariel Gallego",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/154414390"
+			}
+		],
+		"3fcbd85e-0f53-4450-be70-ba645ec91485": [
+			{
+				"autor": "Oscar Marín",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/19377989"
+			},
+			{
+				"autor": "ChrisMcV",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/237494895"
+			},
+			{
+				"autor": "desertnaturalist",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/81161873"
+			}
+		],
+		"456d44db-8644-40df-b6fb-487fd64949bd": [
+			{
+				"autor": "Paola Pinilla Castañeda",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/390409981"
+			},
+			{
+				"autor": "Juan Manuel Cardona Granda",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/368820160"
+			},
+			{
+				"autor": "Diego Gómez Hoyos",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/65497303"
+			}
+		],
+		"3936e897-055e-4974-a0b6-5d4617901bb5": [
+			{
+				"autor": "Thibaud Aronson",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/10680512"
+			},
+			{
+				"autor": "Guy Babineau",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/151035479"
+			},
+			{
+				"autor": "MarvalPhotography19",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/155645363"
+			}
+		],
+		"240aabf9-96d6-4561-b82f-f9793123a819": [
+			{
+				"autor": "Nicolás Baresch Uribe",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/330038363"
+			},
+			{
+				"autor": "Andrés Ramírez-Barrera",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/86936337"
+			},
+			{
+				"autor": "Alan Rockefeller",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/206162332"
+			}
+		],
+		"0e819f5e-52cd-4ac5-a096-eb06e9ce9550": [
+			{
+				"autor": "Carlos Alberto Rodriguez",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/313198044"
+			},
+			{
+				"autor": "margaritarestrepou",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/62312372"
+			},
+			{
+				"autor": "Andrew J. Crawford",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/222730149"
+			}
+		],
+		"a59fa268-d79e-4c4d-b499-28dbfce831c3": [
+			{
+				"autor": "Thibaud Aronson",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/10679236"
+			},
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/82916519"
+			},
+			{
+				"autor": "Carlos Torrente",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/188224406"
+			}
+		],
+		"00e15014-79cc-4a94-a1c5-86076cf0af9e": [
+			{
+				"autor": "Esteban Villa Restrepo",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/24556597"
+			},
+			{
+				"autor": "cello caruso-turiello",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/403050129"
+			},
+			{
+				"autor": "Oscar Marín",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/18862835"
+			}
+		],
+		"3b6f5078-06b0-4b5c-ade4-d5278c28820a": [
+			{
+				"autor": "Sebastian Serna Muñoz",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/19030877"
+			},
+			{
+				"autor": "Cullen Hanks",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/105061984"
+			},
+			{
+				"autor": "felipe idrobo",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/92934167"
+			}
+		],
+		"3e38ac43-211b-41c3-a703-e7dff85c1d0c": [
+			{
+				"autor": "Laia Gaitán-Botero",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/197035737"
+			},
+			{
+				"autor": "Luis G Restrepo",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/70795658"
+			},
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/12503445"
+			}
+		],
+		"5d1c0100-21e1-4a98-93c4-6a6e1389689a": [
+			{
+				"autor": "ajott",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/254760646"
+			},
+			{
+				"autor": "Andrew J. Crawford",
+				"licencia": "CC0",
+				"observacion": "https://www.inaturalist.org/observations/263451698"
+			},
+			{
+				"autor": "Esteban Villa Restrepo",
+				"licencia": "CC BY-SA",
+				"observacion": "https://www.inaturalist.org/observations/158955393"
+			}
+		],
+		"c32651eb-2b8b-45a0-a3ae-9f139d80e4f1": [
+			{
+				"autor": "Ken-ichi Ueda",
+				"licencia": "CC BY",
+				"observacion": "http://www.inaturalist.org/observations/452542"
+			},
+			{
+				"autor": "GERMAN LEONEL SARMIENTO CRUZ",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/280608370"
+			},
+			{
+				"autor": "Zac Peterson",
+				"licencia": "CC BY",
+				"observacion": "https://www.inaturalist.org/observations/206731459"
+			}
+		]
+	}
+}

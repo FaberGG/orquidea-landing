@@ -11,7 +11,7 @@ interface Props {
 	/** Título de la página. Se completa como "Título · Orquídea". */
 	title?: string;
 	description?: string;
-	/** 'landing': header flotante sobre fondos oscuros y sin margen antes del footer (solo en `/`). */
+	/** 'landing': header flotante que se va al primer scroll; el pie va dentro de la pantalla final (solo en `/`). */
 	variante?: 'pagina' | 'landing';
 }
 
@@ -44,7 +44,7 @@ const landing = variante === 'landing';
 		<main id="contenido">
 			<slot />
 		</main>
-		<Footer sinMargen={landing} />
+		{!landing && <Footer />}
 	</body>
 </html>
 

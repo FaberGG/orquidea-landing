@@ -3,7 +3,7 @@ import { app } from '../data/app';
 import Logo from '../assets/marca/orquidea.svg';
 
 interface Props {
-	/** Landing: fijo y transparente sobre la escena; su tema (oscuro/claro) lo cambia el script de la landing. */
+	/** Landing: transparente sobre la escena; al primer scroll se va hacia arriba (clase .oculto, la pone el script de la landing). */
 	flotante?: boolean;
 }
 
@@ -58,23 +58,33 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 		inset: 0 0 auto;
 		background: transparent;
 		border-bottom: 0;
-		transition: color 0.35s, background-color 0.35s;
+		/* Sale con el scroll: --salida (0–1) la escribe el script de la landing. */
+		transform: translateY(calc(var(--salida, 0) * -130%));
+		opacity: calc(1 - var(--salida, 0));
+		will-change: transform, opacity;
+	}
+
+	.header.flotante.oculto {
+		pointer-events: none;
+	}
+
+	/* En la landing el header ocupa todo el ancho, alineado con los márgenes de las secciones. */
+	.header.flotante .header-inner {
+		width: auto;
+		margin: 0;
+		padding-inline: clamp(20px, 4vw, 56px);
+	}
+
+	/* Si se navega con teclado, el menú vuelve a aparecer. */
+	.header.flotante:focus-within {
+		transform: none;
+		opacity: 1;
+		pointer-events: auto;
 	}
 
 	.header[data-tema='oscuro'] {
 		--tinta: var(--neutro-white);
 		--tinta-logo: var(--neutro-white);
-	}
-
-	/* Al bajar, un velo con blur para que el menú se lea sobre cualquier sección. */
-	.header.flotante.con-fondo {
-		background: rgb(247 248 248 / 0.72);
-		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
-	}
-
-	.header.flotante.con-fondo[data-tema='oscuro'] {
-		background: rgb(4 20 14 / 0.55);
 	}
 
 	.header-inner {

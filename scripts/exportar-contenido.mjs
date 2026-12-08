@@ -49,6 +49,7 @@ async function fichas() {
       orden: f.order,
       familia: f.family,
       uicn: f.estadoConservacion ?? 'NE',
+      gbif: f.scientificNameID ?? null,
       alimentacion: f.alimentacion,
       rol: f.rolEnHumedal,
       _miniatura: f.urlMiniatura ?? f.fotos?.[0]?.urlMiniatura ?? null,

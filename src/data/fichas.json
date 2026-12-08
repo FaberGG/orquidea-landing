@@ -1,5 +1,5 @@
 {
-  "exportado": "2026-12-08T19:23:26.805Z",
+  "exportado": "2026-12-08T20:29:04.260Z",
   "fuente": "https://orquidea-backend-staging.onrender.com",
   "fichas": [
     {
@@ -11,6 +11,7 @@
       "orden": "Rodentia",
       "familia": "Sciuridae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5219666",
       "alimentacion": "Frutos, semillas, nueces, flores y brotes, y ocasionalmente huevos e insectos; entierra semillas para consumirlas después.",
       "rol": "Dispersa semillas al enterrarlas y olvidarlas, lo que favorece la regeneración del bosque y del arbolado del humedal."
     },
@@ -23,6 +24,7 @@
       "orden": "Passeriformes",
       "familia": "Thraupidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2488602",
       "alimentacion": "Frutos, néctar, flores e insectos pequeños; visita árboles frutales y comederos en zonas urbanas y de borde.",
       "rol": "Dispersor de semillas y polinizador ocasional; muy común en jardines y bordes de humedal."
     },
@@ -35,6 +37,7 @@
       "orden": "Coraciiformes",
       "familia": "Momotidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2475311",
       "alimentacion": "Insectos grandes (escarabajos, saltamontes, mariposas), arañas, lagartijas pequeñas y frutos que captura en perchas bajas del bosque.",
       "rol": "Controla poblaciones de insectos y dispersa semillas al consumir frutos; es indicador de bosque con buena cobertura."
     },
@@ -47,6 +50,7 @@
       "orden": "Passeriformes",
       "familia": "Icteridae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5229817",
       "alimentacion": "Insectos, frutos y néctar que busca en el dosel y el borde de bosque, en grupos pequeños.",
       "rol": "Controla insectos y poliniza ocasionalmente flores; sus nidos colgantes son parte de la estructura del bosque."
     },
@@ -59,6 +63,7 @@
       "orden": "Squamata",
       "familia": "Colubridae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2458237",
       "alimentacion": "Caracoles y babosas, que extrae de sus conchas con una mandíbula especializada; también ocasionalmente huevos de anfibios.",
       "rol": "Controla poblaciones de moluscos y es inofensiva para las personas."
     },
@@ -71,6 +76,7 @@
       "orden": "Piciformes",
       "familia": "Picidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2478133",
       "alimentacion": "Insectos, savia, frutos y semillas; almacena bellotas en agujeros que perfora en troncos.",
       "rol": "Controla insectos del tronco y sus cavidades sirven de refugio a otras aves y pequeños animales."
     },
@@ -83,6 +89,7 @@
       "orden": "Passeriformes",
       "familia": "Corvidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2482565",
       "alimentacion": "Omnívoro: insectos, frutos, semillas, huevos y pequeños vertebrados que busca en grupos familiares en el dosel y el borde del bosque.",
       "rol": "Dispersa semillas de árboles y arbustos y regula poblaciones de insectos; sus llamados de alarma alertan a otras aves."
     },
@@ -95,6 +102,7 @@
       "orden": "Didelphimorphia",
       "familia": "Didelphidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2439920",
       "alimentacion": "Omnívora: frutos, insectos, lombrices, huevos, pequeños vertebrados y carroña.",
       "rol": "Dispersa semillas, limpia carroña y controla insectos y pequeños roedores; es resistente a la urbanización."
     },
@@ -107,6 +115,7 @@
       "orden": "Passeriformes",
       "familia": "Passerellidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5231103",
       "alimentacion": "Semillas de pastos y hierbas, y también insectos, que busca caminando en el suelo.",
       "rol": "Dispersa y consume semillas de herbáceas y controla insectos; muy común en jardines y zonas abiertas."
     },
@@ -119,6 +128,7 @@
       "orden": "Alismatales",
       "familia": "Araceae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/2868241",
       "alimentacion": "Autótrofa: realiza fotosíntesis y absorbe agua y nutrientes mediante raíces del suelo y raíces aéreas que se adhieren a los troncos.",
       "rol": "Planta trepadora que ofrece refugio y microhábitat a invertebrados y cuyos frutos pueden ser consumidos por animales."
     },
@@ -131,6 +141,7 @@
       "orden": "Cuculiformes",
       "familia": "Cuculidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2496432",
       "alimentacion": "Orugas, saltamontes, cigarras, arañas y ocasionalmente lagartijas y frutos, que busca saltando por el follaje.",
       "rol": "Controla orugas y otros insectos defoliadores, incluidas especies peludas que pocas aves consumen."
     },
@@ -143,6 +154,7 @@
       "orden": "Squamata",
       "familia": "Colubridae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/7368688",
       "alimentacion": "Ranas, lagartijas, otras serpientes pequeñas y peces, según el hábitat.",
       "rol": "Depredadora que regula anfibios y reptiles pequeños; imita a las corales verdaderas, pero no es venenosa para las personas."
     },
@@ -155,6 +167,7 @@
       "orden": "Squamata",
       "familia": "Colubridae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5224527",
       "alimentacion": "Lagartijas, otras serpientes, aves y pequeños mamíferos, que captura por constricción.",
       "rol": "Depredadora que regula roedores y reptiles pequeños; imita el patrón de las corales venenosas."
     },
@@ -167,6 +180,7 @@
       "orden": "Gruiformes",
       "familia": "Rallidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5228136",
       "alimentacion": "Semillas, brotes y tallos de plantas acuáticas, insectos, caracoles y pequeños invertebrados que toma sobre la vegetación flotante.",
       "rol": "Aprovecha y regula la vegetación acuática y es indicador de humedales con buena cobertura de plantas flotantes."
     },
@@ -179,6 +193,7 @@
       "orden": "Pelecaniformes",
       "familia": "Ardeidae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/4408439",
       "alimentacion": "Insectos (saltamontes, grillos), lombrices, ranas y pequeños vertebrados que levanta en praderas, a menudo cerca del ganado.",
       "rol": "Controla insectos y parásitos de zonas abiertas y aporta nutrientes al humedal en sus dormideros."
     },
@@ -191,6 +206,7 @@
       "orden": "Accipitriformes",
       "familia": "Accipitridae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5844398",
       "alimentacion": "Insectos grandes, lagartijas, ranas, pequeños roedores y aves jóvenes, que caza desde perchas expuestas.",
       "rol": "Depredador que controla poblaciones de roedores, reptiles e insectos; indicador de zonas abiertas con arbolado disperso."
     },
@@ -203,6 +219,7 @@
       "orden": "Squamata",
       "familia": "Gymnophthalmidae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/2450859",
       "alimentacion": "Insectos y otros artrópodos pequeños que busca en el suelo y entre la hojarasca durante el día.",
       "rol": "Controla insectos del suelo y sirve de presa a aves y serpientes; indica un buen estado del hábitat de borde."
     },
@@ -215,6 +232,7 @@
       "orden": "Orthoptera",
       "familia": "Acrididae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/1707345",
       "alimentacion": "Herbívora: hojas, tallos y brotes de plantas diversas, tanto silvestres como cultivadas.",
       "rol": "Recicla materia vegetal y es presa de aves, reptiles y mamíferos pequeños dentro de la cadena trófica."
     },
@@ -227,6 +245,7 @@
       "orden": "Lepidoptera",
       "familia": "Nymphalidae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/1900982",
       "alimentacion": "Los adultos liban néctar de flores, sobre todo de asteráceas; las orugas se alimentan de hojas de plantas de esa misma familia.",
       "rol": "Polinizadora de flores silvestres y presa de aves; su presencia indica zonas con vegetación herbácea y de borde."
     },
@@ -239,6 +258,7 @@
       "orden": "Lepidoptera",
       "familia": "Nymphalidae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/1918071",
       "alimentacion": "Los adultos se alimentan de frutas fermentadas y jugos de árboles; las orugas comen hojas de plátano, heliconias y otras monocotiledóneas.",
       "rol": "Aporta a la cadena trófica como presa de aves y reptiles; sus ocelos en las alas disuaden a depredadores."
     },
@@ -251,6 +271,7 @@
       "orden": "Chiroptera",
       "familia": "Molossidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5218725",
       "alimentacion": "Insectos voladores (polillas, escarabajos, hormigas aladas y mosquitos) que captura en vuelo al atardecer y de noche.",
       "rol": "Controla poblaciones de insectos, incluidos mosquitos, y es un buen indicador de la calidad del aire y del hábitat."
     },
@@ -263,6 +284,7 @@
       "orden": "Charadriiformes",
       "familia": "Charadriidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5229146",
       "alimentacion": "Insectos, lombrices, caracoles y otros invertebrados que busca caminando sobre pastos y orillas húmedas.",
       "rol": "Regula invertebrados del suelo y vigila el territorio con fuertes llamados de alarma que alertan a otras aves."
     },
@@ -275,6 +297,7 @@
       "orden": "Psittaciformes",
       "familia": "Psittacidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2479071",
       "alimentacion": "Semillas, frutos, flores y brotes, que consume en bandadas pequeñas en zonas abiertas y de borde.",
       "rol": "Consume y dispersa semillas de especies pioneras; aporta a la riqueza de aves del humedal."
     },
@@ -287,6 +310,7 @@
       "orden": "Falconiformes",
       "familia": "Falconidae",
       "uicn": "NE",
+      "gbif": null,
       "alimentacion": "Carroña, garrapatas y parásitos de ganado, insectos, huevos y pequeños vertebrados; también frutos de palma.",
       "rol": "Carroñero y oportunista que limpia el entorno y reduce parásitos y residuos orgánicos."
     },
@@ -299,6 +323,7 @@
       "orden": "Lamiales",
       "familia": "Acanthaceae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/3173196",
       "alimentacion": "Autótrofa: fotosíntesis, con absorción de agua y nutrientes del suelo; prefiere sombra parcial y suelo húmedo.",
       "rol": "Planta ornamental de cobertura baja que protege el suelo y ofrece néctar a pequeños insectos polinizadores."
     },
@@ -311,6 +336,7 @@
       "orden": "Anura",
       "familia": "Hylidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2428577",
       "alimentacion": "Insectos pequeños como mosquitos, moscas y arañas, que caza de noche sobre la vegetación cercana al agua.",
       "rol": "Controla insectos, entre ellos mosquitos, y es un indicador de la calidad del agua y del humedal."
     },
@@ -323,6 +349,7 @@
       "orden": "Anura",
       "familia": "Hylidae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/2427373",
       "alimentacion": "Insectos y otros artrópodos pequeños que caza de noche sobre la vegetación.",
       "rol": "Controla insectos y es un indicador de la salud del humedal por la sensibilidad de su piel a la contaminación."
     },
@@ -335,6 +362,7 @@
       "orden": "Passeriformes",
       "familia": "Parulidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/7341834",
       "alimentacion": "Insectos y arañas que captura entre el follaje de arbustos y árboles, especialmente cerca del agua.",
       "rol": "Controla insectos del follaje; en Colombia hay poblaciones residentes y migratorias que usan el humedal como sitio de descanso y alimentación."
     },
@@ -347,6 +375,7 @@
       "orden": "Fagales",
       "familia": "Fagaceae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2880642",
       "alimentacion": "Autótrofa: fotosíntesis, con micorrizas que ayudan a captar nutrientes del suelo del bosque andino.",
       "rol": "Árbol clave del bosque andino: sus bellotas alimentan fauna, su dosel da refugio y sus raíces protegen el suelo y regulan el agua."
     },
@@ -359,6 +388,7 @@
       "orden": "Squamata",
       "familia": "Colubridae",
       "uicn": "NE",
+      "gbif": "https://www.gbif.org/species/1",
       "alimentacion": "Lombrices de tierra y larvas de insectos que busca bajo hojarasca, troncos y en el suelo.",
       "rol": "Regula lombrices y larvas del suelo y es presa de otros vertebrados; es inofensiva para las personas."
     },
@@ -371,6 +401,7 @@
       "orden": "Passeriformes",
       "familia": "Mimidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/5231676",
       "alimentacion": "Insectos, frutos, semillas y néctar; busca alimento en el suelo y en arbustos de zonas abiertas y jardines.",
       "rol": "Dispersa semillas de plantas pioneras y controla insectos; su canto imitativo es característico del paisaje sonoro."
     },
@@ -383,6 +414,7 @@
       "orden": "Passeriformes",
       "familia": "Tyrannidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2482921",
       "alimentacion": "Insectos que captura al vuelo desde perchas, además de frutos pequeños; frecuente cerca del agua.",
       "rol": "Controla insectos voladores en las orillas del humedal y dispersa algunas semillas."
     },
@@ -395,6 +427,7 @@
       "orden": "Passeriformes",
       "familia": "Thraupidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2488114",
       "alimentacion": "Frutos pequeños, bayas e insectos que busca en el dosel y el borde de bosque.",
       "rol": "Dispersa semillas de especies del bosque y sirve de indicador de cobertura arbórea en el humedal."
     },
@@ -407,6 +440,7 @@
       "orden": "Passeriformes",
       "familia": "Tyrannidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2483647",
       "alimentacion": "Insectos voladores que captura en vuelos cortos desde perchas bajas en zonas abiertas y orillas.",
       "rol": "Controla insectos voladores como mosquitos y moscas, con beneficio directo en las orillas del humedal."
     },
@@ -419,6 +453,7 @@
       "orden": "Columbiformes",
       "familia": "Columbidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2495358",
       "alimentacion": "Semillas de pastos y cultivos, granos y algunos frutos, que busca en el suelo en grupos numerosos.",
       "rol": "Consumidora de semillas que sirve de presa a rapaces y contribuye a la cadena trófica del humedal."
     },
@@ -431,6 +466,7 @@
       "orden": "Passeriformes",
       "familia": "Vireonidae",
       "uicn": "LC",
+      "gbif": "https://www.gbif.org/species/2487452",
       "alimentacion": "Insectos, orugas y arañas que recoge entre el follaje, y algunos frutos pequeños.",
       "rol": "Controla insectos del follaje y es indicador de bosque secundario y vegetación arbórea conservada."
     }

@@ -1,0 +1,21 @@
+---
+/**
+ * Parte un texto en palabras para la entrada `wordRise` (animation-style.md §3):
+ * cada palabra sube dentro de su propia máscara. `desde` continúa la numeración
+ * del escalonado cuando un titular tiene varias líneas.
+ * Sin JavaScript o con movimiento reducido el texto se ve normal.
+ */
+interface Props {
+	texto: string;
+	desde?: number;
+}
+
+const { texto, desde = 0 } = Astro.props;
+const palabras = texto.split(/\s+/).filter(Boolean);
+---
+
+{palabras.map((p, k) => (
+	<>
+		<span class="pal"><span style={`--k:${desde + k}`}>{p}</span></span>{k < palabras.length - 1 ? ' ' : ''}
+	</>
+))}

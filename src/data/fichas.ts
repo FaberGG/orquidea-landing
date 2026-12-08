@@ -4,6 +4,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import datos from './fichas.json';
+import creditos from './creditos-fotos.json';
 
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/cartas/*.jpg', { eager: true });
 
@@ -39,13 +40,32 @@ export interface Ficha {
 	uicn: string;
 	alimentacion: string | null;
 	rol: string | null;
+	/** Enlace a la especie en GBIF, si la ficha lo tiene. */
+	gbif?: string | null;
 	foto?: ImageMetadata;
+	/** Fotos de la ficha en la app; la primera es la de la carta. Vacío si faltan los créditos. */
+	creditos: CreditoFoto[];
 }
 
-export const fichas: Ficha[] = (datos.fichas as Omit<Ficha, 'foto'>[]).map((f) => ({
+export interface CreditoFoto {
+	autor: string;
+	licencia: 'CC BY' | 'CC BY-SA' | 'CC0';
+	observacion: string;
+}
+
+export const LICENCIAS: Record<CreditoFoto['licencia'], string> = {
+	'CC BY': 'https://creativecommons.org/licenses/by/4.0/deed.es',
+	'CC BY-SA': 'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
+	CC0: 'https://creativecommons.org/publicdomain/zero/1.0/deed.es',
+};
+
+const creditosPorFicha = creditos.fotos as Record<string, CreditoFoto[]>;
+
+export const fichas: Ficha[] = (datos.fichas as Omit<Ficha, 'foto' | 'creditos'>[]).map((f) => ({
 	...f,
 	categoria: (f.categoria in CATEGORIAS ? f.categoria : 'AVE') as Categoria,
 	foto: fotos[`../assets/cartas/${f.id}.jpg`]?.default,
+	creditos: creditosPorFicha[f.id] ?? [],
 }));
 
 export const totalFichas = fichas.length;
