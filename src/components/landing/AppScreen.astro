@@ -1,0 +1,34 @@
+---
+/** Pantalla de la app: la captura real si existe en public/screenshots/, si no la maqueta. */
+import { resolverMedio, type Pantalla } from '../../config/appMedia';
+import type { Ficha } from '../../data/fichas';
+import AppScreenPlaceholder from './AppScreenPlaceholder.astro';
+
+interface Props {
+	pantalla: Pantalla;
+	ficha?: Ficha;
+	/** Reproducir el video de la pantalla si existe. */
+	conVideo?: boolean;
+}
+
+const { pantalla, ficha, conVideo = false } = Astro.props;
+const medio = resolverMedio(pantalla);
+---
+
+{conVideo && medio.video ? (
+	<video class="captura" src={medio.video} poster={medio.imagen ?? undefined} muted playsinline loop preload="none" aria-label={medio.alt} data-autoplay></video>
+) : medio.imagen ? (
+	<img class="captura" src={medio.imagen} alt={medio.alt} loading="lazy" decoding="async" />
+) : (
+	<AppScreenPlaceholder pantalla={pantalla} ficha={ficha} />
+)}
+
+<style>
+	.captura {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+</style>

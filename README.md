@@ -9,7 +9,8 @@ Por ahora se distribuye como **APK para Android**. La publicación en **Google P
 ## Estado
 
 - Esqueleto del sitio listo: todas las rutas existen y el sitio compila.
-- La página `/` es básica. Faltan las animaciones (cards 3D de fichas y teléfono con la app en uso).
+- La página `/` tiene una primera implementación completa: espiral 3D de fichas que se recoge al hacer scroll y termina dentro del teléfono, y 9 capítulos. Las decisiones de diseño están en `design-decisions.md`, el análisis de la referencia en `reference-spec.md` y `animation-style.md`, y los textos por completar en `content-template.md`.
+- Los teléfonos muestran maquetas de la app mientras no estén las capturas reales (ver "Capturas de la app").
 - `/privacidad`, `/terminos`, `/soporte` y `/eliminar-cuenta` son **plantillas** que debe completar la persona responsable.
 - El logo, el ícono y la paleta de la app ya se usan en la web.
 - Faltan las capturas y los videos (ver `docs/guion-capturas.md`, local) y el APK de release.
@@ -19,7 +20,8 @@ La lista completa de pendientes y el análisis de viabilidad están en `docs/che
 ## Tecnologías
 
 - [Astro](https://docs.astro.build) 7: sitio estático.
-- [GSAP](https://gsap.com) y [Lenis](https://lenis.darkroom.engineering): instalados para las animaciones y el scroll fluido. Aún no se usan.
+- [Lenis](https://lenis.darkroom.engineering) para el scroll suave y [GSAP](https://gsap.com) (solo su reloj de animación). Las cartas 3D son CSS 3D, sin WebGL.
+- Fuentes autoalojadas con Fontsource: Fraunces (titulares) y Nunito (texto).
 
 ## Requisitos
 
@@ -38,6 +40,7 @@ Ejecutar desde la raíz del proyecto:
 | `npm run dev` | Inicia el servidor de desarrollo en primer plano |
 | `npm run build` | Genera el sitio estático en `dist/` |
 | `npm run preview` | Sirve `dist/` localmente para revisarlo antes de publicar |
+| `npm run exportar` | Descarga fichas, fotos y mapa desde la API de la app (staging por defecto; otra con `ORQ_API=https://…`) |
 
 ## Rutas y dónde se edita cada una
 
@@ -45,7 +48,7 @@ Astro crea cada ruta a partir del nombre del archivo en `src/pages/`.
 
 | Ruta | Archivo | Tipo | Qué contiene |
 |---|---|---|---|
-| `/` | `src/pages/index.astro` | Página Astro | Presentación de la app, funciones, sobre el humedal y botones de descarga |
+| `/` | `src/pages/index.astro` | Página Astro | Landing con la escena 3D de cartas y 9 capítulos. Textos en `src/data/landing.ts`; movimiento en `src/scripts/landing.ts` |
 | `/descargar` | `src/pages/descargar.astro` | Página Astro | Enlace al APK, versión, fecha, SHA-256, requisitos, permisos y cómo instalar desde fuentes desconocidas |
 | `/privacidad` | `src/pages/privacidad.md` | **Plantilla en Markdown** | Política de tratamiento de datos (Ley 1581 de 2012) |
 | `/terminos` | `src/pages/terminos.md` | **Plantilla en Markdown** | Términos de uso |
@@ -95,6 +98,14 @@ Para publicar una versión nueva del APK:
 3. Actualiza `version`, `fechaPublicacion`, `apk.url`, `apk.sha256` y `apk.tamanoMB` en `src/data/app.ts`.
 4. Compila y despliega el sitio.
 
+## Fichas, mapa y cifras
+
+La landing no escribe a mano ninguna cifra ni especie: todo sale de `src/data/fichas.json` y `src/data/mapa.json`, que genera `npm run exportar` (script `scripts/exportar-contenido.mjs`). Ese comando también descarga la miniatura de cada ficha a `src/assets/cartas/`. Vuelve a ejecutarlo cuando el comité agregue fichas y, antes de publicar, contra la API de producción. Las fichas de prueba se excluyen con la lista `EXCLUIR` del script.
+
+## Capturas de la app
+
+Copia las capturas finales a `public/screenshots/` con los nombres de `src/config/appMedia.ts` (los del guion de capturas, por ejemplo `C01-inicio.png` o `V02-escanear-qr.mp4`). Al compilar, cada pantalla usa la captura si existe; si no, muestra la maqueta de `src/components/landing/AppScreenPlaceholder.astro`.
+
 ## Estructura
 
 ```text
@@ -102,22 +113,34 @@ Para publicar una versión nueva del APK:
 │   ├── checklist-landing.md       Pendientes, assets por pedir y análisis de viabilidad
 │   ├── cliente/                   Historias de usuario y propuesta de desarrollo
 │   └── capturas-aplicacion-mobil/ Capturas de referencia (no son las finales)
-├── public/                        Archivos que se sirven tal cual (favicon)
+├── public/
+│   └── screenshots/               Capturas y videos reales de la app (ver arriba)
+├── scripts/
+│   └── exportar-contenido.mjs     Exporta fichas, fotos y mapa desde la API
 └── src/
     ├── components/
+    │   ├── landing/               Carta (frente y dorso), Telefono, AppScreen y AppScreenPlaceholder
     │   ├── Header.astro           Encabezado y navegación
     │   ├── Footer.astro           Pie con enlaces legales y créditos
     │   ├── BotonesDescarga.astro  Botón del APK y avisos de las tiendas
     │   ├── Pendiente.astro        Recuadro de contenido pendiente
     │   └── Valor.astro            Muestra un dato o "Pendiente" si es null
     ├── assets/
-    │   └── marca/                 Logo de la app (SVG) y logo del comité (PNG)
+    │   ├── cartas/                Fotos de las fichas (generadas por npm run exportar)
+    │   └── marca/                 Logo de la app (SVG: color, blanco, monocromo e ícono) y logo del comité (PNG)
+    ├── config/
+    │   └── appMedia.ts            Qué captura va en cada pantalla de teléfono
     ├── data/
-    │   └── app.ts                 Datos de la app y del APK
+    │   ├── app.ts                 Datos de la app y del APK
+    │   ├── fichas.ts / .json      Fichas exportadas y cifras calculadas
+    │   ├── mapa.ts / .json        Trazado del sendero y estaciones
+    │   └── landing.ts             Textos de la landing
     ├── layouts/
     │   ├── Layout.astro           Layout base: head, encabezado y pie
     │   └── LegalLayout.astro      Layout de las páginas en Markdown
     ├── pages/                     Una página por ruta (ver tabla de arriba)
+    ├── scripts/
+    │   └── landing.ts             Scroll suave y coreografía de la landing
     └── styles/
         └── global.css             Paleta de la app (green-500 es el color de marca), acentos de la web y estilos base
 ```

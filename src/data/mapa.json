@@ -1,0 +1,81 @@
+{
+  "limites": [
+    -76.632066,
+    2.457043,
+    -76.63164,
+    2.457546
+  ],
+  "tramos": [
+    {
+      "orden": 1,
+      "coordenadas": [
+        [
+          -76.631844,
+          2.457546
+        ],
+        [
+          -76.631859,
+          2.457513
+        ],
+        [
+          -76.632001,
+          2.457523
+        ],
+        [
+          -76.632066,
+          2.457478
+        ],
+        [
+          -76.632053,
+          2.457355
+        ],
+        [
+          -76.63183,
+          2.457076
+        ],
+        [
+          -76.63164,
+          2.457043
+        ]
+      ]
+    }
+  ],
+  "estaciones": [
+    {
+      "nombre": "Borde del bosque",
+      "descripcion": "La vegetación se vuelve más densa. Es el lugar para buscar la ardilla colorada, el barranquero andino y mariposas como la mariposa búho.",
+      "lat": 2.457076,
+      "lon": -76.63183,
+      "fichas": [
+        "Ardilla colorada",
+        "Barranquero andino",
+        "Mariposa búho",
+        "Roble andino"
+      ]
+    },
+    {
+      "nombre": "Entrada del sendero",
+      "descripcion": "Punto de partida del recorrido. En los árboles y cercas del borde es fácil ver aves comunes de la ciudad, como el copetón, el azulejo y la torcaza. Escanea el código QR de la estación para abrir sus fichas.",
+      "lat": 2.457513,
+      "lon": -76.631859,
+      "fichas": [
+        "Azulejo",
+        "Copetón",
+        "Sinsonte común",
+        "Torcaza"
+      ]
+    },
+    {
+      "nombre": "Mirador del humedal",
+      "descripcion": "Desde aquí se observa la zona húmeda. Busca aves que caminan entre la vegetación del agua, como el gallito de ciénaga, y escucha a las ranas al atardecer.",
+      "lat": 2.457353,
+      "lon": -76.632038,
+      "fichas": [
+        "Gallito de ciénaga",
+        "Garza del ganado",
+        "Pellar común",
+        "Rana de árbol colombiana"
+      ]
+    }
+  ]
+}

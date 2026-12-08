@@ -1,0 +1,223 @@
+---
+/**
+ * Carta taxonómica de dos caras.
+ * Frente (estilo B, inmersiva): foto a sangre, chip de categoría, UICN y nombre.
+ * Dorso (estilo C, patrón): color de la categoría, textura, logo y conteo calculado.
+ */
+import { Image } from 'astro:assets';
+import Mono from '../../assets/marca/orquidea-mono.svg';
+import { CATEGORIAS, UICN, conteo, type Ficha } from '../../data/fichas';
+
+interface Props {
+	ficha: Ficha;
+	class?: string;
+	style?: string;
+	carga?: 'eager' | 'lazy';
+}
+
+const { ficha, class: clase, style = '', carga = 'lazy' } = Astro.props;
+const cat = CATEGORIAS[ficha.categoria];
+---
+
+<div class:list={['carta', clase]} style={`--cat:${cat.color};${style}`}>
+	<article class="cara frente" aria-label={`${ficha.nombre} (${ficha.cientifico})`}>
+		{ficha.foto && (
+			<Image src={ficha.foto} alt="" widths={[240, 420]} sizes="(max-width: 768px) 150px, 220px" loading={carga} class="foto" />
+		)}
+		<div class="meta">
+			<span class="chip">{cat.singular}</span>
+			<span class="uicn" data-uicn={ficha.uicn} title={UICN[ficha.uicn] ?? ficha.uicn}>{ficha.uicn}</span>
+		</div>
+		<div class="txt">
+			<span class="franja"></span>
+			<h3 class="nombre">{ficha.nombre}</h3>
+			<p class="cientifico">{ficha.cientifico}</p>
+		</div>
+	</article>
+	<div class="cara dorso" aria-hidden="true">
+		<Mono class="dorso-logo" />
+		<div>
+			<p class="dorso-cat">{cat.plural}</p>
+			<p class="dorso-n">{conteo(ficha.categoria)} fichas</p>
+		</div>
+	</div>
+</div>
+
+<style>
+	.carta {
+		--w: var(--carta-w, 200px);
+		position: relative;
+		width: var(--w);
+		aspect-ratio: 5 / 7;
+		transform-style: preserve-3d;
+		font-size: calc(var(--w) * 0.075);
+		line-height: 1.2;
+	}
+
+	.cara {
+		position: absolute;
+		inset: 0;
+		border-radius: 6% / 4.3%;
+		overflow: hidden;
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+		box-shadow: var(--sombra-carta);
+	}
+
+	/* Sombreado por profundidad (lo escribe el script de la escena). */
+	.cara::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: #020a07;
+		opacity: var(--sombra, 0);
+		pointer-events: none;
+	}
+
+	.frente {
+		background: var(--l-bosque);
+		color: #fff;
+	}
+
+	.frente :global(.foto) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.frente::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(180deg, rgb(4 20 14 / 0) 38%, rgb(4 20 14 / 0.92) 100%);
+	}
+
+	.meta {
+		position: absolute;
+		z-index: 2;
+		inset: 6% 7% auto;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.chip {
+		background: var(--cat);
+		color: var(--neutro-900);
+		border-radius: 999px;
+		padding: 0.25em 0.7em;
+		font-size: 0.62em;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.uicn {
+		display: grid;
+		place-items: center;
+		width: 2.3em;
+		height: 2.3em;
+		border-radius: 50%;
+		font-size: 0.62em;
+		font-weight: 800;
+		background: #d3d9d7;
+		color: #293d37;
+	}
+
+	.uicn[data-uicn='LC'] {
+		background: #2f8f5b;
+		color: #fff;
+	}
+
+	.uicn[data-uicn='NT'],
+	.uicn[data-uicn='VU'] {
+		background: var(--l-polen);
+		color: var(--neutro-900);
+	}
+
+	.uicn[data-uicn='EN'],
+	.uicn[data-uicn='CR'] {
+		background: #c8302f;
+		color: #fff;
+	}
+
+	.txt {
+		position: absolute;
+		z-index: 2;
+		inset: auto 7% 7%;
+	}
+
+	.franja {
+		display: block;
+		width: 34%;
+		height: 0.22em;
+		border-radius: 1em;
+		background: var(--cat);
+		margin-bottom: 0.55em;
+	}
+
+	.nombre {
+		margin: 0;
+		color: #fff;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.55em;
+		line-height: 0.98;
+		letter-spacing: -0.01em;
+	}
+
+	.cientifico {
+		margin: 0.25em 0 0;
+		color: var(--l-musgo);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: 0.85em;
+	}
+
+	.dorso {
+		transform: rotateY(180deg);
+		background: var(--cat);
+		color: var(--neutro-900);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 9%;
+	}
+
+	.dorso::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		opacity: 0.16;
+		background: repeating-radial-gradient(circle at 100% 0, var(--neutro-900) 0 2px, transparent 2px 0.9em);
+	}
+
+	.dorso :global(.dorso-logo) {
+		position: relative;
+		align-self: flex-end;
+		width: 46%;
+		height: auto;
+	}
+
+	.dorso p {
+		position: relative;
+		margin: 0;
+	}
+
+	.dorso-cat {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.4em;
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+
+	.dorso-n {
+		font-weight: 800;
+		font-size: 0.8em;
+		margin-top: 0.3em !important;
+	}
+</style>

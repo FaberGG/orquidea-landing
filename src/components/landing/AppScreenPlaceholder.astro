@@ -1,0 +1,688 @@
+---
+/**
+ * Maqueta de una pantalla de la app, en los colores de la marca y con datos reales de las fichas.
+ * Se usa mientras no exista la captura en public/screenshots/ (ver src/config/appMedia.ts).
+ * Todo se mide en cqw (ancho de la pantalla), así que escala igual en un teléfono o en una miniatura.
+ */
+import { Image } from 'astro:assets';
+import type { Pantalla } from '../../config/appMedia';
+import { CATEGORIAS, UICN, fichaDestacada, fichas, type Ficha } from '../../data/fichas';
+import { estaciones, proyectar } from '../../data/mapa';
+
+interface Props {
+	pantalla: Pantalla;
+	ficha?: Ficha;
+}
+
+const { pantalla, ficha = fichaDestacada } = Astro.props;
+const cat = CATEGORIAS[ficha.categoria];
+const lista = fichas.filter((f) => f.foto).slice(0, 6);
+const mapa = proyectar(100, 0.14);
+const estacion = estaciones.find((e) => /mirador/i.test(e.nombre)) ?? estaciones[0];
+const reportes = fichas.filter((f) => f.foto && f.categoria !== 'PLANTA').slice(6, 9);
+const conBarraInferior = ['inicio', 'mapa', 'estacion', 'comunidad'].includes(pantalla);
+const pestana = { inicio: 0, mapa: 1, estacion: 1, comunidad: 3 }[pantalla as 'inicio'] ?? -1;
+const oscura = pantalla === 'qr';
+---
+
+<div class:list={['app', `app-${pantalla}`, { oscura }]} aria-hidden="true">
+	<div class="estado">
+		<span>9:41</span>
+		<span class="iconos">{pantalla === 'sinConexion' ? '✈' : '▮▮▮'}</span>
+	</div>
+
+	{pantalla === 'inicio' && (
+		<>
+			<header class="barra">
+				<p class="titulo">Fichas</p>
+				<div class="buscar">Buscar especie…</div>
+				<div class="chips">
+					<span class="on">Todos</span>
+					{Object.values(CATEGORIAS).slice(0, 4).map((c) => <span>{c.singular}</span>)}
+				</div>
+			</header>
+			<div class="rejilla">
+				{lista.map((f) => (
+					<div class="tile">
+						{f.foto && <Image src={f.foto} alt="" width={160} class="tile-foto" />}
+						<p>{f.nombre}</p>
+						<span>{f.cientifico}</span>
+					</div>
+				))}
+			</div>
+		</>
+	)}
+
+	{(pantalla === 'ficha' || pantalla === 'sinConexion') && (
+		<>
+			<div class="hero-foto">
+				{ficha.foto && <Image src={ficha.foto} alt="" width={420} class="hf" />}
+				<span class="volver">‹</span>
+				<span class="puntos"><i class="on"></i><i></i><i></i></span>
+			</div>
+			<div class="detalle">
+				{pantalla === 'sinConexion' && <p class="aviso">Sin conexión · contenido descargado</p>}
+				<h4>{ficha.nombre}</h4>
+				<p class="sci">{ficha.cientifico}</p>
+				<div class="chips">
+					<span class="on" style={`background:${cat.color};color:var(--neutro-900)`}>{cat.singular}</span>
+					<span>{ficha.uicn} · {UICN[ficha.uicn]}</span>
+				</div>
+				<p class="et">Alimentación</p>
+				<p class="cuerpo">{ficha.alimentacion}</p>
+				<p class="et">Rol en el humedal</p>
+				<p class="cuerpo">{ficha.rol}</p>
+			</div>
+		</>
+	)}
+
+	{pantalla === 'qr' && (
+		<div class="camara">
+			{fichaDestacada.foto && <Image src={fichaDestacada.foto} alt="" width={300} class="fondo-cam" />}
+			<div class="visor">
+				<i></i><i></i><i></i><i></i>
+				<div class="qr">
+					{Array.from({ length: 49 }, (_, i) => <b class={(i * 7 + (i % 5) * 3) % 3 === 0 || [0, 1, 2, 7, 9, 14, 15, 16, 4, 5, 6, 11, 13, 18, 19, 20, 28, 29, 30, 35, 37, 42, 43, 44].includes(i) ? 'n' : ''} />)}
+				</div>
+				<span class="linea"></span>
+			</div>
+			<p class="pista">Apunta al código de la estación</p>
+		</div>
+	)}
+
+	{(pantalla === 'mapa' || pantalla === 'estacion') && (
+		<div class="mapa">
+			<svg viewBox={`0 0 ${mapa.ancho} ${mapa.alto}`} preserveAspectRatio="xMidYMid meet">
+				<rect width="100%" height="100%" fill="#dcebe3" />
+				<circle cx="30" cy="40" r="26" fill="#cfe3d6" />
+				<circle cx="70" cy="80" r="30" fill="#c6ddd0" />
+				<path d={mapa.camino} fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+				<path d={mapa.camino} fill="none" stroke="var(--green-500)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+				{mapa.marcas.map((m, i) => (
+					<g transform={`translate(${m.xy[0]} ${m.xy[1]})`}>
+						<circle r="4.6" fill="var(--logo-flor)" stroke="#fff" stroke-width="1.4" />
+						<text y="1.6" text-anchor="middle" font-size="4.4" font-weight="800" fill="var(--logo-oscuro)">{i + 1}</text>
+					</g>
+				))}
+				<circle cx={mapa.inicio[0]} cy={mapa.inicio[1]} r="2.6" fill="#2f7cf6" stroke="#fff" stroke-width="1.2" />
+			</svg>
+			<div class="mapa-top">Sendero · {estaciones.length} estaciones</div>
+			{pantalla === 'estacion' && (
+				<div class="hoja-estacion">
+					<span class="asa"></span>
+					<p class="et">Estación</p>
+					<h4>{estacion.nombre}</h4>
+					<p class="cuerpo">{estacion.descripcion}</p>
+					<div class="chips">{estacion.fichas.slice(0, 4).map((n) => <span>{n}</span>)}</div>
+				</div>
+			)}
+		</div>
+	)}
+
+	{pantalla === 'comunidad' && (
+		<>
+			<header class="barra"><p class="titulo">Comunidad</p></header>
+			<div class="reportes">
+				{reportes.map((f, i) => (
+					<div class="reporte">
+						<div class="autor"><span class="avatar">CA</span><div><p>Comité Ambiental La Orquídea</p><span>hace {i + 2} días</span></div></div>
+						{f.foto && <Image src={f.foto} alt="" width={360} class="rep-foto" />}
+						<p class="rep-txt"><b>{f.nombre}</b> · {CATEGORIAS[f.categoria].singular}</p>
+					</div>
+				))}
+			</div>
+		</>
+	)}
+
+	{pantalla === 'reporte' && (
+		<>
+			<header class="barra"><p class="titulo">Nuevo reporte</p></header>
+			<div class="formulario">
+				<div class="foto-form">{fichaDestacada.foto && <Image src={fichaDestacada.foto} alt="" width={300} class="ff" />}</div>
+				<label>Reino<span>Animal</span></label>
+				<label>Especie<span>{fichaDestacada.nombre}</span></label>
+				<label>Descripción<span class="largo">Lo vi en el borde del bosque, cerca de la estación 3.</span></label>
+				<span class="enviar">Enviar reporte</span>
+			</div>
+		</>
+	)}
+
+	{conBarraInferior && (
+		<nav class="tabs">
+			{['Inicio', 'Mapa', 'QR', 'Comunidad'].map((t, i) => <span class:list={{ on: i === pestana }}><i></i>{t}</span>)}
+		</nav>
+	)}
+</div>
+
+<style>
+	.app {
+		container-type: inline-size;
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		background: var(--neutro-white);
+		color: var(--neutro-900);
+		font-family: var(--font-sans);
+		font-size: 4.2cqw;
+		line-height: 1.3;
+		overflow: hidden;
+		text-align: left;
+	}
+
+	.app p,
+	.app h4 {
+		margin: 0;
+	}
+
+	.estado {
+		display: flex;
+		justify-content: space-between;
+		padding: 3.4cqw 7cqw 0;
+		font-size: 3.4cqw;
+		font-weight: 800;
+		height: 9cqw;
+		flex: none;
+		position: relative;
+		z-index: 3;
+	}
+
+	.oscura .estado,
+	.app-ficha .estado,
+	.app-sinConexion .estado {
+		color: #fff;
+	}
+
+	.iconos {
+		letter-spacing: -0.1em;
+		font-size: 2.6cqw;
+	}
+
+	.barra {
+		padding: 3cqw 5cqw 3cqw;
+		flex: none;
+	}
+
+	.titulo {
+		font-family: var(--font-display);
+		font-size: 8cqw;
+		font-weight: 600;
+		color: var(--green-900);
+	}
+
+	.buscar {
+		margin-top: 3cqw;
+		background: #fff;
+		border: 1px solid var(--neutro-200);
+		border-radius: 99px;
+		padding: 2.4cqw 4cqw;
+		color: var(--neutro-400);
+		font-size: 3.5cqw;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.6cqw;
+		margin-top: 3cqw;
+	}
+
+	.chips span {
+		border-radius: 99px;
+		padding: 1.1cqw 3cqw;
+		font-size: 3.1cqw;
+		font-weight: 700;
+		background: var(--green-50);
+		color: var(--green-700);
+	}
+
+	.chips span.on {
+		background: var(--green-500);
+		color: #fff;
+	}
+
+	.rejilla {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3cqw;
+		padding: 0 5cqw;
+		overflow: hidden;
+		flex: 1;
+		align-content: start;
+	}
+
+	.tile {
+		background: #fff;
+		border-radius: 4cqw;
+		overflow: hidden;
+		box-shadow: 0 1cqw 3cqw rgb(7 34 25 / 0.08);
+		padding-bottom: 2.4cqw;
+	}
+
+	.tile :global(.tile-foto) {
+		width: 100%;
+		aspect-ratio: 1;
+		object-fit: cover;
+		display: block;
+	}
+
+	.tile p {
+		font-weight: 800;
+		font-size: 3.3cqw;
+		padding: 1.8cqw 2.6cqw 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tile span {
+		display: block;
+		font-style: italic;
+		font-size: 2.7cqw;
+		color: var(--neutro-500);
+		padding: 0 2.6cqw;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* Ficha */
+	.hero-foto {
+		position: absolute;
+		inset: 0 0 auto;
+		height: 52%;
+	}
+
+	.hero-foto :global(.hf) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero-foto::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 30%);
+	}
+
+	.volver {
+		position: absolute;
+		z-index: 2;
+		top: 11cqw;
+		left: 5cqw;
+		width: 9cqw;
+		height: 9cqw;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.85);
+		display: grid;
+		place-items: center;
+		font-size: 7cqw;
+		line-height: 1;
+		color: var(--neutro-900);
+	}
+
+	.puntos {
+		position: absolute;
+		z-index: 2;
+		bottom: 9cqw;
+		left: 50%;
+		translate: -50% 0;
+		display: flex;
+		gap: 1.4cqw;
+	}
+
+	.puntos i {
+		width: 1.8cqw;
+		height: 1.8cqw;
+		border-radius: 50%;
+		background: rgb(255 255 255 / 0.55);
+	}
+
+	.puntos i.on {
+		background: #fff;
+		width: 5cqw;
+		border-radius: 1cqw;
+	}
+
+	.detalle {
+		position: absolute;
+		inset: 47% 0 0;
+		background: var(--neutro-white);
+		border-radius: 6cqw 6cqw 0 0;
+		padding: 6cqw 6cqw 0;
+		overflow: hidden;
+	}
+
+	.detalle h4,
+	.hoja-estacion h4 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 7.4cqw;
+		line-height: 1;
+		color: var(--green-900);
+	}
+
+	.sci {
+		font-style: italic;
+		color: var(--neutro-500);
+		font-size: 3.6cqw;
+		margin-top: 1cqw !important;
+	}
+
+	.et {
+		margin-top: 4.5cqw !important;
+		font-size: 2.9cqw;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--green-500);
+	}
+
+	.cuerpo {
+		font-size: 3.4cqw;
+		color: var(--neutro-600);
+		margin-top: 1cqw !important;
+		display: -webkit-box;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.aviso {
+		background: var(--l-polen);
+		color: var(--neutro-900);
+		font-weight: 800;
+		font-size: 3cqw;
+		border-radius: 99px;
+		padding: 1.2cqw 3cqw;
+		display: inline-block;
+		margin-bottom: 3cqw !important;
+	}
+
+	/* QR */
+	.camara {
+		position: absolute;
+		inset: 0;
+		background: #000;
+		display: grid;
+		place-items: center;
+	}
+
+	.camara :global(.fondo-cam) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: blur(2px) brightness(0.45);
+	}
+
+	.visor {
+		position: relative;
+		width: 62cqw;
+		aspect-ratio: 1;
+	}
+
+	.visor > i {
+		position: absolute;
+		width: 14cqw;
+		height: 14cqw;
+		border: 1.2cqw solid #fff;
+	}
+
+	.visor > i:nth-child(1) { top: 0; left: 0; border-width: 1.2cqw 0 0 1.2cqw; border-radius: 4cqw 0 0 0; }
+	.visor > i:nth-child(2) { top: 0; right: 0; border-width: 1.2cqw 1.2cqw 0 0; border-radius: 0 4cqw 0 0; }
+	.visor > i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1.2cqw 1.2cqw; border-radius: 0 0 0 4cqw; }
+	.visor > i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1.2cqw 1.2cqw 0; border-radius: 0 0 4cqw 0; }
+
+	.qr {
+		position: absolute;
+		inset: 16%;
+		background: #fff;
+		padding: 3cqw;
+		border-radius: 2cqw;
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		gap: 0.6cqw;
+	}
+
+	.qr b {
+		background: transparent;
+		border-radius: 0.6cqw;
+	}
+
+	.qr b.n {
+		background: var(--neutro-900);
+	}
+
+	.linea {
+		position: absolute;
+		left: 8%;
+		right: 8%;
+		top: 50%;
+		height: 0.8cqw;
+		border-radius: 1cqw;
+		background: var(--logo-flor);
+		box-shadow: 0 0 4cqw var(--logo-flor);
+		animation: barrido 2.4s ease-in-out infinite alternate;
+	}
+
+	@keyframes barrido {
+		from { top: 14%; }
+		to { top: 86%; }
+	}
+
+	.pista {
+		position: absolute;
+		bottom: 16cqw;
+		color: #fff;
+		font-weight: 700;
+		font-size: 3.6cqw;
+		background: rgb(255 255 255 / 0.14);
+		backdrop-filter: blur(6px);
+		padding: 2cqw 4.5cqw;
+		border-radius: 99px;
+	}
+
+	/* Mapa */
+	.mapa {
+		position: absolute;
+		inset: 0;
+		background: #dcebe3;
+	}
+
+	.mapa svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.mapa-top {
+		position: absolute;
+		top: 11cqw;
+		left: 5cqw;
+		right: 5cqw;
+		background: #fff;
+		border-radius: 99px;
+		padding: 2.4cqw 4cqw;
+		font-weight: 800;
+		font-size: 3.4cqw;
+		color: var(--green-900);
+		box-shadow: 0 2cqw 5cqw rgb(7 34 25 / 0.12);
+	}
+
+	.hoja-estacion {
+		position: absolute;
+		inset: auto 0 15cqw;
+		background: #fff;
+		border-radius: 6cqw 6cqw 0 0;
+		padding: 3cqw 6cqw 5cqw;
+		box-shadow: 0 -2cqw 6cqw rgb(7 34 25 / 0.12);
+		transform: translateY(calc((1 - var(--hoja, 1)) * 110%));
+		transition: transform 0.55s var(--ease-out);
+	}
+
+	.asa {
+		display: block;
+		width: 12cqw;
+		height: 1.2cqw;
+		border-radius: 1cqw;
+		background: var(--neutro-200);
+		margin: 0 auto 2cqw;
+	}
+
+	/* Comunidad */
+	.reportes {
+		padding: 0 5cqw;
+		display: grid;
+		gap: 4cqw;
+		overflow: hidden;
+		flex: 1;
+		align-content: start;
+	}
+
+	.reporte {
+		background: #fff;
+		border-radius: 4cqw;
+		overflow: hidden;
+		box-shadow: 0 1cqw 3cqw rgb(7 34 25 / 0.08);
+	}
+
+	.autor {
+		display: flex;
+		gap: 2.4cqw;
+		align-items: center;
+		padding: 2.6cqw 3cqw;
+	}
+
+	.autor p {
+		font-weight: 800;
+		font-size: 3cqw;
+	}
+
+	.autor span {
+		font-size: 2.6cqw;
+		color: var(--neutro-500);
+	}
+
+	.avatar {
+		width: 7cqw;
+		height: 7cqw;
+		border-radius: 50%;
+		background: var(--green-500);
+		color: #fff !important;
+		display: grid;
+		place-items: center;
+		font-weight: 800;
+		flex: none;
+	}
+
+	.reporte :global(.rep-foto) {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		display: block;
+	}
+
+	.rep-txt {
+		padding: 2.4cqw 3cqw 3cqw;
+		font-size: 3.2cqw;
+	}
+
+	/* Formulario */
+	.formulario {
+		padding: 0 5cqw;
+		display: grid;
+		gap: 3cqw;
+	}
+
+	.foto-form {
+		border-radius: 4cqw;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+	}
+
+	.foto-form :global(.ff) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.formulario label {
+		display: grid;
+		gap: 1cqw;
+		font-size: 2.9cqw;
+		font-weight: 800;
+		color: var(--green-500);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+
+	.formulario label span {
+		text-transform: none;
+		letter-spacing: 0;
+		font-weight: 600;
+		color: var(--neutro-900);
+		font-size: 3.5cqw;
+		background: #fff;
+		border: 1px solid var(--neutro-200);
+		border-radius: 3cqw;
+		padding: 2.2cqw 3cqw;
+	}
+
+	.enviar {
+		margin-top: 1cqw;
+		text-align: center;
+		background: var(--green-500);
+		color: #fff;
+		font-weight: 800;
+		border-radius: 99px;
+		padding: 3cqw;
+	}
+
+	/* Barra inferior */
+	.tabs {
+		margin-top: auto;
+		flex: none;
+		position: relative;
+		z-index: 3;
+		display: flex;
+		justify-content: space-around;
+		background: #fff;
+		border-top: 1px solid var(--neutro-100);
+		padding: 2.4cqw 2cqw 6cqw;
+		font-size: 2.7cqw;
+		font-weight: 700;
+		color: var(--neutro-400);
+	}
+
+	.tabs span {
+		display: grid;
+		justify-items: center;
+		gap: 0.8cqw;
+	}
+
+	.tabs i {
+		width: 5cqw;
+		height: 5cqw;
+		border-radius: 1.6cqw;
+		background: currentColor;
+		opacity: 0.5;
+	}
+
+	.tabs span.on {
+		color: var(--green-500);
+	}
+
+	.tabs span.on i {
+		opacity: 1;
+	}
+
+	.app-mapa .tabs,
+	.app-estacion .tabs {
+		position: absolute;
+		inset: auto 0 0;
+	}
+</style>

@@ -5,6 +5,13 @@ import LogoBlanco from '../assets/marca/orquidea-blanco.svg';
 // El logo del comité solo existe en PNG con fondo blanco: se muestra sobre una tarjeta blanca.
 import logoComite from '../assets/marca/comite-la-orquidea.png';
 
+interface Props {
+	/** En la landing el footer va pegado a la última sección. */
+	sinMargen?: boolean;
+}
+
+const { sinMargen = false } = Astro.props;
+
 const legales = [
 	{ href: '/privacidad', texto: 'Política de privacidad' },
 	{ href: '/terminos', texto: 'Términos de uso' },
@@ -13,7 +20,7 @@ const legales = [
 ];
 ---
 
-<footer class="footer">
+<footer class:list={['footer', { 'sin-margen': sinMargen }]}>
 	<div class="container footer-inner">
 		<div class="footer-marca">
 			<p class="footer-nombre">
@@ -41,9 +48,14 @@ const legales = [
 <style>
 	.footer {
 		margin-top: 4rem;
-		background: var(--green-900);
+		background: var(--l-noche);
 		color: #e8efe9;
 		font-size: 0.95rem;
+	}
+
+	.footer.sin-margen {
+		margin-top: 0;
+		border-top: 1px solid rgb(255 255 255 / 0.08);
 	}
 
 	.footer-inner {
@@ -58,8 +70,9 @@ const legales = [
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-weight: 800;
-		font-size: 1.25rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.6rem;
 		margin: 0 0 0.5rem !important;
 	}
 
@@ -72,8 +85,9 @@ const legales = [
 		display: inline-block;
 		margin-top: 1.25rem;
 		background: #fff;
-		border-radius: 0.75rem;
+		border-radius: 14px;
 		padding: 0.5rem 0.75rem;
+		box-shadow: var(--sombra-carta);
 		line-height: 0;
 	}
 
@@ -98,12 +112,12 @@ const legales = [
 	}
 
 	a:hover {
-		color: var(--color-accent);
+		color: var(--logo-flor);
 	}
 
 	.footer-bottom {
 		border-top: 1px solid rgb(255 255 255 / 0.15);
 		padding-block: 1rem 1.5rem;
-		color: #b9c7bd;
+		color: var(--l-musgo);
 	}
 </style>

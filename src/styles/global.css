@@ -48,8 +48,33 @@
 	--color-pending-bg: #fff1c9;
 	--color-pending-ink: #6b4100;
 
-	/* La app parece usar Nunito. Hasta tener los archivos de la fuente se usa la del sistema. */
-	--font-sans: 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	/* Landing: fondos por tema (ver design-decisions.md) */
+	--l-noche: #04140e;
+	--l-bosque: #052f22;
+	--l-niebla: #e7f1ee;
+	--l-hoja: #f4f1ea;
+	--l-musgo: #8fb39a;
+	--l-polen: #f2c14e;
+
+	/* Un color por categoría de especie: chip, franja y dorso de las cartas */
+	--cat-ave: #f2c14e;
+	--cat-planta: #86c98a;
+	--cat-insecto: #f4935a;
+	--cat-reptil: #e07a6a;
+	--cat-mamifero: #c9a27e;
+	--cat-anfibio: #6cc6c9;
+
+	/* Sombras teñidas de verde profundo */
+	--sombra-carta: 0 30px 60px -22px rgb(5 47 34 / 0.55);
+	--sombra-suave: 0 20px 40px -18px rgb(7 34 25 / 0.18);
+
+	/* Movimiento (animation-style.md) */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+	/* Fuentes autoalojadas (Fontsource, importadas en Layout.astro) */
+	--font-sans: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
 
 	--radius: 1rem;
 	--radius-pill: 999px;

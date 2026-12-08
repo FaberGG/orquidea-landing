@@ -1,215 +1,1142 @@
 ---
-/**
- * Landing principal. Esqueleto básico: estructura y textos base, sin animaciones.
- * Después se agregan las cards 3D de fichas, el mockup del teléfono con video y Lenis + GSAP
- * (ver docs/checklist-landing.md, sección 11).
- */
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import BotonesDescarga from '../components/BotonesDescarga.astro';
 import Pendiente from '../components/Pendiente.astro';
-import { app } from '../data/app';
-import Logo from '../assets/marca/orquidea.svg';
+import Carta from '../components/landing/Carta.astro';
+import Telefono from '../components/landing/Telefono.astro';
+import AppScreen from '../components/landing/AppScreen.astro';
+import LogoBlanco from '../assets/marca/orquidea-blanco.svg';
+import Icono from '../assets/marca/orquidea-icono.svg';
+import { textos as t } from '../data/landing';
+import { CATEGORIAS, conteoPorCategoria, fichaDestacada, fichas, seleccionarCartas, totalFichas } from '../data/fichas';
+import { proyectar } from '../data/mapa';
 
-const funciones = [
-	{
-		id: 'fichas',
-		titulo: 'Fichas de especies',
-		texto: 'Aves, plantas, insectos, mamíferos, reptiles, anfibios y hongos del humedal, con fotos, clasificación taxonómica y estado de conservación.',
-	},
-	{
-		id: 'qr',
-		titulo: 'Códigos QR en el sendero',
-		texto: 'Escanea el código de una estación y abre la ficha de la especie al instante, sin buscarla.',
-	},
-	{
-		id: 'mapa',
-		titulo: 'Mapa del sendero',
-		texto: 'Recorre las estaciones del humedal con el trazado completo, vista satelital y la estación más cercana a ti.',
-	},
-	{
-		id: 'humedal',
-		titulo: 'Conoce el humedal',
-		texto: 'Componentes del ecosistema (agua, aves, flora y más) y anuncios educativos del comité.',
-	},
-	{
-		id: 'comunidad',
-		titulo: 'Reporta avistamientos',
-		texto: 'Comparte lo que viste con foto y ubicación. El comité revisa cada reporte antes de publicarlo en la comunidad.',
-	},
-	{
-		id: 'offline',
-		titulo: 'Funciona sin señal',
-		texto: 'Descarga las fichas y el mapa antes de tu visita y consúltalos en el sendero, aunque no haya internet.',
-	},
-];
+const cartas = seleccionarCartas(20);
+const maxCategoria = conteoPorCategoria[0]?.n ?? 1;
+const mapa = proyectar(1000, 0.08);
+const enLinea = fichas.find((f) => f.nombre === 'Azulejo' && f.foto) ?? fichaDestacada;
+
+// Rueda de la comunidad: fotos de especies alternadas con sellos de categoría.
+const fotosRueda = fichas.filter((f) => f.foto && f !== fichaDestacada).slice(0, 6);
+const rueda = Array.from({ length: 10 }, (_, i) =>
+	i % 2 === 0 && fotosRueda[i / 2]
+		? { tipo: 'foto' as const, ficha: fotosRueda[i / 2] }
+		: { tipo: 'sello' as const, cat: conteoPorCategoria[Math.floor(i / 2) % conteoPorCategoria.length] },
+);
 ---
 
-<Layout>
-	<!-- HERO -->
-	<section class="hero">
-		<div class="container hero-grid">
-			<div>
-				<Logo class="hero-logo" aria-hidden="true" />
-				<p class="kicker">La app del {app.humedal} · Popayán</p>
-				<h1>{app.nombre}</h1>
-				<p class="lead">{app.eslogan ?? app.descripcionCorta}</p>
-				<BotonesDescarga />
-			</div>
-			<!-- Pendiente: mockup del teléfono con la grabación de la app y cards 3D flotando. -->
-			<div class="mockup-placeholder" aria-hidden="true">
-				<div class="telefono">
-					<span>Captura o video<br />de la app</span>
-				</div>
+<Layout variante="landing">
+	<div class="landing">
+		<!-- Escena 3D fija: espiral → abanico → una carta → teléfono (ver animation-style.md §5) -->
+		<div class="escena" aria-hidden="true">
+			<div class="espiral">
+				{cartas.map((f, i) => <Carta ficha={f} class="carta-escena" carga={i < 10 ? 'eager' : 'lazy'} />)}
 			</div>
 		</div>
-	</section>
 
-	<!-- FUNCIONES -->
-	<section class="seccion" aria-labelledby="titulo-funciones">
-		<div class="container">
-			<h2 id="titulo-funciones">Todo el humedal en tu bolsillo</h2>
-			<ul class="funciones">
-				{funciones.map((f) => (
-					<li id={f.id} class="funcion">
-						<h3>{f.titulo}</h3>
-						<p>{f.texto}</p>
-					</li>
-				))}
+		<!-- 00 · Hero -->
+		<section id="inicio" class="cap hero" data-tema="oscuro">
+			<p class="colon"><span>App del Humedal La Orquídea</span><span>Capítulo 00</span></p>
+			<p class="hero-nota">{t.hero.nota}</p>
+			<h1 class="hero-titulo">{t.hero.titulo[0]} <em>{t.hero.titulo[1]}</em></h1>
+			<ul class="abanico" aria-label="Algunas especies del humedal">
+				{cartas.slice(0, 5).map((f) => <li><Carta ficha={f} /></li>)}
 			</ul>
-		</div>
-	</section>
+			<div class="hero-pie">
+				<a class="btn-flor" href="/descargar">{t.hero.boton}</a>
+				<span>{t.hero.secundario}</span>
+			</div>
+		</section>
 
-	<!-- SOBRE EL HUMEDAL -->
-	<section class="seccion seccion-alt" aria-labelledby="titulo-humedal">
-		<div class="container-text">
-			<h2 id="titulo-humedal">Sobre el Humedal La Orquídea</h2>
-			<p>
-				El Humedal La Orquídea, en el barrio La María Occidente de Popayán, es un ecosistema en
-				recuperación que el {app.organizacion} protege desde hace años, con el apoyo de
-				voluntarios de la Universidad del Cauca.
-			</p>
-			<Pendiente>
-				Texto aprobado por el comité, fotos del humedal con autor y permiso, y datos para la
-				visita (dirección, horarios, contacto), si se quieren publicar.
-			</Pendiente>
-		</div>
-	</section>
+		<!-- 01 · Problema -->
+		<section id="por-que" class="cap problema" data-tema="oscuro">
+			<p class="colon"><span>{t.problema.colontitulo}</span><span>Capítulo 01</span></p>
+			<h2 class="escalonado">{t.problema.titulo.map((l) => <span>{l}</span>)}</h2>
+			<p class="texto">{t.problema.cuerpo}</p>
+		</section>
 
-	<!-- LLAMADO FINAL -->
-	<section class="seccion cta" aria-labelledby="titulo-cta">
-		<div class="container-text">
-			<h2 id="titulo-cta">Descárgala antes de tu visita</h2>
-			<p>Por ahora la app está disponible para Android como archivo APK.</p>
+		<!-- 02 · Fichas: el teléfono aparece alrededor de la carta -->
+		<section id="fichas" class="cap fichas" data-tema="claro">
+			<div class="fijo">
+				<p class="colon"><span>{t.fichas.colontitulo}</span><span>Capítulo 02</span></p>
+				<p class="cifra" aria-hidden="true">{totalFichas}</p>
+				<h2 class="titulo-fichas">{t.fichas.titulo[0]}<br />{t.fichas.titulo[1]}</h2>
+				<p class="lado izq"><strong>{totalFichas} {t.fichas.cifra}.</strong> {t.fichas.izquierda}</p>
+				<p class="lado der">{t.fichas.derecha}</p>
+				<Telefono class="entra tel-fichas">
+					<AppScreen pantalla="ficha" />
+				</Telefono>
+			</div>
+		</section>
+
+		<!-- 03 · En el sendero: hoja que entra girada -->
+		<section id="en-el-sendero" class="cap sendero" data-tema="claro">
+			<article class="hoja">
+				<p class="colon"><span>{t.sendero.colontitulo}</span><span>Capítulo 03</span></p>
+				<h2 class="titulo-hoja">
+					{t.sendero.titulo[0]}
+					{enLinea.foto && <Image src={enLinea.foto} alt="" width={160} class="en-linea" />}
+					<br />{t.sendero.titulo[1]}
+				</h2>
+				<p class="sub">{t.sendero.subtitulo}</p>
+				<ol class="filas">
+					{t.sendero.filas.map((f, i) => (
+						<li class="fila">
+							<div class="fila-tit">
+								<span class="etq">Paso</span>
+								<h3>{f.titulo}</h3>
+								<span class="num">{String(i + 1).padStart(2, '0')}</span>
+							</div>
+							<Telefono class="tel-mini"><AppScreen pantalla={f.pantalla} /></Telefono>
+							<p>{f.texto}</p>
+						</li>
+					))}
+				</ol>
+			</article>
+		</section>
+
+		<!-- 04 · QR: tipografía partida con el teléfono -->
+		<section id="escanea" class="cap cap-qr" data-tema="claro">
+			<div class="fijo">
+				<p class="colon"><span>{t.qr.colontitulo}</span><span>Capítulo 04</span></p>
+				<h2 class="partido">
+					<span class="col izq">{t.qr.izquierda.map((p, i) => <span class:list={{ tenue: i === 2 }}>{p}</span>)}</span>
+					<span class="col der">{t.qr.derecha.map((p, i) => <span class:list={{ tenue: i === 2 }}>{p}</span>)}</span>
+				</h2>
+				<Telefono class="entra tel-qr">
+					<div class="capa capa-qr"><AppScreen pantalla="qr" conVideo /></div>
+					<div class="capa capa-estacion"><AppScreen pantalla="estacion" /></div>
+				</Telefono>
+				<p class="lado izq">{t.qr.textoIzquierda}</p>
+				<p class="lado der">{t.qr.textoDerecha}</p>
+			</div>
+		</section>
+
+		<!-- 05 · Mapa: el sendero real se dibuja con el scroll -->
+		<section id="mapa" class="cap cap-mapa" data-tema="oscuro">
+			<p class="colon"><span>{t.mapa.colontitulo}</span><span>Capítulo 05</span></p>
+			<div class="mapa-grid">
+				<div class="mapa-texto">
+					<h2 class="titulo-sec">{t.mapa.titulo[0]}<br />{t.mapa.titulo[1]}</h2>
+					<p class="texto">{t.mapa.cuerpo}</p>
+					<ol class="estaciones">
+						{mapa.marcas.map((m, i) => (
+							<li data-t={m.t.toFixed(3)}>
+								<span class="num-estacion">{i + 1}</span>
+								<div><h3>{m.nombre}</h3><p>{m.fichas.length} especies para buscar</p></div>
+							</li>
+						))}
+					</ol>
+				</div>
+				<svg class="trazado" viewBox={`0 0 ${mapa.ancho} ${mapa.alto}`} role="img" aria-label="Trazado del sendero del humedal con sus estaciones">
+					<path class="camino-fondo" d={mapa.camino} />
+					<path class="camino" d={mapa.camino} pathLength="1" />
+					{mapa.marcas.map((m, i) => (
+						<g class="marca" data-t={m.t.toFixed(3)} transform={`translate(${m.xy[0].toFixed(1)} ${m.xy[1].toFixed(1)})`}>
+							<circle r="30" />
+							<text y="11" text-anchor="middle">{i + 1}</text>
+						</g>
+					))}
+				</svg>
+				<Telefono class="tel-mapa"><AppScreen pantalla="mapa" conVideo /></Telefono>
+			</div>
+		</section>
+
+		<!-- 06 · Biodiversidad: cifras calculadas -->
+		<section id="biodiversidad" class="cap bio" data-tema="oscuro">
+			<p class="colon"><span>{t.biodiversidad.colontitulo}</span><span>Capítulo 06</span></p>
+			<h2 class="titulo-sec">{t.biodiversidad.titulo[0]}<br />{t.biodiversidad.titulo[1]}</h2>
+			<p class="texto">{t.biodiversidad.cuerpo}</p>
+			<ul class="columnas">
+				{conteoPorCategoria.map((c, i) => {
+					const ejemplo = fichas.find((f) => f.categoria === c.categoria && f.foto);
+					return (
+						<li style={`--cat:${c.color};--alto:${(c.n / maxCategoria).toFixed(3)};--i:${i}`}>
+							<span class="k">{c.plural}</span>
+							<span class="v">{c.n}</span>
+							<div class="barra">
+								{ejemplo?.foto && <Image src={ejemplo.foto} alt="" width={96} class="mini" />}
+							</div>
+						</li>
+					);
+				})}
+			</ul>
+			<p class="nota">{totalFichas} fichas en {conteoPorCategoria.length} categorías.</p>
+		</section>
+
+		<!-- 07 · Comunidad: rueda que gira con el scroll -->
+		<section id="comunidad" class="cap comunidad" data-tema="claro">
+			<p class="colon"><span>{t.comunidad.colontitulo}</span><span>Capítulo 07</span></p>
+			<div class="rueda" aria-hidden="true">
+				{rueda.map((r, i) => (
+					<div class="rayo" style={`--a:${i * 36}deg;--d:${i % 3}`}>
+						{r.tipo === 'foto' ? (
+							<span class="emblema foto">{r.ficha.foto && <Image src={r.ficha.foto} alt="" width={200} />}</span>
+						) : (
+							<span class="emblema sello" style={`--cat:${r.cat.color}`}><b>{r.cat.n}</b>{r.cat.plural}</span>
+						)}
+					</div>
+				))}
+			</div>
+			<div class="comunidad-centro">
+				<p class="frase">{t.comunidad.frase}</p>
+				<h2 class="titulo-sec">{t.comunidad.titulo.map((l) => <span>{l}</span>)}</h2>
+				<p class="texto">{t.comunidad.cuerpo}</p>
+				<Telefono class="tel-comunidad"><AppScreen pantalla="comunidad" /></Telefono>
+			</div>
+		</section>
+
+		<!-- 08 · Cierre -->
+		<section id="descargar" class="cap cierre" data-tema="oscuro">
+			<p class="colon"><span>{t.cierre.colontitulo}</span><span>Capítulo 08</span></p>
+			<div class="icono-halo"><Icono class="icono" aria-hidden="true" /></div>
+			<h2 class="titulo-sec">{t.cierre.titulo[0]}<br />{t.cierre.titulo[1]}</h2>
+			<p class="texto">{t.cierre.cuerpo}</p>
 			<BotonesDescarga />
-		</div>
-	</section>
+			<div class="creditos">
+				<Pendiente>Créditos de las fotos de las fichas: falta registrar autor y licencia de cada foto.</Pendiente>
+			</div>
+		</section>
+
+		<!-- Píldora flotante de descarga -->
+		<a class="pildora" href="/descargar" data-tema="oscuro">
+			<LogoBlanco class="pildora-logo" aria-hidden="true" />
+			<span class="pildora-txt">{t.hero.secundario}</span>
+			<span class="pildora-btn">Descargar</span>
+		</a>
+	</div>
 </Layout>
 
-<style>
-	.hero {
-		padding-block: 4rem;
-		background: linear-gradient(180deg, var(--color-primary-soft), var(--color-bg));
+<script>
+	import '../scripts/landing';
+</script>
+
+<style is:global>
+	html.es-landing,
+	html.es-landing body {
+		background: var(--l-noche);
 	}
 
-	.hero-grid {
+	.landing {
+		--pad: clamp(20px, 4vw, 56px);
+		position: relative;
+		color: var(--neutro-white);
+		overflow-x: clip;
+	}
+
+	.landing h2,
+	.landing h3 {
+		color: inherit;
+	}
+
+	.landing .cap {
+		position: relative;
+		padding: 96px var(--pad);
+	}
+
+	.landing .colon {
+		display: flex;
+		justify-content: space-between;
+		margin: 0 0 28px;
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		opacity: 0.75;
+	}
+
+	.landing .titulo-sec {
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(40px, 6vw, 96px);
+		line-height: 0.9;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		margin: 0;
+	}
+
+	.landing .texto {
+		max-width: 48ch;
+		font-size: clamp(16px, 1.25vw, 18px);
+		line-height: 1.55;
+	}
+
+	.landing .btn-flor {
+		display: inline-flex;
+		align-items: center;
+		min-height: 48px;
+		padding: 12px 24px;
+		border-radius: 999px;
+		background: var(--logo-flor);
+		color: var(--logo-oscuro);
+		font-weight: 800;
+		text-decoration: none;
+		transition: transform 0.3s var(--ease-out);
+	}
+
+	.landing .btn-flor:hover {
+		transform: translateY(-2px);
+		color: var(--logo-oscuro);
+	}
+
+	/* ---------- Escena 3D ---------- */
+	.escena {
+		display: none;
+	}
+
+	.anima .escena {
+		display: block;
+		position: fixed;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		perspective: 1400px;
+		perspective-origin: 50% 50%;
+	}
+
+	.espiral {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 0;
+		height: 0;
+		transform-style: preserve-3d;
+		--carta-w: 180px;
+	}
+
+	.espiral .carta-escena {
+		position: absolute;
+		left: calc(var(--carta-w) / -2);
+		top: calc(var(--carta-w) * -0.7);
+		will-change: transform;
+	}
+
+	/* En la escena: sin sombras ni capa de sombreado (se repintarían en cada cuadro). */
+	.carta-escena .cara {
+		opacity: var(--o, 1);
+		box-shadow: none;
+		will-change: opacity;
+	}
+
+	.carta-escena .cara::after {
+		display: none;
+	}
+
+	/* ---------- 00 Hero ---------- */
+	.hero {
+		min-height: 100vh;
+		min-height: 100svh;
+		display: flex;
+		flex-direction: column;
+		padding-top: 88px !important;
+	}
+
+	.hero-nota {
+		position: relative;
+		z-index: 2;
+		max-width: 44ch;
+		margin: 0 auto;
+		text-align: center;
+		color: var(--neutro-200);
+	}
+
+	.hero-titulo {
+		position: relative;
+		z-index: 2;
+		margin: 2vh 0 0;
+		text-align: center;
+		font-family: var(--font-display);
+		font-weight: 350;
+		font-size: clamp(54px, 10.5vw, 176px);
+		line-height: 0.88;
+		letter-spacing: -0.015em;
+		text-transform: uppercase;
+		color: var(--neutro-white);
+		text-shadow: 0 10px 60px rgb(4 20 14 / 0.7);
+	}
+
+	.hero-titulo em {
+		display: block;
+		color: var(--logo-flor);
+		font-style: italic;
+	}
+
+	.abanico {
+		list-style: none;
+		margin: 6vh auto 0;
+		padding: 0;
+		display: flex;
+		justify-content: center;
+		--carta-w: clamp(120px, 14vw, 190px);
+	}
+
+	.abanico li {
+		margin: 0 calc(var(--carta-w) * -0.18);
+	}
+
+	.abanico li:nth-child(1) { transform: rotate(-14deg) translateY(36px); }
+	.abanico li:nth-child(2) { transform: rotate(-7deg) translateY(10px); }
+	.abanico li:nth-child(3) { position: relative; z-index: 2; }
+	.abanico li:nth-child(4) { transform: rotate(7deg) translateY(10px); }
+	.abanico li:nth-child(5) { transform: rotate(14deg) translateY(36px); }
+
+	.anima .abanico {
+		display: none;
+	}
+
+	.hero-pie {
+		position: relative;
+		z-index: 2;
+		margin-top: auto;
+		padding-top: 32px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 20px;
+		align-items: center;
+		justify-content: center;
+		color: var(--l-musgo);
+		font-weight: 600;
+	}
+
+	/* ---------- 01 Problema ---------- */
+	.problema {
+		min-height: 130vh;
+		z-index: 2;
+	}
+
+	.escalonado {
+		margin: 6vh 0 0;
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(40px, 7vw, 116px);
+		line-height: 0.92;
+		text-transform: uppercase;
+		letter-spacing: -0.01em;
+	}
+
+	.escalonado span {
+		display: block;
+	}
+
+	.escalonado span:nth-child(1) { padding-left: 28%; }
+	.escalonado span:nth-child(2) { padding-left: 10%; }
+	.escalonado span:nth-child(3) { padding-left: 2%; }
+	.escalonado span:nth-child(4) { padding-left: 30%; color: var(--logo-flor); font-style: italic; }
+
+	.problema .texto {
+		margin: 6vh 0 0 30%;
+		color: var(--neutro-200);
+	}
+
+	/* ---------- 02 Fichas ---------- */
+	.fichas {
+		padding: 0 !important;
+		height: 320vh;
+		color: var(--neutro-900);
+	}
+
+	.anima .fichas {
+		margin-top: -100vh;
+	}
+
+	.fichas .fijo,
+	.cap-qr .fijo {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		height: 100svh;
+		overflow: hidden;
+		padding: 88px var(--pad) 40px;
+	}
+
+	.fichas .fijo::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--l-niebla);
+		opacity: var(--phone, 1);
+	}
+
+	.fichas .fijo > * {
+		position: relative;
+		opacity: var(--phone, 1);
+	}
+
+	.fichas .cifra {
+		position: absolute !important;
+		inset: 50% 0 auto;
+		translate: 0 -50%;
+		margin: 0;
+		text-align: center;
+		font-family: var(--font-display);
+		font-weight: 300;
+		font-size: min(62vh, 44vw);
+		line-height: 1;
+		color: var(--green-500);
+		opacity: calc(var(--phone, 1) * 0.12) !important;
+		scale: calc(0.9 + 0.1 * var(--phone, 1));
+	}
+
+	.titulo-fichas {
+		margin: 0;
+		text-align: center;
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(32px, 4.2vw, 64px);
+		line-height: 0.9;
+		text-transform: uppercase;
+		color: var(--green-900) !important;
+	}
+
+	.landing .lado {
+		position: absolute !important;
+		bottom: 8vh;
+		width: min(32ch, 28vw);
+		margin: 0;
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.landing .lado.izq { left: var(--pad); }
+	.landing .lado.der { right: var(--pad); text-align: right; }
+
+	.fichas .lado strong {
+		color: var(--green-500);
+	}
+
+	.landing .tel-fichas,
+	.landing .tel-qr {
+		--tel-h: min(54vh, 540px);
+		position: absolute !important;
+		left: 50%;
+		top: 58%;
+		margin: calc(var(--tel-h) / -2) 0 0 calc(var(--tel-h) * -0.23125);
+	}
+
+	.tel-fichas {
+		--p: var(--phone, 1);
+		opacity: 1 !important;
+	}
+
+	.tel-fichas.entra {
+		opacity: var(--p) !important;
+	}
+
+	/* ---------- 03 Sendero ---------- */
+	.sendero {
+		background: var(--l-niebla);
+		color: var(--neutro-900);
+		padding-block: 10vh !important;
+	}
+
+	.hoja {
+		max-width: 1400px;
+		margin: 0 auto;
+		background: var(--l-hoja);
+		border-radius: 24px;
+		padding: clamp(24px, 4vw, 56px);
+		box-shadow: var(--sombra-suave);
+		transform: rotate(calc((1 - var(--hin, 1)) * 7deg - var(--hout, 0) * 7deg))
+			scale(calc(0.84 + 0.16 * var(--hin, 1) - 0.16 * var(--hout, 0)));
+		will-change: transform;
+	}
+
+	.titulo-hoja {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(38px, 6.4vw, 104px);
+		line-height: 0.92;
+		text-transform: uppercase;
+		color: var(--neutro-900) !important;
+	}
+
+	.titulo-hoja .en-linea {
+		display: inline-block;
+		width: 1.25em;
+		height: 0.82em;
+		object-fit: cover;
+		border-radius: 0.12em;
+		vertical-align: -0.04em;
+		box-shadow: var(--sombra-suave);
+	}
+
+	.hoja .sub {
+		margin: 18px 0 40px;
+		color: var(--neutro-600);
+	}
+
+	.filas {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.fila {
 		display: grid;
-		gap: 3rem;
+		grid-template-columns: 1.1fr auto 1fr;
+		gap: 24px 5vw;
+		align-items: center;
+		padding: 28px 0;
+		border-top: 1px solid rgb(7 34 25 / 0.12);
+	}
+
+	.fila-tit {
+		display: grid;
+		gap: 4px;
+	}
+
+	.fila .etq {
+		font-size: 13px;
+		font-weight: 700;
+		color: var(--neutro-600);
+	}
+
+	.fila h3 {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 800;
+		color: var(--neutro-900);
+	}
+
+	.fila .num {
+		margin-top: 18px;
+		font-size: 13px;
+		color: var(--neutro-600);
+	}
+
+	.fila p {
+		margin: 0;
+		color: var(--neutro-600);
+	}
+
+	.landing .tel-mini {
+		--tel-h: 220px;
+	}
+
+	/* ---------- 04 QR ---------- */
+	.cap-qr {
+		height: 240vh;
+		padding: 0 !important;
+		background: var(--l-niebla);
+		color: var(--neutro-900);
+	}
+
+	.partido {
+		position: absolute;
+		inset: 14vh var(--pad) auto;
+		display: flex;
+		justify-content: space-between;
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 400;
+		font-size: clamp(40px, 6.2vw, 100px);
+		line-height: 0.88;
+		text-transform: uppercase;
+		color: var(--neutro-900) !important;
+		pointer-events: none;
+	}
+
+	.partido .col {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.partido .der {
+		text-align: right;
+	}
+
+	.partido .tenue {
+		color: var(--green-500);
+		font-style: italic;
+	}
+
+	.tel-qr {
+		--p: var(--pq, 1);
+	}
+
+	.tel-qr .capa {
+		position: absolute;
+		inset: 0;
+		transition: opacity 0.5s var(--ease-out);
+	}
+
+	.tel-qr .capa-estacion {
+		opacity: var(--est, 0);
+		--hoja: var(--vs, 0);
+	}
+
+	/* ---------- 05 Mapa ---------- */
+	.cap-mapa {
+		background: var(--l-bosque);
+	}
+
+	.mapa-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.2fr auto;
+		gap: 4vw;
 		align-items: center;
 	}
 
-	@media (min-width: 52rem) {
-		.hero-grid {
-			grid-template-columns: 1.2fr 1fr;
+	.cap-mapa .texto {
+		color: var(--l-musgo);
+		margin: 24px 0;
+	}
+
+	.estaciones {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 14px;
+	}
+
+	.estaciones li {
+		display: flex;
+		gap: 14px;
+		align-items: center;
+		opacity: 0.25;
+		transform: translateY(8px);
+		transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+	}
+
+	.estaciones li.visible,
+	html:not(.anima) .estaciones li {
+		opacity: 1;
+		transform: none;
+	}
+
+	.estaciones h3 {
+		margin: 0;
+		font-size: 18px;
+	}
+
+	.estaciones p {
+		margin: 0;
+		font-size: 14px;
+		color: var(--l-musgo);
+	}
+
+	.num-estacion {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: var(--logo-flor);
+		color: var(--logo-oscuro);
+		font-weight: 800;
+	}
+
+	.trazado {
+		width: 100%;
+		height: auto;
+		max-height: 70vh;
+		overflow: visible;
+	}
+
+	.camino-fondo {
+		fill: none;
+		stroke: rgb(255 255 255 / 0.08);
+		stroke-width: 26;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.camino {
+		fill: none;
+		stroke: var(--l-polen);
+		stroke-width: 8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 1;
+		stroke-dashoffset: calc(1 - var(--trail, 1));
+	}
+
+	.marca circle {
+		fill: var(--logo-flor);
+		stroke: var(--l-bosque);
+		stroke-width: 8;
+	}
+
+	.marca text {
+		font: 800 30px var(--font-sans);
+		fill: var(--logo-oscuro);
+	}
+
+	.trazado .marca {
+		opacity: 0;
+		transition: opacity 0.5s var(--ease-out);
+	}
+
+	.trazado .marca.visible,
+	html:not(.anima) .trazado .marca {
+		opacity: 1;
+	}
+
+	.landing .tel-mapa {
+		--tel-h: min(62vh, 520px);
+	}
+
+	/* ---------- 06 Biodiversidad ---------- */
+	.bio {
+		background: var(--l-noche);
+	}
+
+	.bio .texto {
+		color: var(--l-musgo);
+		margin: 24px 0 48px;
+	}
+
+	.columnas {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+		border-left: 1px solid rgb(255 255 255 / 0.12);
+	}
+
+	.columnas li {
+		display: flex;
+		flex-direction: column;
+		height: 340px;
+		padding: 0 16px;
+		border-right: 1px solid rgb(255 255 255 / 0.12);
+	}
+
+	.columnas .k {
+		color: var(--l-musgo);
+		font-weight: 700;
+		font-size: 14px;
+	}
+
+	.columnas .v {
+		font-family: var(--font-display);
+		font-size: 52px;
+		line-height: 1;
+	}
+
+	.columnas .barra {
+		position: relative;
+		margin-top: auto;
+		height: calc(16px + var(--alto) * 200px);
+		border-radius: 16px 16px 0 0;
+		background: var(--cat);
+		transform-origin: bottom;
+		transform: scaleY(0);
+		transition: transform 1.1s var(--ease-out) calc(var(--i) * 90ms);
+	}
+
+	.columnas.visible .barra,
+	html:not(.anima) .columnas .barra {
+		transform: none;
+	}
+
+	.columnas .mini {
+		position: absolute;
+		left: 50%;
+		top: -26px;
+		translate: -50% 0;
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 3px solid var(--l-noche);
+	}
+
+	.bio .nota {
+		margin-top: 18px;
+		color: var(--l-musgo);
+		font-size: 14px;
+	}
+
+	/* ---------- 07 Comunidad ---------- */
+	.comunidad {
+		min-height: 130vh;
+		background: var(--l-hoja);
+		color: var(--neutro-900);
+		overflow: hidden;
+		display: grid;
+		place-items: center;
+	}
+
+	.comunidad .colon {
+		position: absolute;
+		inset: 96px var(--pad) auto;
+	}
+
+	.rueda {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: min(1500px, 150vw);
+		aspect-ratio: 1;
+		translate: -50% -50%;
+		rotate: calc(-30deg + var(--rueda, 0.5) * 70deg);
+		pointer-events: none;
+	}
+
+	.rayo {
+		position: absolute;
+		inset: 0;
+		rotate: var(--a);
+	}
+
+	.emblema {
+		position: absolute;
+		left: 50%;
+		top: calc(4% + var(--d) * 4%);
+		translate: -50% 0;
+		width: clamp(90px, 11vw, 170px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		overflow: hidden;
+		box-shadow: var(--sombra-carta);
+	}
+
+	.emblema.foto img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.emblema.sello {
+		display: grid;
+		place-content: center;
+		text-align: center;
+		background: var(--cat);
+		font-weight: 800;
+		font-size: clamp(11px, 1vw, 14px);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		border-radius: 6% / 6%;
+		rotate: 8deg;
+	}
+
+	.emblema.sello b {
+		display: block;
+		font-family: var(--font-display);
+		font-size: 2.6em;
+		font-weight: 500;
+		letter-spacing: 0;
+		line-height: 1;
+	}
+
+	.comunidad-centro {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		gap: 18px;
+		max-width: 640px;
+	}
+
+	.comunidad .frase {
+		margin: 0;
+		font-weight: 700;
+	}
+
+	.comunidad .titulo-sec span {
+		display: block;
+	}
+
+	.comunidad .texto {
+		margin: 0;
+		color: var(--neutro-600);
+	}
+
+	.landing .tel-comunidad {
+		--tel-h: min(48vh, 420px);
+		margin-top: 12px;
+	}
+
+	/* ---------- 08 Cierre ---------- */
+	.cierre {
+		min-height: 100vh;
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: 22px;
+		text-align: center;
+		background: radial-gradient(60% 50% at 50% 30%, rgb(240 167 195 / 0.16), rgb(11 111 80 / 0.14) 45%, transparent 75%), var(--l-noche);
+	}
+
+	.cierre .colon {
+		position: absolute;
+		inset: 96px var(--pad) auto;
+	}
+
+	.icono-halo {
+		position: relative;
+		width: 128px;
+		height: 128px;
+	}
+
+	.icono-halo::before {
+		content: '';
+		position: absolute;
+		inset: -60%;
+		border-radius: 50%;
+		background: radial-gradient(closest-side, rgb(240 167 195 / 0.35), transparent);
+		animation: halo 3.4s ease-in-out infinite;
+	}
+
+	@keyframes halo {
+		50% { transform: scale(1.12); opacity: 0.7; }
+	}
+
+	.icono-halo .icono {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		border-radius: 28%;
+		box-shadow: var(--sombra-carta);
+	}
+
+	.cierre .texto {
+		margin: 0;
+		color: var(--neutro-200);
+	}
+
+	.cierre .botones {
+		justify-content: center;
+	}
+
+	.cierre .btn-primary {
+		background: var(--logo-flor);
+		color: var(--logo-oscuro);
+	}
+
+	.cierre .btn-secondary {
+		color: var(--neutro-200);
+		border-color: rgb(255 255 255 / 0.2);
+	}
+
+	.creditos {
+		max-width: 560px;
+		color: var(--neutro-900);
+		text-align: left;
+	}
+
+	/* ---------- Píldora flotante ---------- */
+	.pildora {
+		position: fixed;
+		z-index: 40;
+		bottom: 20px;
+		left: 50%;
+		translate: calc(-50% + (var(--pillx, 0.5) - 0.5) * 60vw) 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 6px 6px 6px 16px;
+		border-radius: 84px;
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		text-decoration: none;
+		font-weight: 700;
+		font-size: 15px;
+		transition: background 0.35s, color 0.35s, scale 0.2s;
+	}
+
+	.pildora:active {
+		scale: 0.97;
+	}
+
+	.pildora[data-tema='oscuro'] {
+		background: rgb(5 47 34 / 0.6);
+		color: #fff;
+	}
+
+	.pildora[data-tema='claro'] {
+		background: rgb(255 255 255 / 0.75);
+		color: var(--neutro-900);
+		box-shadow: 0 8px 24px rgb(7 34 25 / 0.12);
+	}
+
+	.pildora .pildora-logo {
+		width: 22px;
+		height: 22px;
+	}
+
+	.pildora[data-tema='claro'] .pildora-logo {
+		filter: brightness(0.15);
+	}
+
+	.pildora-btn {
+		background: var(--logo-flor);
+		color: var(--logo-oscuro);
+		border-radius: 999px;
+		padding: 10px 18px;
+		font-weight: 800;
+	}
+
+	.pildora:hover {
+		color: inherit;
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 900px) {
+		.mapa-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.landing .tel-mapa {
+			justify-self: center;
+		}
+
+		.fila {
+			grid-template-columns: 1fr auto;
+		}
+
+		.fila p {
+			grid-column: 1 / -1;
 		}
 	}
 
-	:global(.hero-logo) {
-		width: 4.5rem;
-		height: 4.5rem;
-		margin-bottom: 0.75rem;
-	}
+	@media (max-width: 768px) {
+		.landing .cap {
+			padding-block: 72px;
+		}
 
-	.kicker {
-		color: var(--color-primary);
-		font-weight: 700;
-		margin: 0;
-	}
+		.espiral {
+			--carta-w: 130px;
+		}
 
-	h1 {
-		font-size: clamp(2.25rem, 6vw, 3.75rem);
-		margin: 0.25rem 0 1rem;
-		color: var(--color-ink-brand);
-	}
+		.problema .texto {
+			margin-left: 0;
+		}
 
-	.lead {
-		font-size: 1.2rem;
-		color: var(--color-muted);
-		max-width: 34rem;
-		margin-bottom: 2rem;
-	}
+		.escalonado span {
+			padding-left: 0 !important;
+		}
 
-	.mockup-placeholder {
-		display: flex;
-		justify-content: center;
-	}
+		.landing .lado {
+			display: none;
+		}
 
-	.telefono {
-		width: min(16rem, 70vw);
-		aspect-ratio: 9 / 20;
-		border-radius: 2.5rem;
-		border: 10px solid var(--color-ink-brand);
-		background: var(--color-surface);
-		display: grid;
-		place-items: center;
-		text-align: center;
-		color: var(--color-muted);
-		font-size: 0.9rem;
-	}
+		.partido {
+			inset: 12vh var(--pad) auto;
+		}
 
-	.seccion {
-		padding-block: 4rem;
-	}
+		.landing .tel-fichas,
+		.landing .tel-qr {
+			--tel-h: min(50vh, 440px);
+			top: 60%;
+		}
 
-	.seccion-alt {
-		background: var(--color-surface);
-	}
+		.pildora {
+			translate: -50% 0;
+		}
 
-	h2 {
-		font-size: clamp(1.75rem, 4vw, 2.5rem);
-		margin-top: 0;
-	}
+		.pildora-txt {
+			display: none;
+		}
 
-	.funciones {
-		list-style: none;
-		padding: 0;
-		margin: 2rem 0 0;
-		display: grid;
-		gap: 1.25rem;
-		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	}
-
-	.funcion {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		padding: 1.5rem;
-	}
-
-	.funcion h3 {
-		margin: 0 0 0.5rem;
-		color: var(--color-primary);
-	}
-
-	.funcion p {
-		margin: 0;
-		color: var(--color-muted);
-	}
-
-	.cta {
-		text-align: center;
-	}
-
-	.cta :global(.botones) {
-		justify-content: center;
+		.landing .tel-mini {
+			--tel-h: 180px;
+		}
 	}
 </style>

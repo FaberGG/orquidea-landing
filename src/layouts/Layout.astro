@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/nunito';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -8,20 +11,23 @@ interface Props {
 	/** Título de la página. Se completa como "Título · Orquídea". */
 	title?: string;
 	description?: string;
+	/** 'landing': header flotante sobre fondos oscuros y sin margen antes del footer (solo en `/`). */
+	variante?: 'pagina' | 'landing';
 }
 
-const { title, description = app.descripcionCorta } = Astro.props;
+const { title, description = app.descripcionCorta, variante = 'pagina' } = Astro.props;
 const fullTitle = title ? `${title} · ${app.nombre}` : `${app.nombre} · App del ${app.humedal}`;
+const landing = variante === 'landing';
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" class:list={{ 'es-landing': landing }}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#0b6f50" />
+		<meta name="theme-color" content={landing ? '#04140e' : '#0b6f50'} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta property="og:type" content="website" />
@@ -30,14 +36,15 @@ const fullTitle = title ? `${title} · ${app.nombre}` : `${app.nombre} · App de
 		<meta property="og:locale" content="es_CO" />
 		<!-- Pendiente: og:image (1200 × 630) y URL canónica cuando se defina el dominio (`site` en astro.config.mjs). -->
 		<meta name="generator" content={Astro.generator} />
+		{landing && <script is:inline>document.documentElement.classList.add('js')</script>}
 	</head>
 	<body>
 		<a class="skip-link" href="#contenido">Saltar al contenido</a>
-		<Header />
+		<Header flotante={landing} />
 		<main id="contenido">
 			<slot />
 		</main>
-		<Footer />
+		<Footer sinMargen={landing} />
 	</body>
 </html>
 

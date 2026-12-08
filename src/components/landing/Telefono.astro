@@ -1,0 +1,86 @@
+---
+/**
+ * Marco de teléfono hecho con CSS (reference-spec.md §4.2): pantalla 9:20, isla, bisel y brillo.
+ * El alto se controla con --tel-h. La entrada con scroll la aplica la clase .entra (variable --p).
+ */
+interface Props {
+	class?: string;
+	style?: string;
+}
+
+const { class: clase, style } = Astro.props;
+---
+
+<div class:list={['telefono', clase]} style={style}>
+	<div class="marco">
+		<div class="pantalla"><slot /></div>
+		<span class="isla" aria-hidden="true"></span>
+	</div>
+	<span class="brillo" aria-hidden="true"></span>
+</div>
+
+<style>
+	.telefono {
+		--h: var(--tel-h, min(56vh, 560px));
+		--bisel: calc(var(--h) * 0.018);
+		--radio: calc(var(--h) * 0.085);
+		position: relative;
+		height: var(--h);
+		width: calc(var(--h) * 0.4625);
+		flex: none;
+	}
+
+	/* Entrada medida en Grail: --p va de 0 a 1 con el scroll. */
+	.telefono:global(.entra) {
+		transform-origin: 50%;
+		transform: perspective(1400px) rotateY(calc((1 - var(--p, 1)) * -22deg))
+			rotateX(calc((1 - var(--p, 1)) * 10deg)) translateY(calc((1 - var(--p, 1)) * 7vh))
+			scale(calc(0.84 + 0.16 * var(--p, 1)));
+		opacity: var(--p, 1);
+		filter: blur(calc((1 - var(--p, 1)) * 14px));
+		will-change: transform, opacity, filter;
+	}
+
+	.marco {
+		position: absolute;
+		inset: 0;
+		padding: var(--bisel);
+		border-radius: var(--radio);
+		background: var(--neutro-800);
+		box-shadow:
+			inset 0 0 0 1px rgb(255 255 255 / 0.08),
+			0 30px 60px -20px rgb(5 47 34 / 0.45),
+			0 12px 24px -12px rgb(5 47 34 / 0.3);
+	}
+
+	.pantalla {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: calc(var(--radio) - var(--bisel));
+		background: var(--neutro-white);
+		isolation: isolate;
+	}
+
+	.isla {
+		position: absolute;
+		top: calc(var(--bisel) + var(--h) * 0.016);
+		left: 50%;
+		translate: -50% 0;
+		width: 28%;
+		height: 3.2%;
+		border-radius: 999px;
+		background: #000;
+		z-index: 2;
+	}
+
+	.brillo {
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radio);
+		background: linear-gradient(115deg, rgb(255 255 255 / 0.14) 0%, transparent 38%);
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+</style>
