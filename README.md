@@ -1,6 +1,6 @@
-# Landing — App Humedal La Orquídea
+# Landing — App Orquídea
 
-Sitio web para presentar y distribuir la app móvil del **Humedal La Orquídea** (Popayán, Cauca). La app es del **Comité Ambiental La Orquídea** y la desarrolló el **equipo Bachué** (Ingeniería de Sistemas, Universidad del Cauca) en el curso Proyecto I.
+Sitio web para presentar y distribuir **Orquídea**, la app móvil del **Humedal La Orquídea** (Popayán, Cauca). La app es del **Comité Ambiental La Orquídea** y la desarrolló el **equipo Bachué** (Ingeniería de Sistemas, Universidad del Cauca) en el curso Proyecto I.
 
 La app reúne fichas taxonómicas de las especies del humedal, el mapa georreferenciado del sendero, códigos QR en las estaciones, reportes ciudadanos de avistamientos y un modo sin conexión.
 
@@ -11,7 +11,8 @@ Por ahora se distribuye como **APK para Android**. La publicación en **Google P
 - Esqueleto del sitio listo: todas las rutas existen y el sitio compila.
 - La página `/` es básica. Faltan las animaciones (cards 3D de fichas y teléfono con la app en uso).
 - `/privacidad`, `/terminos`, `/soporte` y `/eliminar-cuenta` son **plantillas** que debe completar la persona responsable.
-- Faltan los assets: logo SVG, capturas limpias, videos, fotos con licencia y el APK de release.
+- El logo, el ícono y la paleta de la app ya se usan en la web.
+- Faltan las capturas y los videos (ver `docs/guion-capturas.md`, local) y el APK de release.
 
 La lista completa de pendientes y el análisis de viabilidad están en `docs/checklist-landing.md`. Ese documento es local y no se versiona: pídeselo al equipo.
 
@@ -109,6 +110,8 @@ Para publicar una versión nueva del APK:
     │   ├── BotonesDescarga.astro  Botón del APK y avisos de las tiendas
     │   ├── Pendiente.astro        Recuadro de contenido pendiente
     │   └── Valor.astro            Muestra un dato o "Pendiente" si es null
+    ├── assets/
+    │   └── marca/                 Logo de la app (SVG) y logo del comité (PNG)
     ├── data/
     │   └── app.ts                 Datos de la app y del APK
     ├── layouts/
@@ -116,7 +119,7 @@ Para publicar una versión nueva del APK:
     │   └── LegalLayout.astro      Layout de las páginas en Markdown
     ├── pages/                     Una página por ruta (ver tabla de arriba)
     └── styles/
-        └── global.css             Colores, tipografía y estilos base
+        └── global.css             Paleta de la app (green-500 es el color de marca), acentos de la web y estilos base
 ```
 
 ## Despliegue

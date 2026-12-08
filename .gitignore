@@ -23,7 +23,5 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# documentos locales (no versionar)
-docs/capturas-aplicacion-mobil/
-docs/cliente/
-docs/checklist-landing.md
+# documentos locales (no versionar): cliente, capturas, logos originales, OpenAPI, checklist y guion
+docs/

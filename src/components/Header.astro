@@ -1,5 +1,6 @@
 ---
 import { app } from '../data/app';
+import Logo from '../assets/marca/orquidea.svg';
 
 const enlaces = [
 	{ href: '/', texto: 'Inicio' },
@@ -12,9 +13,8 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="header">
 	<div class="container header-inner">
-		<!-- Pendiente: reemplazar la marca de texto por el logo SVG cuando esté disponible. -->
 		<a href="/" class="marca">
-			<span class="marca-punto" aria-hidden="true"></span>
+			<Logo class="marca-logo" aria-hidden="true" />
 			{app.nombre}
 		</a>
 		<nav aria-label="Principal">
@@ -56,12 +56,9 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 		text-decoration: none;
 	}
 
-	.marca-punto {
-		width: 1.25rem;
-		height: 1.25rem;
-		border-radius: 50%;
-		background: var(--color-primary);
-		box-shadow: inset 0 0 0 4px var(--color-accent);
+	.marca :global(.marca-logo) {
+		width: 2.25rem;
+		height: 2.25rem;
 	}
 
 	ul {

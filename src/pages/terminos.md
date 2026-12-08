@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Términos de uso
-description: Condiciones para usar la app Humedal La Orquídea.
+description: Condiciones para usar la app Orquídea.
 version: null
 vigencia: null
 borrador: true

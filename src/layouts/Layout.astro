@@ -5,13 +5,13 @@ import Footer from '../components/Footer.astro';
 import { app } from '../data/app';
 
 interface Props {
-	/** Título de la página. Se completa como "Título · Humedal La Orquídea". */
+	/** Título de la página. Se completa como "Título · Orquídea". */
 	title?: string;
 	description?: string;
 }
 
 const { title, description = app.descripcionCorta } = Astro.props;
-const fullTitle = title ? `${title} · ${app.nombre}` : app.nombre;
+const fullTitle = title ? `${title} · ${app.nombre}` : `${app.nombre} · App del ${app.humedal}`;
 ---
 
 <!doctype html>
@@ -21,8 +21,9 @@ const fullTitle = title ? `${title} · ${app.nombre}` : app.nombre;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#0c6f50" />
+		<meta name="theme-color" content="#0b6f50" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />

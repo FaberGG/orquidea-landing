@@ -1,5 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import { app } from '../data/app';
+import LogoBlanco from '../assets/marca/orquidea-blanco.svg';
+// El logo del comité solo existe en PNG con fondo blanco: se muestra sobre una tarjeta blanca.
+import logoComite from '../assets/marca/comite-la-orquidea.png';
 
 const legales = [
 	{ href: '/privacidad', texto: 'Política de privacidad' },
@@ -11,9 +15,15 @@ const legales = [
 
 <footer class="footer">
 	<div class="container footer-inner">
-		<div>
-			<p class="footer-nombre">{app.nombre}</p>
-			<p>Una app de {app.organizacion}.<br />Desarrollada por {app.desarrollador}.</p>
+		<div class="footer-marca">
+			<p class="footer-nombre">
+				<LogoBlanco class="footer-logo" aria-hidden="true" />
+				{app.nombre}
+			</p>
+			<p>La app del {app.humedal}.<br />Desarrollada por {app.desarrollador}.</p>
+			<div class="comite">
+				<Image src={logoComite} alt={app.organizacion} width={240} />
+			</div>
 		</div>
 		<nav aria-label="Información legal y ayuda">
 			<ul>
@@ -31,7 +41,7 @@ const legales = [
 <style>
 	.footer {
 		margin-top: 4rem;
-		background: var(--color-ink-brand);
+		background: var(--green-900);
 		color: #e8efe9;
 		font-size: 0.95rem;
 	}
@@ -45,9 +55,30 @@ const legales = [
 	}
 
 	.footer-nombre {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
 		font-weight: 800;
-		font-size: 1.1rem;
-		margin: 0 0 0.25rem;
+		font-size: 1.25rem;
+		margin: 0 0 0.5rem !important;
+	}
+
+	.footer-nombre :global(.footer-logo) {
+		width: 2rem;
+		height: 2rem;
+	}
+
+	.comite {
+		display: inline-block;
+		margin-top: 1.25rem;
+		background: #fff;
+		border-radius: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		line-height: 0;
+	}
+
+	.comite img {
+		height: auto;
 	}
 
 	.footer p {

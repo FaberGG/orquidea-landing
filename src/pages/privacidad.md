@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: Política de tratamiento de datos personales
-description: Cómo la app Humedal La Orquídea recoge, usa y protege tus datos personales, conforme a la Ley 1581 de 2012.
+description: Cómo la app Orquídea recoge, usa y protege tus datos personales, conforme a la Ley 1581 de 2012.
 version: null
 vigencia: null
 borrador: true

@@ -1,18 +1,50 @@
 /*
- * Tokens provisionales, tomados de las capturas de la app.
- * Hay que confirmarlos con el tema del código de la app (docs/checklist-landing.md, sección 2).
+ * Paleta de la app (Palette en el código de la app). El color de marca es green-500.
+ * La web puede sumar acentos propios: el rosa de la flor del logo y el magenta de la orquídea
+ * del logo del comité.
  */
 :root {
-	--color-primary: #0c6f50;
-	--color-primary-dark: #0a5a41;
-	--color-primary-soft: #e3f0ea;
-	--color-ink: #1f2a22;
-	--color-ink-brand: #28341c;
-	--color-muted: #56655c;
-	--color-accent: #f0b7c6;
-	--color-bg: #f7f9f8;
+	/* Paleta de la app */
+	--neutro-white: #f7f8f8;
+	--neutro-50: #eff1f0;
+	--neutro-100: #e3e8e6;
+	--neutro-200: #d3d9d7;
+	--neutro-300: #acb9b5;
+	--neutro-400: #7e958e;
+	--neutro-500: #60766f;
+	--neutro-600: #3d514b;
+	--neutro-700: #293d37;
+	--neutro-800: #152822;
+	--neutro-900: #072219;
+	--neutro-black: #000f0a;
+	--green-50: #e7f1ee;
+	--green-100: #b3d2c9;
+	--green-200: #8fbdaf;
+	--green-300: #5c9f8a;
+	--green-400: #3c8c73;
+	--green-500: #0b6f50; /* marca */
+	--green-600: #0a6549;
+	--green-700: #084f39;
+	--green-800: #063d2c;
+	--green-900: #052f22;
+
+	/* Acentos de la web */
+	--logo-oscuro: #28341c; /* cuerpo del logo */
+	--logo-flor: #f0a7c3; /* flor del logo */
+	--orquidea: #ca2f8b; /* orquídea del logo del comité */
+
+	/* Uso semántico */
+	--color-primary: var(--green-500);
+	--color-primary-dark: var(--green-700);
+	--color-primary-soft: var(--green-50);
+	--color-ink: var(--neutro-900);
+	--color-ink-brand: var(--logo-oscuro);
+	--color-muted: var(--neutro-600);
+	--color-accent: var(--logo-flor);
+	--color-accent-strong: var(--orquidea);
+	--color-bg: var(--neutro-white);
 	--color-surface: #ffffff;
-	--color-border: #dde5e1;
+	--color-border: var(--neutro-200);
 	--color-pending-bg: #fff1c9;
 	--color-pending-ink: #6b4100;
 

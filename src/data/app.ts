@@ -14,7 +14,10 @@ export interface Permiso {
 }
 
 export const app = {
-	nombre: 'Humedal La Orquídea',
+	/** Nombre oficial de la app. */
+	nombre: 'Orquídea',
+	/** Lugar al que pertenece la app. */
+	humedal: 'Humedal La Orquídea',
 	/** Frase corta para el hero. Pendiente de definir con el equipo. */
 	eslogan: null as string | null,
 	descripcionCorta:
