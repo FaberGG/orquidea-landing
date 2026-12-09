@@ -29,15 +29,15 @@ export const app = {
 	version: '1.0.0',
 	versionCode: null as number | null,
 	/** Formato AAAA-MM-DD. */
-	fechaPublicacion: null as string | null,
+	fechaPublicacion: '2026-12-08' as string | null,
 	/** Por ejemplo: "Android 8.0 o superior". */
-	androidMinimo: null as string | null,
+	androidMinimo: 'Android 7.0 o superior' as string | null,
 
 	apk: {
 		/** Recomendado: URL de GitHub Releases. No subir el APK al repositorio. */
-		url: null as string | null,
-		sha256: null as string | null,
-		tamanoMB: null as number | null,
+		url: 'https://github.com/FaberGG/orquidea-mobile-app/releases/download/v1.0.0/orquidea-v1.0.0.apk' as string | null,
+		sha256: '9bcc515493d5a71f33dd69ecaf1013c0149ba3f278e9559426784f7ba31bd09a' as string | null,
+		tamanoMB: 178.41 as number | null,
 	},
 
 	tiendas: {
@@ -48,15 +48,19 @@ export const app = {
 	},
 
 	/**
-	 * Permisos que pide la app. Lista provisional, sacada de las historias de usuario:
-	 * hay que confirmarla con el AndroidManifest del APK de release.
+	 * Permisos que pide la app (v1.0.0), según app.json de orquidea-mobile-app: pide cámara y
+	 * ubicación mientras se usa, y bloquea micrófono y almacenamiento. Las fotos se eligen con el
+	 * selector de Android, que no necesita permiso.
 	 */
-	permisosConfirmados: false,
+	permisosConfirmados: true,
 	permisos: [
-		{ nombre: 'Cámara', motivo: 'Escanear los códigos QR del sendero y tomar fotos de avistamientos.' },
-		{ nombre: 'Ubicación', motivo: 'Mostrar tu posición en el mapa y la estación más cercana. Es opcional.' },
-		{ nombre: 'Fotos y archivos', motivo: 'Adjuntar una foto de la galería a un reporte.' },
-		{ nombre: 'Internet', motivo: 'Descargar contenido y sincronizar reportes cuando hay señal.' },
+		{ nombre: 'Cámara', motivo: 'Escanear los códigos QR de las estaciones del sendero.' },
+		{
+			nombre: 'Ubicación',
+			motivo:
+				'Mostrarte en el mapa del sendero y, si tú lo eliges, marcar el lugar de un avistamiento. Solo mientras usas la app, y es opcional.',
+		},
+		{ nombre: 'Internet', motivo: 'Descargar el contenido y enviar tus reportes cuando hay señal.' },
 	] satisfies Permiso[],
 
 	contacto: {

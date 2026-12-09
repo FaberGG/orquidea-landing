@@ -9,7 +9,7 @@ import Valor from '../components/Valor.astro';
 import { app, formatearFecha } from '../data/app';
 
 const fecha = formatearFecha(app.fechaPublicacion);
-const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB} MB` : null;
+const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB.toLocaleString('es-CO')} MB` : null;
 ---
 
 <Layout title="Descargar" description={`Descarga ${app.nombre} para Android: versión, requisitos e instrucciones de instalación.`}>
@@ -61,7 +61,10 @@ const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB} MB` : null;
 			<h2 id="titulo-requisitos">Requisitos</h2>
 			<ul>
 				<li>Sistema operativo: <Valor v={app.androidMinimo} /></li>
-				<li>Espacio libre: el APK más el contenido que descargues para usar sin conexión.</li>
+				<li>
+					Espacio libre: el APK{tamano && ` (${tamano})`} más el contenido que descargues para usar
+					sin conexión. Si puedes, descárgalo con wifi.
+				</li>
 				<li>Internet para la primera descarga de contenido. Después las fichas y el mapa funcionan sin señal.</li>
 			</ul>
 
@@ -74,6 +77,10 @@ const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB} MB` : null;
 					<li><strong>{p.nombre}:</strong> {p.motivo}</li>
 				))}
 			</ul>
+			<p>
+				Para adjuntar una foto, la app usa el selector de fotos de Android: solo ve las fotos que tú
+				eliges y no pide acceso a tu galería ni a tus archivos. Tampoco usa el micrófono.
+			</p>
 		</section>
 
 		<section aria-labelledby="titulo-instalar">
@@ -87,8 +94,8 @@ const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB} MB` : null;
 				<li>Cuando termine, abre el archivo desde la notificación o desde la app <strong>Archivos → Descargas</strong>.</li>
 				<li>
 					Si aparece el mensaje <em>"Por tu seguridad, el teléfono no puede instalar apps
-					desconocidas de esta fuente"</em>, toca <strong>Configuración</strong> y activa
-					<strong>Permitir de esta fuente</strong>.
+					desconocidas de esta fuente"</em>,
+					toca <strong>Configuración</strong> y activa <strong>Permitir de esta fuente</strong>.
 				</li>
 				<li>Vuelve atrás y toca <strong>Instalar</strong>.</li>
 				<li>
@@ -97,7 +104,6 @@ const tamano = app.apk.tamanoMB ? `${app.apk.tamanoMB} MB` : null;
 				</li>
 				<li>Cuando termine, puedes volver a desactivar el permiso del paso 3.</li>
 			</ol>
-			<Pendiente>Capturas de cada paso en un teléfono real (opcional, pero ayuda mucho).</Pendiente>
 
 			<h3>Actualizar a una versión nueva</h3>
 			<p>
