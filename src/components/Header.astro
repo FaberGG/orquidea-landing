@@ -1,6 +1,7 @@
 ---
 import { app } from '../data/app';
 import Logo from '../assets/marca/orquidea.svg';
+import LogoNegativo from '../assets/marca/orquidea-blanco.svg';
 
 interface Props {
 	/** Landing: transparente sobre la escena; al primer scroll se va hacia arriba (clase .oculto, la pone el script de la landing). */
@@ -20,7 +21,8 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 <header class:list={['header', { flotante }]} data-tema={flotante ? 'oscuro' : 'claro'}>
 	<div class="container header-inner">
 		<a href="/" class="marca" aria-label={`${app.nombre}, inicio`}>
-			<Logo class="marca-logo" aria-hidden="true" />
+			<Logo class="marca-logo positivo" aria-hidden="true" />
+			<LogoNegativo class="marca-logo negativo" aria-hidden="true" />
 			<span>{app.nombre}</span>
 		</a>
 		<nav aria-label="Principal">
@@ -45,7 +47,6 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 <style>
 	.header {
 		--tinta: var(--color-ink);
-		--tinta-logo: var(--logo-oscuro);
 		background: var(--color-surface);
 		border-bottom: 1px solid var(--color-border);
 		color: var(--tinta);
@@ -84,7 +85,6 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 	.header[data-tema='oscuro'] {
 		--tinta: var(--neutro-white);
-		--tinta-logo: var(--neutro-white);
 	}
 
 	.header-inner {
@@ -117,20 +117,25 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
 		animation: logo-entra 0.9s var(--ease-out) both;
 	}
 
-	/* El cuerpo del logo sigue el color del tema; la flor queda rosa. */
-	.marca :global(.marca-logo [style*='fill:rgb(40,52,28)']),
-	.marca :global(.marca-logo [style*='fill:rgb(41,53,29)']) {
-		fill: var(--tinta-logo) !important;
-		transition: fill 0.35s;
+	/* Fondo claro: logo positivo a color. Fondo oscuro: logo negativo monocromático (blanco). */
+	.marca :global(.negativo),
+	.header[data-tema='oscuro'] .marca :global(.positivo) {
+		display: none;
 	}
 
-	.marca :global(.marca-logo #flor) {
+	.header[data-tema='oscuro'] .marca :global(.negativo) {
+		display: block;
+	}
+
+	.marca :global(.marca-logo #flor),
+	.marca :global(.marca-logo [id='Flor-negativa']) {
 		transform-box: fill-box;
 		transform-origin: 50% 100%;
 		animation: flor-abre 1.1s var(--ease-out) 0.25s both;
 	}
 
-	.marca:hover :global(.marca-logo #flor) {
+	.marca:hover :global(.marca-logo #flor),
+	.marca:hover :global(.marca-logo [id='Flor-negativa']) {
 		animation: flor-mece 1.6s ease-in-out infinite;
 	}
 

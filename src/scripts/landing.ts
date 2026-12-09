@@ -27,6 +27,16 @@ import { crearPliegue, crearTinta } from './pliegue';
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const raiz = document.querySelector<HTMLElement>('.landing');
 
+// La pantalla final queda fija debajo del panel de la comunidad. Si no cabe en la pantalla
+// (teléfonos bajos), deja de ser fija para que se pueda recorrer entera.
+const cierre = document.querySelector<HTMLElement>('#descargar');
+if (cierre) {
+	const ajustarCierre = () => cierre.classList.toggle('alto', cierre.scrollHeight > window.innerHeight + 1);
+	ajustarCierre();
+	window.addEventListener('resize', ajustarCierre);
+	new ResizeObserver(ajustarCierre).observe(cierre);
+}
+
 if (raiz && !reducido) iniciar(raiz);
 else document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => (v.preload = 'metadata'));
 
@@ -313,7 +323,10 @@ function iniciar(raiz: HTMLElement) {
 		clase(secBio, 'tapado', s > c7.top + 2);
 		poner(rueda, '--rueda', tramo(s, c7.top - vh, c7.top + c7.alto));
 
-		// ---- 08 El panel sale girado y la pantalla final se acomoda debajo ----
+		// ---- 08 El panel sale girado y destapa la pantalla final, fija debajo ----
+		// La pantalla final no se pinta hasta que el panel cubre todo; si no, se vería por las
+		// esquinas del panel mientras entra girado, en lugar del capítulo 06.
+		clase(secCierre, 'tapado', s < c7.top);
 		const fin = tramo(s, docH - vh * 2, docH - vh);
 		poner(secCierre, '--fin', fin);
 		poner(secComunidad, '--fin', fin);

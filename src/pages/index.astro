@@ -7,7 +7,7 @@ import Telefono from '../components/landing/Telefono.astro';
 import AppScreen from '../components/landing/AppScreen.astro';
 import Palabras from '../components/landing/Palabras.astro';
 import LogoBlanco from '../assets/marca/orquidea-blanco.svg';
-import Icono from '../assets/marca/orquidea-icono.svg';
+import LogoPositivo from '../assets/marca/orquidea.svg';
 import logoComite from '../assets/marca/comite-la-orquidea.png';
 import { textos as t } from '../data/landing';
 import { app } from '../data/app';
@@ -227,7 +227,7 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 			<section id="descargar" class="cap cierre" data-tema="oscuro">
 				<p class="colon"><span>{t.cierre.colontitulo}</span><span>Capítulo 08</span></p>
 				<div class="cierre-centro">
-					<div class="icono-halo"><Icono class="icono" aria-hidden="true" /></div>
+					<div class="icono-halo"><LogoPositivo class="icono" aria-hidden="true" /></div>
 					<h2 class="titulo-sec">{t.cierre.titulo[0]}<br />{t.cierre.titulo[1]}</h2>
 					<p class="texto">{t.cierre.cuerpo}</p>
 					<BotonesDescarga tiendasCompactas />
@@ -1259,8 +1259,9 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 	}
 
 	/* ---------- 08 Pantalla final ---------- */
-	/* Fija al fondo de .final: aparece cuando el panel de la comunidad sube, y ahí termina la página. */
-	.cierre {
+	/* Fija al fondo de .final: aparece cuando el panel de la comunidad sube, y ahí termina la página.
+	   Con .landing delante para ganarle a `.landing .cap { position: relative }`. */
+	.landing .cierre {
 		position: sticky;
 		bottom: 0;
 		z-index: 1;
@@ -1286,7 +1287,6 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		display: grid;
 		justify-items: center;
 		gap: clamp(10px, 2.2vh, 20px);
-		translate: 0 calc((1 - var(--fin, 1)) * 10vh);
 		opacity: calc(0.25 + 0.75 * var(--fin, 1));
 	}
 
@@ -1328,11 +1328,15 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 		to { rotate: 360deg; }
 	}
 
+	/* Logo positivo a color sobre una placa clara: el fondo del capítulo es casi negro. */
 	.icono-halo .icono {
 		position: relative;
+		box-sizing: border-box;
 		width: 100%;
 		height: 100%;
+		padding: 16%;
 		border-radius: 28%;
+		background: var(--l-hoja);
 		box-shadow: var(--sombra-carta);
 	}
 
@@ -1724,14 +1728,26 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 			display: none;
 		}
 
+		/* El titular va debajo del colontítulo (no encima) y en un tamaño en que caben las dos columnas. */
 		.partido {
-			inset: 12vh var(--pad) auto;
+			position: relative;
+			inset: auto;
+			margin-top: 22px;
+			gap: 16px;
+			font-size: clamp(26px, 8vw, 34px);
 		}
 
 		.landing .tel-fichas,
 		.landing .tel-qr {
 			--tel-h: min(50vh, 440px);
 			top: 60%;
+		}
+
+		/* En el 04 el teléfono va debajo del titular y se achica en pantallas bajas para no tocarlo. */
+		.landing .tel-qr {
+			--tel-h: min(440px, calc(100svh - 300px));
+			top: 266px;
+			margin-top: 0;
 		}
 
 		.pildora {
@@ -1746,10 +1762,62 @@ const rueda = Array.from({ length: 10 }, (_, i) =>
 			--tel-h: 180px;
 		}
 
-		.cierre {
+		/* Pantalla final compacta: tiene que caber entera, porque queda fija debajo del panel 07. */
+		.landing .cierre {
 			height: auto;
 			min-height: 100svh;
-			gap: 20px;
+			gap: 12px;
+			padding: 16px var(--pad) 14px !important;
 		}
+
+		.cierre-centro {
+			gap: 10px;
+		}
+
+		.icono-halo {
+			width: clamp(52px, 8vh, 76px);
+			margin-bottom: 0;
+		}
+
+		.cierre .titulo-sec {
+			font-size: clamp(28px, 8.4vw, 34px);
+		}
+
+		.cierre .texto {
+			font-size: 15px;
+		}
+
+		.creditos {
+			font-size: 12px;
+		}
+
+		.pie {
+			gap: 10px;
+			padding-top: 12px;
+			font-size: 12px;
+		}
+
+		.pie-quien {
+			flex-direction: row;
+			text-align: left;
+		}
+
+		.pie .comite img {
+			width: 72px;
+		}
+
+		.pie-marca {
+			display: none;
+		}
+
+		.pie ul {
+			gap: 4px 14px;
+		}
+	}
+
+	/* Si aun así la pantalla final no cabe (teléfonos bajos), deja de ser fija para poder recorrerla. */
+	.landing .cierre.alto {
+		position: relative;
+		height: auto;
 	}
 </style>
