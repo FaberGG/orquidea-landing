@@ -1,70 +1,83 @@
 ---
 /**
- * PLANTILLA de eliminación de cuenta. Instrucciones para quien la complete:
- * - Reemplaza cada <Pendiente> por el contenido definitivo.
- * - Google Play exige que esta página muestre el nombre de la app o del desarrollador
- *   (ya está en el título) y los pasos para pedir la eliminación. Las capturas son opcionales.
- * - Lista de lo que debe cubrir: docs/checklist-landing.md, sección 9.
+ * Eliminación de cuenta. Google Play exige que esta página muestre el nombre de la app o del
+ * desarrollador (está en el título) y los pasos para eliminar la cuenta.
+ * Lista de lo que debe cubrir: docs/checklist-landing.md, sección 9.
  */
 import Layout from '../layouts/Layout.astro';
-import Pendiente from '../components/Pendiente.astro';
+import Telefono from '../components/landing/Telefono.astro';
+import AppScreen from '../components/landing/AppScreen.astro';
 import { app } from '../data/app';
 ---
 
 <Layout title="Eliminar mi cuenta" description={`Cómo eliminar tu cuenta de ${app.nombre} y qué datos se borran.`}>
 	<div class="container-text pagina">
-		<Pendiente>Esta página es una plantilla. Su contenido aún no es definitivo.</Pendiente>
-
 		<h1>Eliminar tu cuenta de {app.nombre}</h1>
 		<p class="lead">
-			Puedes eliminar tu cuenta cuando quieras, desde la app o enviándonos una solicitud.
+			Puedes eliminar tu cuenta cuando quieras, desde la propia app.
 		</p>
 
 		<section aria-labelledby="titulo-app">
 			<h2 id="titulo-app">Desde la app</h2>
-			<Pendiente>
-				Pasos exactos dentro de la app (por ejemplo: Usuario → … → Eliminar cuenta). Se pueden
-				agregar capturas de cada paso, aunque no son obligatorias.
-			</Pendiente>
 			<ol>
 				<li>Abre la app e inicia sesión.</li>
-				<li>Pendiente</li>
-				<li>Pendiente</li>
+				<li>Toca la pestaña <strong>Usuario</strong>, abajo a la derecha.</li>
+				<li>En <strong>Mi cuenta</strong>, toca <strong>Eliminar cuenta</strong>.</li>
+				<li>Escribe tu contraseña y toca <strong>Eliminar cuenta</strong> para confirmar.</li>
 			</ol>
+			<div class="capturas">
+				<figure>
+					<Telefono><AppScreen pantalla="miCuenta" /></Telefono>
+					<figcaption>Pasos 2 y 3: la pestaña Usuario y el botón Eliminar cuenta.</figcaption>
+				</figure>
+				<figure>
+					<Telefono><AppScreen pantalla="eliminarCuenta" /></Telefono>
+					<figcaption>Paso 4: confirma con tu contraseña.</figcaption>
+				</figure>
+			</div>
 		</section>
 
 		<section aria-labelledby="titulo-sin-app">
-			<h2 id="titulo-sin-app">Sin la app</h2>
-			<p>Si ya no tienes la app instalada o no puedes iniciar sesión:</p>
-			<Pendiente>
-				Canal para pedir la eliminación (correo o formulario), qué datos debe enviar la persona
-				(por ejemplo, el correo con el que se registró) y cómo se verifica que es el titular.
-			</Pendiente>
+			<h2 id="titulo-sin-app">Si no puedes entrar a tu cuenta</h2>
+			<p>La cuenta solo se puede eliminar desde la app, con la sesión iniciada.</p>
+			<ul>
+				<li>
+					Si olvidaste tu contraseña, recupérala desde la pantalla de inicio de sesión de la app.
+					Luego entra y sigue los pasos de arriba.
+				</li>
+				<li>
+					Si ya no tienes la app, <a href="/descargar">descárgala de nuevo</a>, inicia sesión
+					y sigue los mismos pasos.
+				</li>
+			</ul>
 		</section>
 
 		<section aria-labelledby="titulo-borra">
 			<h2 id="titulo-borra">Qué datos se borran</h2>
-			<Pendiente>Por ejemplo: nombre, apellido, correo y credenciales de acceso.</Pendiente>
+			<p>
+				Se borran tu nombre, tu apellido, tu correo y tu contraseña. Son los únicos datos que
+				guarda tu cuenta. Esta acción no se puede deshacer.
+			</p>
 		</section>
 
 		<section aria-labelledby="titulo-conserva">
 			<h2 id="titulo-conserva">Qué datos se conservan</h2>
-			<Pendiente>
-				¿Qué pasa con los reportes de avistamientos y fotos ya publicados en la comunidad? ¿Se
-				borran o se anonimizan? ¿Se conserva algún dato por obligación legal, y por cuánto tiempo?
-			</Pendiente>
+			<p>
+				Solo se conservan tus reportes de avistamiento, que siguen publicados en la comunidad como
+				anónimos: ya no aparecen con tu nombre.
+			</p>
 		</section>
 
 		<section aria-labelledby="titulo-plazo">
 			<h2 id="titulo-plazo">Plazo</h2>
-			<Pendiente>
-				En cuánto tiempo se completa la eliminación, incluidas las copias de respaldo.
-			</Pendiente>
+			<p>
+				La eliminación es inmediata: tu cuenta se borra en cuanto confirmas y el servidor procesa
+				la solicitud.
+			</p>
 		</section>
 
 		<p class="mas">
-			Más información en la <a href="/privacidad">política de privacidad</a> o en
-			<a href="/soporte">soporte</a>.
+			Más información en la <a href="/privacidad">política de privacidad</a> o en <a href="/soporte">soporte</a>.
 		</p>
 	</div>
 </Layout>
@@ -81,6 +94,28 @@ import { app } from '../data/app';
 
 	section {
 		margin-top: 2.5rem;
+	}
+
+	.capturas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2rem;
+		margin-top: 1.75rem;
+	}
+
+	figure {
+		--tel-h: min(62vh, 440px);
+		margin: 0;
+		display: grid;
+		justify-items: center;
+		gap: 0.85rem;
+		max-width: calc(min(62vh, 440px) * 0.4625 + 2rem);
+	}
+
+	figcaption {
+		font-size: 0.9rem;
+		color: var(--color-muted);
+		text-align: center;
 	}
 
 	.mas {

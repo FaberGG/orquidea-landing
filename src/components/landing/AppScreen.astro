@@ -1,5 +1,9 @@
 ---
-/** Pantalla de la app: la captura real si existe en public/screenshots/, si no la maqueta. */
+/**
+ * Pantalla de la app: la captura real si existe en public/screenshots/, si no la maqueta.
+ * Las capturas llegan con la barra de estado del teléfono ya cubierta; aquí se dibuja encima la
+ * misma barra limpia (9:41) que usa la maqueta, para que todas las pantallas se vean iguales.
+ */
 import { resolverMedio, type Pantalla } from '../../config/appMedia';
 import type { Ficha } from '../../data/fichas';
 import AppScreenPlaceholder from './AppScreenPlaceholder.astro';
@@ -13,22 +17,63 @@ interface Props {
 
 const { pantalla, ficha, conVideo = false } = Astro.props;
 const medio = resolverMedio(pantalla);
+const usaVideo = conVideo && medio.video;
 ---
 
-{conVideo && medio.video ? (
-	<video class="captura" src={medio.video} poster={medio.imagen ?? undefined} muted playsinline loop preload="none" aria-label={medio.alt} data-autoplay></video>
-) : medio.imagen ? (
-	<img class="captura" src={medio.imagen} alt={medio.alt} loading="lazy" decoding="async" />
+{usaVideo || medio.imagen ? (
+	<div class:list={['real', { clara: medio.barraClara }]}>
+		{usaVideo ? (
+			<video class="captura" src={medio.video} poster={medio.imagen ?? undefined} muted playsinline loop preload="none" aria-label={medio.alt} data-autoplay></video>
+		) : (
+			<img class="captura" src={medio.imagen} alt={medio.alt} width="540" height="1200" loading="lazy" decoding="async" />
+		)}
+		<div class="estado" aria-hidden="true">
+			<span>9:41</span>
+			<span class="iconos">{pantalla === 'sinConexion' ? '✈' : '▮▮▮'}</span>
+		</div>
+	</div>
 ) : (
 	<AppScreenPlaceholder pantalla={pantalla} ficha={ficha} />
 )}
 
 <style>
+	.real {
+		container-type: inline-size;
+		position: absolute;
+		inset: 0;
+	}
+
 	.captura {
 		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+
+	/* Igual que .estado en AppScreenPlaceholder. */
+	.estado {
+		position: absolute;
+		inset: 0 0 auto;
+		display: flex;
+		justify-content: space-between;
+		padding: 3.4cqw 7cqw 0;
+		height: 9cqw;
+		font-size: 3.4cqw;
+		font-weight: 800;
+		color: var(--neutro-900);
+		font-family: var(--font-sans);
+		line-height: 1.3;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.clara .estado {
+		color: #fff;
+	}
+
+	.iconos {
+		letter-spacing: -0.1em;
+		font-size: 2.6cqw;
 	}
 </style>
